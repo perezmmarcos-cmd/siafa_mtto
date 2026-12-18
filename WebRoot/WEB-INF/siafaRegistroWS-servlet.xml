@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+                           http://www.springframework.org/schema/util  http://www.springframework.org/schema/util/spring-util-2.5.xsd">
+	
+	<!-- Realiza la lógica de negocio de consulta de libros en base a la petición -->
+	<bean name="requestProcesor" class="finanmadrid.dominio.servicios.ws.SixBell.RequestProcessorLlamada">
+		<property name="llamadaSixbellManejador" ref="llamadaSixbellManejador" />
+	</bean>
+
+	<!-- EndPoint del WS: Recibirá la petición del WS (WSDL operation)  -->
+	<bean id="registraLlamadaEndpoint" class="finanmadrid.dominio.servicios.ws.SixBell.RegistraLlamadaEndPoint">
+    	<property name="procesor" ref="requestProcesor" />
+    	
+	</bean>
+
+	<!-- Indicamos que hable SOAP 1.2 -->
+    <bean id="messageFactory" class="org.springframework.ws.soap.saaj.SaajSoapMessageFactory">
+        <property name="soapVersion">
+            <util:constant static-field="org.springframework.ws.soap.SoapVersion.SOAP_12"/>
+        </property>
+        <property name="messageFactory">
+        	<bean class="com.sun.xml.internal.messaging.saaj.soap.ver1_2.SOAPMessageFactory1_2Impl"/>
+    	</property>
+    </bean>
+
+	<!-- 
+		payloadMapping: Redirige mensajes XML entrantes hacia el EndPoint apropiado. Lo haremos en base al elemento raiz del XML, es decir,
+		en función del PayLoad del SOAP:Body del mensaje.
+		(Otra opción podría ser a través de la cabecera SOAPAction: org.springframework.ws.soap.server.endpoint.mapping.SoapActionEndpointMapping)
+	 -->
+	 <bean id="payloadMapping" class="org.springframework.ws.server.endpoint.mapping.PayloadRootQNameEndpointMapping">
+	 	<property name="endpointMap">
+	 		<map>
+	 			<!-- ¡¡ Ojo !! No dejar espacios entre el namespace y el elemento raiz -->
+	 			<entry key="{http://www.finanmadrid.com.mx/spring/ws/schemas}registraLlamadaRequest"  
+                value-ref="registraLlamadaEndpoint"/>
+	 		</map>
+	 	</property>
+	 	
+	 	<!-- Validación de peticiones y/o respuestas -->
+	 	<property name="interceptors">
+	 	   <list>
+	 	       <ref bean="validatingInterceptor"/>
+	 	   </list>
+	 	</property>
+	 </bean>
+	
+	 <!-- Para validar las peticiones y/o respuestas --> 
+	 <bean id="validatingInterceptor" 
+        class="org.springframework.ws.soap.server.endpoint.interceptor.PayloadValidatingInterceptor">
+	     <property name="schema" value="/WEB-INF/llamadaWS.xsd"/>
+	     <property name="validateRequest"  value="true"/>
+	     <property name="validateResponse" value="false"/>
+	 </bean>	
+
+	
+	<!-- Este bean convertirá cualquier excepción Java en un fallos SOAP (SOAP Fault)  -->
+	<bean id="endpointExceptionResolver"
+	    class="org.springframework.ws.soap.server.endpoint.SoapFaultMappingExceptionResolver">
+	  <property name="defaultFault"  value="RECEIVER,Server error" />
+	  <property name="exceptionMappings">
+	    <props>
+	      <prop key="org.springframework.oxm.UnmarshallingException">SENDER,Invalid request</prop>
+	      <prop key="org.springframework.oxm.ValidationFailureException">SENDER,Invalid request</prop>
+	    </props>
+	  </property>
+	</bean>
+  	
+	
+	<!--  DynamicWsdl11Definition genera automáticamente el WSDL del servicio Web en base al XSD que define los mensajes -->
+	<bean id="llamadaWS" class="org.springframework.ws.wsdl.wsdl11.DefaultWsdl11Definition">
+	  <property name="schema">
+	    <bean class="org.springframework.xml.xsd.SimpleXsdSchema">
+	      <property name="xsd" value="/WEB-INF/llamadaWS.xsd"/>
+	    </bean>
+	  </property>
+	  
+	  <property name="createSoap12Binding" value="true"/>
+	  <property name="portTypeName" value="llamadaWS"/>
+<!-- 	  <property name="locationUri"  value="http://100.167.2.50:8080/siafa/siafaRegistroWS/services"/> -->
+		  <property name="locationUri"  value="http://200.33.73.187/siafa/siafaRegistroWS/services"/>
+	</bean>
+</beans>

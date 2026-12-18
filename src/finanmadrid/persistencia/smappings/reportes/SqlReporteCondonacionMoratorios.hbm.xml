@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SqlReporteCondonacionMoratorios" mutable="false">
+        <id name="identificador" type="java.lang.Long">
+            <column name="identificador" precision="10" scale="0" />
+            <generator class="assigned" />
+        </id>
+  	    <property name="idOper" type="java.lang.Long">
+			<column name="id_oper" precision="10" scale="0" />
+		</property>
+  	    <property name="numeroRecibo" type="java.lang.Long">
+			<column name="numero_recibo" precision="10" scale="0" />
+		</property>
+		<property name="numeroContrato" type="java.lang.String">
+			<column name="numero_contrato" length="200" />
+		</property>
+		<property name="nombreCompleto" type="java.lang.String">
+			<column name="nombre_completo" length="200" />
+		</property>
+		<property name="demoraCalculada" type="java.lang.Double">
+			<column name="demora_calculada" precision="14" scale="2" />
+		</property>
+		<property name="diferencia" type="java.lang.Double">
+			<column name="diferencia" precision="14" scale="2" />
+		</property>
+		<property name="fechaExigibilidad" type="java.lang.String">
+			<column name="fecha_exigibilidad" length="200" />
+		</property>
+		<property name="pendienteTotal" type="java.lang.Double">
+			<column name="pendiente_total" precision="14" scale="2" />
+		</property>
+		<property name="dias" type="java.lang.Long">
+			<column name="dias" precision="10" scale="0" />
+		</property>
+		<property name="montoCalculadoGuardado" type="java.lang.Double">
+			<column name="monto_calculado_guardado" precision="14" scale="2" />
+		</property>
+		<property name="montoCalculadoAlVuelo" type="java.lang.Double">
+			<column name="monto_calculado_al_vuelo" precision="14" scale="2" />
+		</property>
+		<property name="pagoMoratorio" type="java.lang.Double">
+			<column name="pago_moratorio" precision="14" scale="2" />
+		</property>
+		<property name="diferenciaDos" type="java.lang.Double">
+			<column name="diferencia_dos" precision="14" scale="2" />
+		</property>
+		<property name="moratorioAsignado" type="java.lang.Double">
+			<column name="MORATORIO_ASIGNADO" precision="14" scale="2" />
+		</property>
+		<property name="estatus" type="java.lang.String">
+			<column name="estatus" length="200" />
+		</property>
+		<property name="usuarioIndividual" type="java.lang.String">
+			<column name="usuario_individual" length="200" />
+		</property>
+		<property name="usuarioMasivo" type="java.lang.String">
+			<column name="usuario_masivo" length="200" />
+		</property>
+		
+	</class>
+</hibernate-mapping>

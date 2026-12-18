@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+        http://www.springframework.org/schema/tx 
+        http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+
+	<bean name="reportesContabilidadManejador" class="finanmadrid.dominio.reportes.finanzas.ReportesContabilidadManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>		
+		<property name="contabilidadManejador" ref="contabilidadManejador"/>		
+		
+	</bean>
+	
+	<bean name="reporteLiquidadosManejador" class="finanmadrid.dominio.procesos.liquidados.ReporteLiquidadosManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>		
+	</bean>
+	
+	<bean name="autenticacionesManejador" class="finanmadrid.dominio.consultas.AutenticacionesManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>		
+	</bean>
+	
+	<bean name="calculoManejador" parent="siafaManejador" class="finanmadrid.dominio.cat.CalculoCatManejador">
+		<property name="filterService" ref="filterService"/>	
+	</bean>	
+	
+	<bean name="reportesBuroCreditoManejador" class="finanmadrid.dominio.reportes.comercial.ReportesBuroCreditoManejador" parent="siafaManejador">	
+		<property name="filterService" ref="filterService"/>		
+	</bean>
+	
+	<bean name="reporteCreditosNRManejador" class="finanmadrid.dominio.reportes.credito.ReporteCreditosNRManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>		
+		<property name="catManejador" ref="catsManejador"/>
+		<property name="segurosManejador" ref="segurosManejador" />
+	</bean>
+	
+	<bean name="reporteDetalleContaManejador" class="finanmadrid.dominio.procesos.reportes.ReporteDetalleContaManejador">
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="filterService" ref="filterService"/>		
+	</bean>
+	
+	<bean name="reporteInconsistenciasContaManejador" class="finanmadrid.dominio.procesos.reportes.ReporteInconsistenciasContaManejador">
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+
+	
+	<bean name="reporteCobranzaManejador" class="finanmadrid.dominio.reportes.credito.ReporteCobranzaManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="reporteCarterasManejador" class="finanmadrid.dominio.reportes.credito.ReporteCarterasManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean name="bajawareManejador" class="finanmadrid.dominio.reportes.credito.BajawareManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean name="rpt443Manejador" class="finanmadrid.dominio.regulatorios.cnbv_r04.Rpt443Manejador" parent="siafaManejador" lazy-init="true">
+	</bean>
+	
+
+	<bean name="consultasCNBVManejador" class="finanmadrid.dominio.regulatorios.cnbv_r04.ConsultasCNBVManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterService" ref="filterService"/>
+		<property name="segurosManejador" ref="segurosManejador" />
+		<property name="rpt443Manejador" ref="rpt443Manejador" />
+	</bean>
+
+	<bean name="reportesCNBVManejador" class="finanmadrid.dominio.regulatorios.cnbv_r04.ReportesCNBVManejador" parent="siafaManejador" lazy-init="true">
+		<property name="consultasCNBVManejador" ref="consultasCNBVManejador"/>
+	</bean>
+
+	<bean name="reporteMultivaManejador" class="finanmadrid.dominio.reportes.finanzas.ReporteMultivaManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean name="reportesDiarioManejador" class="finanmadrid.dominio.reportes.comercial.ReportesDiarioManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean name="rptFormatoPagoManejador" class="finanmadrid.dominio.reportes.formatopago.RptFormatoPagoManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>	
+	
+	<bean name="rptDiasDeAtrasoManejador" class="finanmadrid.dominio.reportes.riesgos.RptDiasDeAtrasoManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="rptAvalesManejador" class="finanmadrid.dominio.reportes.credito.RptAvalesManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="reporteLiquidadosManejador" ref="reporteLiquidadosManejador"/>
+	</bean>
+	
+	<bean name="rptProductividadManejador" class="finanmadrid.dominio.reportes.cobranza.RptProductividadManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="rptConciliacionManejador" class="finanmadrid.dominio.reportes.seguros.RptConciliacionManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="rptAccionistasManejador" class="finanmadrid.dominio.reportes.auditoria.RptAccionistasManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean name="rptCarteraSegurosManejador" class="finanmadrid.dominio.reportes.seguros.RptCarteraSegurosManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="reporteCapacidadPredictivaScoreManejador" class="finanmadrid.dominio.reportes.credito.ReporteCapacidadPredictivaScoreManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean name="fahManejador" class="finanmadrid.dominio.reportes.finanzas.FahManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="serverClientLocator" ref="serverClientLocator"/>
+		<property name="parametrosSistemaManejador" ref="parametrosSistemaManejador"/>
+	</bean>
+		
+	<bean name="reporteCatalogoUnicoProductosManejador" class="finanmadrid.dominio.reportes.credito.ReporteCatalogoUnicoProductosManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="rptScreeningManejador" class="finanmadrid.dominio.reportes.pld.RptScreeningManejador" parent="siafaManejador">
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	<bean name="reporteExcepcionesManejador" class="finanmadrid.dominio.reportes.credito.ReporteExcepcionesManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	<bean name="saldosAfavorManejador" class="finanmadrid.dominio.reportes.credito.SaldosAfavorManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+</beans>

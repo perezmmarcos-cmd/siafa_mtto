@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.ArchivoDocumentum" table="FMATF_T_ARCHIVO_DOCUMENTUM_ANT" schema="DFM_FINANALPHA">
+        <id name="idDocto" type="java.lang.String">
+            <column name="ID_DOCTO" length="16" not-null="true" />
+            <generator class="assigned" />
+        </id>
+        <property name="archivo" type="java.lang.String">
+            <column name="ARCHIVO" length="50" not-null="true" />
+        </property>
+        <property name="categoria" type="java.lang.String">
+            <column name="CATEGORIA" length="6" not-null="true" />
+        </property>
+        <property name="numeroContrato" type="java.lang.String">
+            <column name="NUMERO_CONTRATO" length="13" not-null="true" />
+        </property>
+        <property name="rfc" type="java.lang.String">
+            <column name="RFC" length="13" not-null="true" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="FECHA_CREACION" length="7" not-null="true" />
+        </property>
+        <property name="ordenadorDatos" type="java.lang.String">
+            <column name="ORDENADOR_DATOS" length="5" />
+        </property>
+        
+    </class>
+</hibernate-mapping>

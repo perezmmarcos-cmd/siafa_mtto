@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+<tiles-definitions>
+	
+	<definition  name="catalogos.template" path="/catalogos/catalogosTemplate.jsp">			
+		<put name="titulo" value="Catalogos"/>
+		<put name="menu"  value="/catalogos/menuCatalogos.jsp"/>
+	</definition>
+	
+	<definition  name="cat.indicadoresFinancieros" extends="submenuTemplate">		
+		<put name="body" value="/catalogos/indicadoresFinancieros/indicadoresFinancierosConsulta.jsp"/>
+	</definition>
+	
+	<definition  name="cat.indicadoresFinancieros.nuevo" extends="siafaTemplate">	
+		<put name="titulo" value="Cotizacion de Indicador Financiero"/>
+		<put name="body" value="/catalogos/indicadoresFinancieros/indicadoresFinancierosNuevo.jsp"/>
+	</definition>
+	
+	<definition  name="rechazadosSHCP" extends="submenuTemplate">		
+		<put name="titulo" value="Catalogo de Comisionistas"/>
+		<put name="body" value="/catalogos/rechazadosSHCP/rechazadosSHCP.jsp"/>
+	</definition>
+	
+	<definition  name="rechazadosSHCP.edicion" extends="siafaTemplate">	
+		<put name="titulo" value="Edición Rechazado SHPC"/>
+		<put name="body" value="/catalogos/rechazadosSHCP/rechazadosSHCPEdicion.jsp"/>
+	</definition>
+	
+	<definition  name="rechazadosSHCP.carga" extends="siafaTemplate">	
+		<put name="titulo" value="Carga Rechazados SHCP"/>
+		<put name="body" value="/catalogos/rechazadosSHCP/rechazadosSHCPCarga.jsp"/>
+	</definition>
+	
+	<definition  name="logger" extends="submenuTemplate">		
+		<put name="titulo" value="Logger Finanmadrid"/>
+		<put name="body" value="/catalogos/logger/logger.jsp"/>
+	</definition>
+	
+	<definition  name="logger.procesos" extends="siafaTemplate">	
+		<put name="titulo" value="Edición Procesos Logger"/>
+		<put name="body" value="/catalogos/logger/loggerProcesos.jsp"/>
+	</definition>
+	
+	<definition  name="logger.paquetes" extends="siafaTemplate">	
+		<put name="titulo" value="Edición Paquetes Logger"/>
+		<put name="body" value="/catalogos/logger/loggerPaquetes.jsp"/>
+	</definition>
+	
+	<definition  name="generador.amortiza" extends="submenuTemplate">		
+		<put name="titulo" value="Generador Detalle Amortizacion"/>
+		<put name="body" value="/catalogos/DetalleAmortizador/generadorDetalleAmortizacion.jsp"/>
+	</definition>
+	
+	<definition  name="reverso.amortiza" extends="submenuTemplate">		
+		<put name="titulo" value="Reverso Detalle Amortizacion"/>
+		<put name="body" value="/cobros/reversoDetalleAmortizacion.jsp"/>
+	</definition>
+	
+	<definition  name="referencia.stp" extends="submenuTemplate">		
+		<put name="titulo" value="Referencia Pago STP"/>
+		<put name="body" value="/cobros/referenciaPagoSTP.jsp"/>
+	</definition>
+	
+	<definition  name="reamortizacion.amortiza" extends="submenuTemplate">		
+		<put name="titulo" value="Reamortizacion Detalle"/>
+		<put name="body" value="/cobros/reamortizacionDetalle.jsp"/>
+	</definition>
+	
+	<definition  name="codigoPostal" extends="submenuTemplate">		
+		<put name="body" value="/catalogos/codigoPostal/codigoPostal.jsp"/>
+	</definition>
+
+	<definition  name="codigoPostal.edicion" extends="siafaTemplate">		
+		<put name="titulo" value="Edición Codigo Postal"/>
+		<put name="body" value="/catalogos/codigoPostal/codigoPostalEdicion.jsp"/>
+	</definition>
+	
+	
+	
+	
+	<definition  name="tarifas" extends="submenuTemplate">
+		<put name="subTitulo" value="Tarifas"/>		
+		<put name="body" value="/catalogos/tarifas/tarifas2.jsp"/>
+	</definition>
+	
+	<definition  name="tarifa.edicion" extends="submenuTemplate">
+		<put name="subTitulo" value="Edición Tarifa"/>
+		<put name="subsubmenu" value="/submenuRojo.jsp"/>		
+		<put name="body" value="/catalogos/tarifas/tarifaEdicion.jsp"/>
+	</definition>
+	
+	<definition  name="tarifa.condiciones" extends="submenuTemplate">
+		<put name="subTitulo" value="Condiciones Tarifa"/>
+		<put name="resumen" value="/catalogos/tarifas/tarifaResumen.jsp"/>
+		<put name="subsubmenu" value="/submenuRojo.jsp"/>		
+		<put name="body" value="/catalogos/tarifas/tarifaCondiciones.jsp"/>
+	</definition>
+	
+	<definition  name="tarifa.condicion.edicion" extends="siafaTemplate">
+		<put name="titulo" value="Edición Condición Tarifa por PLazo"/>
+		<put name="body" value="/catalogos/tarifas/tarifaCondicionEdicion.jsp"/>
+	</definition>
+	
+	
+	<definition  name="tarifa.plazos" extends="submenuTemplate">
+		<put name="subTitulo" value="Edición Tarifa"/>
+		<put name="resumen" value="/catalogos/tarifas/tarifaResumen.jsp"/>
+		<put name="subsubmenu" value="/submenuRojo.jsp"/>		
+		<put name="body" value="/catalogos/tarifas/tarifaPlazos.jsp"/>
+	</definition>
+	
+	<definition  name="tarifa.plazos.edicion" extends="siafaTemplate">
+		<put name="titulo" value="Edición Plazos Máximos"/>
+		<put name="body" value="/catalogos/tarifas/tarifaPlazosEdicion.jsp"/>
+	</definition>
+	
+	<definition  name="tarifa.canales" extends="submenuTemplate">
+		<put name="subsubmenu" value="/submenuRojo.jsp"/>
+		<put name="resumen" value="/catalogos/tarifas/tarifaResumen.jsp"/>		
+		<put name="subTitulo" value="Edición Tarifa"/>
+		<put name="body" value="/catalogos/tarifas/tarifaCanales.jsp"/>
+	</definition>
+	
+	<definition  name="tarifa.autorizacion" extends="submenuTemplate">
+		<put name="subTitulo" value="Edición Tarifa"/>
+		<put name="resumen" value="/catalogos/tarifas/tarifaResumen.jsp"/>
+		<put name="subsubmenu" value="/submenuRojo.jsp"/>		
+		<put name="body" value="/catalogos/tarifas/tarifaAutorizacion.jsp"/>
+	</definition>
+	
+	<definition  name="tarifa.vigencia" extends="siafaTemplate">		
+		<put name="titulo" value="Modificación vigencia Tarifa"/>
+		<put name="body" value="/catalogos/tarifas/tarifaVigencia.jsp"/>
+	</definition>
+	
+	<definition  name="canal.tarifas" extends="siafaTemplate">		
+		<put name="titulo" value="Mantenimiento de Tarifas por Canal"/>
+		<put name="body" value="/catalogos/tarifas/canalTarifas.jsp"/>
+	</definition>
+	
+	<definition  name="parametros" extends="submenuTemplate">		
+		<put name="titulo" value="Catalogos"/>
+		<put name="subTitulo" value="Parametros Sistema"/>
+		<put name="body" value="/catalogos/soporte/parametros.jsp"/>
+	</definition>
+
+	<definition  name="parametroEdicion" extends="siafaTemplate">		
+		<put name="titulo" value="Parametro Edición"/>
+		<put name="body" value="/catalogos/soporte/parametroEdicion.jsp"/>
+	</definition>
+
+	
+	<definition  name="serviciosRemotos" extends="submenuTemplate">		
+		<put name="titulo" value="Catalogos"/>
+		<put name="subTitulo" value="Servicios Remotos"/>
+		<put name="body" value="/catalogos/soporte/serviciosRemotos.jsp"/>
+	</definition>
+	
+	<definition  name="servicioRemotoEdicion" extends="siafaTemplate">		
+		<put name="titulo" value="Servicio Remoto Edicion"/>
+		<put name="body" value="/catalogos/soporte/servicioRemotoEdicion.jsp"/>
+	</definition>
+	
+	<definition  name="procesosActivos" extends="submenuTemplate">		
+		<put name="titulo" value="Catalogos"/>
+		<put name="subTitulo" value="Procesos Activos"/>
+		<put name="body" value="/soporte/procesosActivos.jsp"/>
+	</definition>
+
+</tiles-definitions>

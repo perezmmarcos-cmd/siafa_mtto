@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop 
+			http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx 
+           	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+           	
+	
+	<bean name="procesosActivosManejador" class="finanmadrid.dominio.procesos.ProcesosActivosManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	
+	<!-- reversos -->
+	
+	
+	<bean name="estadoCuentaManejador" class="finanmadrid.dominio.consultas.EstadoCuentaManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterManejador" ref="filterService"/>
+		<property name="detalleManejador" ref="consultaDetalle"/>
+	</bean>
+	
+	<bean name="saldosImpagadosManejador" class="finanmadrid.dominio.procesos.cobros.SaldosImpagadosManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="impuestosManejador" class="finanmadrid.comun.dominio.contabilidad.ImpuestosManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<!-- pagos manejador -->
+	
+
+	<bean name="catalogosManejador" class="finanmadrid.comun.dominio.CatalogosManejador" />
+	
+	<bean name="insolvenciasManejador" class="finanmadrid.dominio.procesos.cierre.InsolvenciasManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterManejador" ref="filterService"/>
+		<property name="contabilidadLoteManejador" ref="contabilidadLoteManejador" />
+	</bean>
+	
+	<bean name="actualizarDomicilioManejador" class="finanmadrid.dominio.consultas.ActualizarDomicilioManejador" lazy-init="true">
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="amortizadorManejador" ref="amortizadorManejador" />
+	</bean>
+	
+	<bean name="estadoCuentaTxtManejador" parent="siafaManejador" class="finanmadrid.dominio.procesos.estadoCuenta.EstadoCuentaManejador" lazy-init="true">
+		<property name="filterService" ref="filterService"/>
+		<property name="batchCalculoCatManejador" ref="batchCalculoCatManejador" />
+		
+	</bean>
+	
+	<bean name="actualizarRfcCurpManejador" parent="siafaManejador" class="finanmadrid.dominio.consultas.ActualizarRfcCurpManejador" lazy-init="true">
+	</bean>
+	
+	<bean name="actualizarTipoCarteraManejador"  parent="siafaManejador" class="finanmadrid.dominio.contabilidad.ActualizarTipoCarteraManejador" lazy-init="true">
+	</bean>
+
+	<bean name="renovacionesSegurosManejador"  parent="siafaManejador" class="finanmadrid.dominio.procesos.renovacionSeguros.RenovacionesSegurosManejador" lazy-init="true">
+		<property name="filterService" ref="filterService"/>
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+		<property name="segurosManejador" ref="segurosManejador"/>
+		<property name="consultasAmortizacionesManejador" ref="consultasAmortizacionesManejador"/>	
+		<property name="incrementosManejador" ref="incrementosManejador"/>	
+		<property name="amortizacionManejador" ref="amortizacionManejador"/>
+		<property name="bitacoraAmortizacionesManejador" ref="bitacoraAmortizacionesManejador"/>
+		<property name="tarifaManejador" ref="tarifaManejador"/>		
+		<property name="renovacionesSegurosManejador" ref="renovacionesSegurosManejador"/>
+		<property name="archivosManejador" ref="archivosManejador"/>
+	</bean>
+	
+	<bean name="batchRenovacionesSegurosManejador"  parent="siafaManejador" class="finanmadrid.dominio.procesos.renovacionSeguros.BatchRenovacionesSegurosManejador" lazy-init="true">
+		<property name="lectorExcel" ref="lectorExcel"/>
+		<property name="lectorAvisoExcel" ref="lectorAvisoExcel"/>
+		<property name="renovacionesSegurosManejador" ref="renovacionesSegurosManejador"/>
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="pagoProveedoresManejador" parent="siafaManejador" class="finanmadrid.dominio.procesos.pagos.PagoProveedoresManejador">         
+        <property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="/procesos/pagos/PagoProveedores" parent="/siafaBaseAction" class="finanmadrid.actions.procesos.pagos.PagoProveedoresAction">
+		<property name="pagoProveedoresManejador" ref="pagoProveedoresManejador" />
+		<property name="extraccionContableManejador" ref="extraccionContableManejador" />		
+		<property name="reportesContabilidadManejador" ref="reportesContabilidadManejador" />
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+</beans>

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+  <data-sources />
+  <form-beans>
+  		<form-bean name="frmSolicitudOperacion" type="finanmadrid.forms.apertura.solicitud.SolicitudOperacionForm"/>  	
+		<form-bean name="frmAperturaConsulta" type="finanmadrid.forms.apertura.consultas.AperturaConsultaForm"/>
+		<form-bean name="frmMenuAccionistas" type="finanmadrid.forms.apertura.consultas.MenuAccionistasForm"/>
+		<form-bean name="frmObservaciones" type="finanmadrid.forms.apertura.consultas.ObservacionesForm"/>
+		<form-bean name="frmApertura" type="finanmadrid.forms.apertura.AperturaBaseForm"/>
+		<form-bean name="frmMenuAvales" type="finanmadrid.forms.apertura.consultas.MenuAvalesForm"/>
+		<form-bean name="frmRestructurarImpreso" type="finanmadrid.forms.apertura.solicitud.RestructurarImpresoForm"/>
+		<form-bean name="frmPepsPldForm" type="finanmadrid.forms.pld.solicitud.PepsPldForm"/>
+		<form-bean name="frmRegimenMoralesForm" type="finanmadrid.forms.apertura.pmorales.RegimenMoralesForm"/>
+		<form-bean name="frmMensajesPaseImpreso" type="finanmadrid.forms.apertura.MensajesPaseImpresoForm"/>
+		
+		
+		
+  </form-beans>
+  <action-mappings>
+    	<action 
+			attribute="frmMenuAvales"
+			input="/apertura/menuAvales.jsp" 
+			name="frmMenuAvales" 
+			path="/MenuAvales" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">		
+				<forward name="EXITO"     path="/apertura/menuAvales.jsp" 	redirect="false" />
+				<forward name="FALLA" 	  path="/apertura/menuAvales.jsp" 	redirect="false" />
+				<forward name="NUEVOF"    path="/DatosGeneralesAval.do" 	redirect="false" />
+				<forward name="NUEVOM"    path="/DatosGeneralesMAval.do" 	redirect="false" />
+				<forward name="MODIFICAF" path="/DatosGeneralesAval.do"		redirect="false" />
+				<forward name="MODIFICAM" path="/DatosGeneralesMAval.do" 	redirect="false" />
+		</action>
+		<action 
+			attribute="frmAperturaConsulta" name="frmAperturaConsulta"
+			input="/apertura/menuApertura.jsp" 			 
+			path="/AperturaConsulta" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">		
+				<forward name="EXITO" path="/apertura/menuApertura.jsp" 	redirect="false" />
+				<forward name="FALLA" 	path="/apertura/menuApertura.jsp" 	redirect="false" />
+				<forward name="new"     path="/DatosGenerales.do" 			redirect="false" />
+				<forward name="newM"    path="/DatosGeneralesM.do" 			redirect="false" />
+				<forward name="loadF" 	path="/DatosGenerales.do"			redirect="false" />
+				<forward name="loadM" 	path="/DatosGeneralesM.do" 			redirect="false" />
+				<forward name="clean" 	path="/apertura/menuApertura.jsp" 	redirect="false" />
+				<forward name="modify" 	path="/apertura/menuApertura.jsp"	redirect="false" />
+				<forward name="writer" 	path="/Writer"						redirect="false" />
+				<forward name="observaciones" 	path="/Observaciones.do" 	redirect="false" />
+		</action>
+		
+		<action path="/MenuAccionistas"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmMenuAccionistas" 
+				attribute="frmMenuAccionistas" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" 	 path="/apertura/PMorales/accionistas/menuAccionistas.jsp" redirect="false" />
+			<forward name="FALLA" 	 path="/apertura/PMorales/accionistas/menuAccionistas.jsp" redirect="false" />
+			<forward name="NUEVO"    path="/DatosGeneralesAccionista.do" 	redirect="false" />
+			<forward name="MODIFICA" path="/DatosGeneralesAccionista.do" 	redirect="false" />
+		</action>	
+		
+		<action 
+			attribute="frmObservaciones"
+			input="/apertura/observaciones.jsp" 
+			name="frmObservaciones" 
+			path="/Observaciones" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">		
+				<forward name="EXITO"     path="/apertura/observaciones.jsp" 	redirect="false" />
+				<forward name="FALLA" 	  path="/apertura/observaciones.jsp" 	redirect="false" />
+				<forward name="REGRESAR"  path="/AperturaConsulta.do" 	    redirect="false" />
+		</action>
+		<action
+			attribute="frmAperturaConsulta"
+			name="frmAperturaConsulta"
+			path="/SolicitudOpera"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			    <forward name="EXFIS" path="/SolOperaFisicaPDF" />
+			    <forward name="EXMOR" path="/SolOperaMoralPDF" />
+			    <forward name="EXITO" path="/SolicitudOperacionPDF" />
+	    </action>	    
+	    
+	      <action
+			attribute="frmApertura"
+			name="frmApertura"
+			parameter="op"
+			path="/SolOperaFisicaPDF"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>	
+	    
+	    
+	    <action
+			attribute="frmApertura"
+			name="frmApertura"
+			parameter="op"
+			path="/ProveedorRecursosPDF"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>	
+	    
+	    <action
+			attribute="frmApertura"
+			name="frmApertura"
+			parameter="op"
+			path="/FormatoUnicoPepPDF"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>	
+	    
+	    <action
+			attribute="frmApertura"
+			name="frmApertura"
+			parameter="op"
+			path="/FormatoUnicoMoralesPDF"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>		    
+	    
+	    <action
+			attribute="frmPepsPldForm"
+			name="frmPepsPldForm"
+			parameter="op"
+			path="/PepsPldAction"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>		    
+	    
+	    <action
+			attribute="frmApertura"
+			name="frmApertura"
+			parameter="op"
+			path="/SolOperaMoralPDF"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>	
+	    	
+	    <action
+			path="/AutenticaBuro"
+			scope="request"
+			type="finanmadrid.actions.apertura.pfisicas.AutenticaBuroAction"
+			validate="false">
+			    <forward name="EXITO" path="/apertura/PFisicas/cuestionarioBuro.jsp" />
+	    </action>
+	    
+	    <action
+			path="/restructurarImpreso"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmRestructurarImpreso" 
+			attribute="frmRestructurarImpreso"
+			input="/cobranza/reportes/RestructurarImpreso.jsp"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/apertura/restructurarImpreso.jsp" 	redirect="false" />
+		</action>
+
+	    <action
+			path="/mensajesPaseImpresoAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmMensajesPaseImpreso" 
+			attribute="siafaForm"
+			input="/apeformsajesPaseImpreso.jsp"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/apertura/mensajesPaseImpreso.jsp" 	redirect="false" />
+		</action>
+
+	    <action
+			path="/RegimenMoralesAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmRegimenMoralesForm" 
+			attribute="frmRegimenMoralesForm"
+			input="/apertura/PMorales/accionistas/regimenMorales.jsp"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/apertura/PMorales/accionistas/regimenMorales.jsp" 	redirect="false" />
+		</action>	    
+		
+		<action
+			attribute="frmApertura"
+			name="frmApertura"
+			parameter="op"
+			path="/FormatoUnicoMoralesGenericoPDF"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		</action>
+		
+		<action
+			attribute="frmApertura"
+			name="frmApertura"
+			parameter="op"
+			path="/FormatoUnicoPepGenericoPDF"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		</action>	
+		
+		<action
+			attribute="frmApertura"
+			name="frmApertura"
+			parameter="op"
+			path="/SolicitudFisicaGenericoPDF"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		</action>	
+		
+		<action
+			attribute="frmApertura"
+			name="frmApertura"
+			parameter="op"
+			path="/SolicitudMoralGenericoPDF"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		</action>	
+				
+		
+	    
+  </action-mappings>
+  
+</struts-config>
+

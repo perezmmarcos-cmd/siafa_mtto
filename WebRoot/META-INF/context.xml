@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/siafa" docBase="siafa" privileged="true" reloadable="true" crossContext="true">
+	<!--Resource name="jdbc/FiMadridDB" auth="Container" 
+		type="javax.sql.DataSource" driverClassName="oracle.jdbc.OracleDriver" 
+		url="jdbc:oracle:thin:@10.184.54.153:10010:demadrid" username="LOCAL_USERNAME" password="LOCAL_PASSWORD" 
+		maxActive="100" maxIdle="30" maxWait="22000"
+		description="Connection to  Database for Applications" /-->
+</Context>

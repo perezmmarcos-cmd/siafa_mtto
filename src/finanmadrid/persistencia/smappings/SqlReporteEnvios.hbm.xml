@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+
+    <class name="finanmadrid.forms.procesos.factura.ReporteEnvioFacturas">
+        <id name="idBitFactura" type="java.math.BigDecimal">
+            <column name="ID_BIT_FACTURA" precision="22" scale="0" />
+        </id>
+        <property name="idFactura" type="java.lang.Long">
+            <column name="ID_FACTURA" precision="22" scale="0" />
+        </property>
+        <property name="nombre" type="java.lang.String">
+            <column name="NOMBRE" length="242" />
+        </property>
+        <property name="numeroContrato" type="java.lang.String">
+            <column name="NUMERO_CONTRATO" length="13" not-null="true" />
+        </property>
+        <property name="folioXml" type="java.lang.Long">
+            <column name="FOLIO_XML"  />
+        </property>
+        <property name="fechaEmision" type="java.util.Date">
+            <column name="FECHA_EMISION" length="7" />
+        </property>
+        <property name="descripcion" type="java.lang.String">
+            <column name="DESCRIPCION" length="300" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

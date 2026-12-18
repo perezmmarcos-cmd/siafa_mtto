@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+
+
+	<bean name="consultasAutorizacionesManejador" parent="siafaManejador" class="finanmadrid.dominio.autorizaciones.ConsultasAutorizacionesManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="observacionesManejador" ref="observacionesManejador" />
+	</bean>
+
+
+	<bean name="calificarManejador" parent="siafaManejador" class="finanmadrid.dominio.autorizaciones.detalleSolicitud.CalificarManejador">
+		<property name="catalogosService" ref="catalogosService" />
+		<property name="filterService" ref="filterService"/>
+		<property name="observacionesManejador" ref="observacionesManejador" />
+		<property name="usuarioManejador" ref="usuarioManejador" />
+		<property name="operadorManejador" ref="operadorManejador" />
+		<property name="operacionesEstadisticasManejador" ref="operacionesEstadisticasManejador"/>
+		<property name="solicitudesEstadisticasManejador" ref="solicitudesEstadisticasManejador"/>
+		<property name="facultadesManejador" ref="facultadesManejador"/>
+		<property name="controlSesionesManejador" ref="controlSesionesManejador"/>
+		<property name="prospectoManejador" ref="prospectoManejador"/>
+	</bean>
+	
+	<bean name="operadorManejador" class="finanmadrid.dominio.autorizaciones.operadores.OperadorManejador" 
+		parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="usuarioManejador" ref="usuarioManejador" />
+		<property name="facultadesManejador" ref="facultadesManejador"/>		
+	</bean>
+
+	<bean id="asignacionSolicitudesManejador" class="finanmadrid.dominio.procesos.autorizaciones.AsignacionSolicitudesManejador"
+		parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean id="administracionSolicitudesManejador" class="finanmadrid.dominio.autorizaciones.administracionSolicitudes.AdministracionSolicitudesManejador"
+		parent="siafaManejador">
+	</bean>
+
+	<bean name="solicitudesAnterioresManejador" class="finanmadrid.dominio.autorizaciones.detalleSolicitud.solsAnteriores.SolicitudesAnterioresManejador"
+		parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean  name="scoringManejador" class="finanmadrid.dominio.autorizaciones.detalleSolicitud.scoring.ScoringManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="indicadoresFinancierosManejador" ref="indicadoresFinancierosManejador"/>
+		<property name="buroCreditoManejador" ref="buroCreditoManejador"/>
+		<property name="nvoScoringManejador" ref="nvoScoringManejador"/>
+	</bean>
+	
+	<bean  name="nvoScoringManejador" class="finanmadrid.dominio.autorizaciones.detalleSolicitud.scoring.NvoScoringManejador"
+		parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="indicadoresFinancierosManejador" ref="indicadoresFinancierosManejador"/>
+		<property name="buroCreditoManejador" ref="buroCreditoManejador"/>
+	</bean>
+	
+	<bean  id="buroCreditoManejador" class="finanmadrid.comun.dominio.buroCredito.BuroCreditoManejador"
+		parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean id="consultaDocumentosManejador" class="finanmadrid.dominio.autorizaciones.detalleSolicitud.observaciones.ConsultaDocumentosManejador"
+		parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	<bean name="observacionesManejador" class="finanmadrid.dominio.autorizaciones.detalleSolicitud.observaciones.ObservacionesManejador"
+		parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="datosGeneralesMoralesManejador" class="finanmadrid.dominio.autorizaciones.detalleSolicitud.morales.DatosGeneralesMoralesManejador" parent="siafaManejador">
+    	<property name="refComercialesManejador" ref="refComercialesManejador"/>
+    	<property name="filterService" ref="filterService"/>   
+    	<property name="prospectoManejador" ref="prospectoManejador"/>
+    	<property name="domicilioManejador" ref="domiciliosManejador"/>
+    	<property name="telefonosManejador" ref="telefonosManejador"/>
+    </bean>
+	
+	<bean id="refComercialesManejador" class="finanmadrid.dominio.autorizaciones.detalleSolicitud.morales.RefComercialesManejador"
+		parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="creditoManejador" class="finanmadrid.dominio.autorizaciones.CreditoManejador" parent="siafaManejador" scope="request">
+	</bean>
+	
+    <bean id="calidadDatosManejador" class="finanmadrid.dominio.calidad.CalidadDatosManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="calificarManejador" ref="calificarManejador"/>
+	</bean>
+     
+</beans>

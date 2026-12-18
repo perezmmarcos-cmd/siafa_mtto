@@ -1,0 +1,24 @@
+#MyEclipse Hibernate Properties
+#Wed Sep 15 09:38:14 CDT 2010
+sessionFactoryName=finanmadrid.persistencia.pojo.HibernateSessionFactory
+genBasicCompId=true
+profile=
+daoSFId=
+version=3.1
+jndiPath=
+detectM2M=false
+reStrategyClass=
+detectO2O=false
+springDaoFile=
+useJavaTypes=true
+keyGenerator=assigned
+libInstallFolder=
+addLibs2Project=false
+genVersionTag=false
+sessionFactoryId=
+basePersistenceClass=
+genAnnotations=false
+reSettingsFile=/siafa_autorizaciones/hibernate.reveng.xml
+configFile=/siafa/src/hibernate.cfg.xml
+createConfigFile=false
+addLibs2Classpath=false

@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	<!-- OBJETOS CAPA WEB (ACTIONS) -->
+	<bean name="/autorizacionesBase" class="finanmadrid.actions.autorizaciones.AutorizacionBaseAction" abstract="true">
+		<property name="siafaManejador" ref="siafaManejador"/>
+		<property name="filterService" ref="filterService"/>
+		<property name="catalogosService" ref="catalogosService"/>
+		<property name="usuarioManejador" ref="usuarioManejador"/>
+		<property name="menusManejador" ref="menusManejador"/>
+	</bean>
+	
+	<bean name="/autorizacionesHome" class="finanmadrid.actions.autorizaciones.AutorizacionesHomeAction" parent="/autorizacionesBase" scope="request">
+		<property name="facultadesManejador" ref="facultadesManejador"/>
+	</bean>
+	
+	<bean name="/reasignacionSolicitudes" class="finanmadrid.actions.autorizaciones.administracionSolicitudes.ReasignacionSolicitudesAction" parent="/autorizacionesBase" scope="request">
+		<property name="administracionSolicitudesManejador" ref="administracionSolicitudesManejador"/>
+	</bean>
+	
+	<bean name="/catalogoOperadores" parent="/autorizacionesBase" 
+		class="finanmadrid.actions.autorizaciones.operadores.CatalogoOperadoresAction" scope="request">
+		<property name="operadorManejador" ref="operadorManejador"/>
+		<property name="facultadesManejador" ref="facultadesManejador"/>
+	</bean>
+	
+	<bean name="/edicionOperador" class="finanmadrid.actions.autorizaciones.operadores.EdicionOperadorAction" parent="/autorizacionesBase" scope="request">
+		<property name="operadorManejador" ref="operadorManejador"/>
+		<property name="facultadesManejador" ref="facultadesManejador"/>
+		<property name="estructuraVentasManejador" ref="estructuraVentasManejador"/>
+	</bean>
+	
+	<bean name="/reporteConsultaBuro" class="finanmadrid.actions.autorizaciones.reportes.ReporteConsultaBuroAction"
+		parent="/autorizacionesBase" scope="request">
+		<property name="buroCreditoManejador" ref="buroCreditoManejador"/>
+	</bean>
+	<bean name="/autorizacionSolicitudesAsignadas" class="finanmadrid.actions.autorizaciones.AutorizacionSolicitudesAsignadasAction"
+		parent="/autorizacionesBase" scope="request">
+		<property name="administracionSolicitudesManejador" ref="administracionSolicitudesManejador"/>
+	</bean>
+	<bean name="/consultaSolicitudesPorCriterio" class="finanmadrid.actions.autorizaciones.consultas.ConsultaSolicitudesPorCriterioAction" parent="/autorizacionesBase" scope="request">
+		<property name="consultasAutorizacionesManejador" ref="consultasAutorizacionesManejador"/>
+		<property name="creditoManejador" ref="creditoManejador"/>
+	</bean>
+	<bean name="/reporteSolicitudesAsignadasXLS" class="finanmadrid.xls.autorizaciones.SolicitudesAsignadasXLS" 
+		parent="/siafaBaseAction" scope="request">		
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	<bean name="/passwordBuroDeCredito" class="finanmadrid.actions.autorizaciones.buro.PasswordBuroDeCreditoAction"
+		parent="/autorizacionesBase" scope="request">
+		<property name="buroCreditoManejador" ref="buroCreditoManejador"/>
+	</bean>
+	<bean name="/detalleSolicitud" class="finanmadrid.actions.autorizaciones.detalleSolicitud.DetalleSolicitudAction"
+		parent="/autorizacionesBase" abstract="true" >
+		<property name="operacionesEstadisticasManejador" ref="operacionesEstadisticasManejador"/>
+		<property name="solicitudesEstadisticasManejador" ref="solicitudesEstadisticasManejador"/>
+		<property name="generadorExcel" ref="generadorExcel" />
+	</bean>
+	
+	<bean name="/solicitantes" class="finanmadrid.actions.autorizaciones.detalleSolicitud.SolicitantesAction"
+		parent="/detalleSolicitud" scope="request">	
+		<property name="solicitantePFManejador" ref="solicitantePFManejador"/>
+		<property name="datosLaboralesManejador" ref="datosLaboralesManejador"/>
+		<property name="informacionEconomicaManejador" ref="informacionEconomicaManejador"/>
+		<property name="datosConyugeManejador" ref="datosConyugeManejador"/>
+		<property name="datosGeneralesMoralesManejador" ref="datosGeneralesMoralesManejador"/>
+		<property name="prospectoManejador"	ref="prospectoManejador"/>
+		<property name="telefonosManejador"	ref="telefonosManejador"/>
+		<property name="domicilioManejador"	ref="domiciliosManejador"/>
+		<property name="refPersonalesManejador"	ref="refPersonalesManejador"/>
+	</bean>
+	
+	<bean name="/calificacion" class="finanmadrid.actions.autorizaciones.detalleSolicitud.CalificacionAction" 
+		parent="/detalleSolicitud" scope="request">
+		<property name="datosUnidadManejador" ref="datosUnidadManejador"/>
+		<property name="calificarManejador" ref="calificarManejador"/>
+		<property name="creditoManejador" ref="creditoManejador"/>
+		<property name="observacionesManejador" ref="observacionesManejador" />
+		<property name="expedientesManejador" ref="expedientesManejador" />
+		<property name="segurosManejador" ref="segurosManejador" />
+	</bean>
+	
+	<bean name="/excepciones" class="finanmadrid.actions.autorizaciones.detalleSolicitud.DetalleExcepcionAction" 
+		parent="/detalleSolicitud" scope="request">
+		<property name="datosUnidadManejador" ref="datosUnidadManejador"/>
+		<property name="calificarManejador" ref="calificarManejador"/>
+		<property name="observacionesManejador" ref="observacionesManejador" />
+	</bean>
+		
+	<bean name="/detalleSolicitudes" class="finanmadrid.actions.autorizaciones.detalleSolicitud.SolicitantesAction"
+		parent="/detalleSolicitud" scope="request">				
+	</bean>
+	
+	<bean name="/datosUnidad" class="finanmadrid.actions.autorizaciones.detalleSolicitud.DatosUnidadAction" parent="/detalleSolicitud" scope="request">		
+		<property name="datosUnidadManejador" ref="datosUnidadManejador"/>
+		<property name="observacionesManejador" ref="observacionesManejador" />
+	</bean>
+	
+	<bean name="/detallePagosExtraordinarios" class="finanmadrid.actions.autorizaciones.detalleSolicitud.DetallePagosExtraordinariosAction"
+		parent="/autorizacionesBase" scope="request">
+		<property name="datosUnidadManejador" ref="datosUnidadManejador"/>
+	</bean>
+		
+	<bean name="/observacionesAutorizaciones" class="finanmadrid.actions.autorizaciones.detalleSolicitud.ObservacionesAction" 
+		parent="/detalleSolicitud" scope="request">
+		<property name="consultaDocumentosManejador" ref="consultaDocumentosManejador" />
+		<property name="solicitantePFManejador" ref="solicitantePFManejador" />		
+		<property name="observacionesManejador" ref="observacionesManejador" />
+		<property name="datosGeneralesMoralesManejador" ref="datosGeneralesMoralesManejador"/>
+		<property name="creditoManejador" ref="creditoManejador"/>
+	</bean>
+	
+	<bean name="/solicitudesAnteriores" class="finanmadrid.actions.autorizaciones.detalleSolicitud.SolicitudesAnterioresAction"
+		parent="/detalleSolicitud" scope="request">
+		<property name="solicitudesAnterioresManejador" ref="solicitudesAnterioresManejador"/>
+	</bean>
+	
+	<bean name="/detalleSolAnteriores" class="finanmadrid.actions.autorizaciones.detalleSolicitud.DetalleSolicitudesAnterioresAction"
+		parent="/detalleSolicitud" scope="request">
+		<property name="observacionesManejador" ref="observacionesManejador"/>
+		<property name="datosUnidadManejador" ref="datosUnidadManejador"/>
+		<property name="solicitudesAnterioresManejador" ref="solicitudesAnterioresManejador"/>
+	</bean>
+	
+	<bean name="/buroDeCredito" class="finanmadrid.actions.autorizaciones.detalleSolicitud.BuroCreditoAction"
+		parent="/detalleSolicitud" scope="request">
+		<property name="buroCreditoManejador" ref="buroCreditoManejador"/>
+		<property name="domicilioManejador" ref="domiciliosManejador"/>
+		<property name="observacionesManejador" ref="observacionesManejador" />
+	</bean>
+	
+    <bean name="/BuroFormalizadorAction" class="finanmadrid.actions.autorizaciones.detalleSolicitud.BuroFormalizadorAction" parent="/siafaBaseAction" scope="request">
+		<property name="buroCreditoManejador" ref="buroCreditoManejador"/>
+		<property name="filterService" ref="filterService"/>
+		<property name="domicilioManejador" ref="domiciliosManejador"/>
+	</bean>
+	
+	<bean name="/reporteBuroDeCredito" class="finanmadrid.actions.autorizaciones.detalleSolicitud.ReporteBuroDeCreditoAction"
+		parent="/autorizacionesBase" scope="request">
+	</bean>
+	
+	<bean name="/scoring" class="finanmadrid.actions.autorizaciones.detalleSolicitud.ScoringAction" parent="/detalleSolicitud" scope="request">
+		<property name="scoringManejador" ref="scoringManejador"/>
+		<property name="nvoScoringManejador" ref="nvoScoringManejador"/>
+		<property name="observacionesManejador" ref="observacionesManejador" />
+		<property name="creditoManejador" ref="creditoManejador"/>
+	</bean>
+	
+	<bean name="/scoringReglasElicitadas" class="finanmadrid.actions.autorizaciones.detalleSolicitud.ScoringReglasElicitadasAction" 
+		parent="/autorizacionesBase" scope="request">
+	</bean>
+	
+	<bean name="/CalidadDatosAction" parent="/menuSiafaAction" class="finanmadrid.actions.calidad.CalidadDatosAction">
+			<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="/CalidadEstatusAction" parent="/menuSiafaAction" class="finanmadrid.actions.calidad.CalidadEstatusAction">
+			<property name="filterService" ref="filterService"/>
+			<property name="pucBucWsManejador" ref="pucBucWsManejador" />
+			<property name="serverClientLocator" ref="serverClientLocator" />
+			<property name="calidadDatosManejador" ref="calidadDatosManejador" />
+	</bean>
+	<bean name="/CalidadExpediennteAction" parent="/menuSiafaAction" class="finanmadrid.actions.calidad.CalidadExpediennteAction">
+			<property name="expedientesManejador" ref="expedientesManejador" />
+			<property name="validacionExpedienteManejador" ref="validacionExpedienteManejador" />
+			<property name="procesosActivosManejador" ref="procesosActivosManejador" />
+			<property name="filterService" ref="filterService"/>
+	</bean>
+	<bean name="/CalidadCajaAction" parent="/menuSiafaAction" class="finanmadrid.actions.calidad.CalidadCajaAction">
+			<property name="filterService" ref="filterService"/>
+			<property name="observacionesManejador" ref="observacionesManejador"/>
+			<property name="aperturaObservacionesManejador" ref="aperturaObservacionesManejador"/>
+	</bean>
+	<bean name="/CalidadCalendarioAction" parent="/menuSiafaAction" class="finanmadrid.actions.calidad.CalidadCalendarioAction">
+			<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="/IneSolicitudesAction" parent="/siafaBaseAction" class="finanmadrid.actions.autorizaciones.detalleSolicitud.IneSolicitudesAction">
+				<property name="filterService" ref="filterService"/>
+	</bean>	
+	
+	<bean name="/CalidadIneAction" parent="/siafaBaseAction" class="finanmadrid.actions.calidad.CalidadIneAction">
+				<property name="filterService" ref="filterService"/>
+	</bean>	
+	
+	<bean name="/CalidadInfoAction" parent="/siafaBaseAction" class="finanmadrid.actions.calidad.CalidadInfoAction">
+				<property name="filterService" ref="filterService"/>
+				<property name="buroCreditoManejador" ref="buroCreditoManejador"/>
+				<property name="refPersonalesManejador" ref="refPersonalesManejador" />
+	</bean>	
+	
+	<bean name="/AnalisisCredito" parent="/siafaBaseAction" class="finanmadrid.actions.autorizaciones.detalleSolicitud.AnalisisCreditoAction" scope="request">		
+				<property name="filterService" ref="filterService"/>
+				<property name="creditoManejador" ref="creditoManejador"/>
+	</bean>
+
+	<bean name="/PrAutorizacionesAction" parent="/siafaBaseAction" class="finanmadrid.actions.autorizaciones.detalleSolicitud.PrAutorizacionesAction" scope="request">		
+				<property name="creditoManejador" ref="creditoManejador"/>
+	</bean>
+
+	<bean name="/EstudioSocioeconomicoAction" parent="/siafaBaseAction" class="finanmadrid.actions.autorizaciones.detalleSolicitud.EstudioSocioeconomicoAction" scope="request">		
+				<property name="filterService" ref="filterService"/>
+				<property name="creditoManejador" ref="creditoManejador"/>
+				<property name="observacionesManejador" ref="observacionesManejador"/>
+	</bean>
+	
+	<bean name="/CatalogoScoringAdminAction" parent="/siafaBaseAction" class="finanmadrid.actions.autorizaciones.detalleSolicitud.CatalogoScoringAdminAction" scope="request">		
+				<property name="filterService" ref="filterService"/>
+				<property name="creditoManejador" ref="creditoManejador"/>
+				<property name="observacionesManejador" ref="observacionesManejador"/>
+	</bean>
+	
+	<bean name="/ActividadEmpresarialAutorizaAction" parent="/siafaBaseAction" class="finanmadrid.actions.autorizaciones.detalleSolicitud.ActividadEmpresarialAutorizaAction" scope="request">		
+				<property name="filterService" ref="filterService"/>
+				<property name="creditoManejador" ref="creditoManejador"/>
+	</bean>
+	
+	<bean name="/ListasNegrasBusquedaAction" parent="/siafaBaseAction" class="finanmadrid.actions.autorizaciones.detalleSolicitud.ListasNegrasBusquedaAction" scope="request">		
+				<property name="filterService" ref="filterService"/>
+				<property name="creditoManejador" ref="creditoManejador"/>
+				<property name="consultasAutorizacionesManejador" ref="consultasAutorizacionesManejador"/>
+	</bean>
+
+	<bean name="/SeleccionPlanesSubprimeAction" parent="/siafaBaseAction" class="finanmadrid.actions.autorizaciones.detalleSolicitud.SeleccionPlanesSubprimeAction" scope="request">		
+				<property name="filterService" ref="filterService"/>
+				<property name="creditoManejador" ref="creditoManejador"/>
+				<property name="observacionesManejador" ref="observacionesManejador"/>
+	</bean>
+	
+	<bean name="/EstatusIncompletoAction" parent="/siafaBaseAction" class="finanmadrid.actions.autorizaciones.detalleSolicitud.EstatusIncompletoAction" scope="request">		
+				<property name="filterService" ref="filterService"/>
+				<property name="creditoManejador" ref="creditoManejador"/>
+				<property name="observacionesManejador" ref="observacionesManejador"/>
+	</bean>
+	
+</beans>

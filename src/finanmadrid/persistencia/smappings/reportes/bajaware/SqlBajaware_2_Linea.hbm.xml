@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.reportesCIBanco.SqlBajaware_2_Linea" mutable="false">
+    	
+    	<id name="idLine" type="java.lang.String">
+			<column name="IdLine" length="50"/>
+		</id>
+		
+		<property name="idCli" type="java.lang.String">
+			<column name="IdCli" length="50"/>
+		</property>
+		
+		<property name="cartera" type="java.lang.String">
+			<column name="Cartera" length="50"/>
+		</property>
+		
+		<property name="orig" type="java.lang.String">
+			<column name="Orig" length="50"/>
+		</property>
+		
+		<property name="teLine" type="java.lang.String">
+			<column name="TLine" length="50"/>
+		</property>
+		
+		<property name="fchAutLin" type="java.lang.String">
+			<column name="FchAutLin" length="50"/>
+		</property>
+		
+		<property name="fchLimDis" type="java.lang.String">
+			<column name="FchLimDis" length="50"/>
+		</property>
+		
+		<property name="fchVtoLin" type="java.lang.String">
+			<column name="FchVtoLin" length="50"/>
+		</property>
+		
+		<property name="montoLin" type="java.lang.String">
+			<column name="MontoLin" length="50"/>
+		</property>
+		
+		<property name="divLin" type="java.lang.String">
+			<column name="DivLin" length="50"/>
+		</property>
+		
+		<property name="prelPag" type="java.lang.String">
+			<column name="PrelPag" length="50"/>
+		</property>
+		
+		<property name="revocab" type="java.lang.String">
+			<column name="Revocab" length="50"/>
+		</property>
+		
+		<property name="prodLin" type="java.lang.String">
+			<column name="ProdLin" length="50"/>
+		</property>
+		
+		<property name="destino" type="java.lang.String">
+			<column name="Destino" length="50"/>
+		</property>
+		
+		<property name="frecPagCap" type="java.lang.String">
+			<column name="FrecPagCap" length="50"/>
+		</property>
+		
+		<property name="frecPagInt" type="java.lang.String">
+			<column name="FrecPagInt" length="50"/>
+		</property>
+		
+		<property name="teTasa" type="java.lang.String">
+			<column name="TTasa" length="50"/>
+		</property>
+		
+		<property name="tasaRef" type="java.lang.String">
+			<column name="TasaRef" length="50"/>
+		</property>
+		
+		<property name="gjusTasa" type="java.lang.String">
+			<column name="AjusTasa" length="50"/>
+		</property>
+		
+		<property name="opAjust" type="java.lang.String">
+			<column name="OpAjust" length="50"/>
+		</property>
+		
+		<property name="graciaCap" type="java.lang.String">
+			<column name="GraciaCap" length="50"/>
+		</property>
+		
+		<property name="graciaInt" type="java.lang.String">
+			<column name="GraciaInt" length="50"/>
+		</property>
+		
+		<property name="comxApertMnt" type="java.lang.Double">
+			<column name="ComxApertMnt" length="50"/>
+		</property>
+		
+		<property name="comxApertPrcn" type="java.lang.String">
+			<column name="ComxApertPrcn" length="50"/>
+		</property>
+		
+		<property name="consecLin" type="java.lang.String">
+			<column name="ConsecLin" length="50"/>
+		</property>
+		    	
+       
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SqlRptMultivaMovimientosDiarios" mutable="false">
+       
+              
+		<id name="id" type="java.lang.Long">
+			<column name="id" precision="12" scale="0" />
+		</id>
+       
+		<property name="noCredito" type="java.lang.Long">
+			<column name="no_credito" precision="12" scale="0" />
+		</property>
+					
+		<property name="nombreCliente" type="java.lang.String">
+			<column name="nombre_cliente" length="200" />
+		</property>
+	
+		<property name="fechaDisposicion" type="java.util.Date">
+			<column name="fecha_disposicion" length="7" />
+		</property>
+	
+		<property name="fechaVencimiento" type="java.util.Date">
+			<column name="fecha_vencimiento" length="7" />
+		</property>
+	
+		<property name="tasaInteres" type="java.lang.Double">
+			<column name="tasa_interes" precision="14" scale="2" />
+		</property>
+	
+		<property name="importeCredito" type="java.lang.Double" >
+			<column name="importe_credito" precision="14" scale="2" />
+		</property>
+	
+		<property name="saldo" type="java.lang.Double">
+			<column name="saldo" precision="14" scale="2" />
+		</property>
+	
+		<property name="interes" type="java.lang.Double" insert="false" update="false">
+			<column name="interes" precision="14" scale="2" />
+		</property>
+	
+		<property name="fechaAppCapital" type="java.util.Date">
+			<column name="fecha_app_capital" length="7" />
+		</property>	
+		<property name="fechaCobroCapital" type="java.util.Date">
+			<column name="fecha_cobro_capital" length="7" />
+		</property>	
+		<property name="montoPagoCapital" type="java.lang.Double">
+			<column name="monto_pago_capital" precision="14" scale="2" />
+		</property>
+	
+		<property name="fechaAppInteres" type="java.util.Date">
+			<column name="fecha_app_interes" length="7" />
+		</property>
+	
+		<property name="fechaCobroInteres" type="java.util.Date">
+			<column name="fecha_cobro_interes" length="7" />
+		</property>
+	
+		<property name="montoPagoIntereses" type="java.lang.Double">
+			<column name="monto_pago_interes" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="fechaAppIva" type="java.util.Date">
+			<column name="fecha_app_iva" length="7" />
+		</property>	
+		<property name="fechaCobroIva" type="java.util.Date">
+			<column name="fecha_cobro_iva" length="7" />
+		</property>	
+		<property name="montoPagoIva" type="java.lang.Double">
+			<column name="monto_pago_iva" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="fechaAppAbonoCapital" type="java.util.Date">
+			<column name="fecha_app_abono_capital" length="7" />
+		</property>	
+		<property name="fechaCobroAbonoCapital" type="java.util.Date">
+			<column name="fecha_abono_capital" length="7" />
+		</property>	
+		<property name="montoAbonoCapital" type="java.lang.Double">
+			<column name="monto_abono_capital" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="fechaAppCapitalAdela" type="java.util.Date">
+			<column name="fecha_app_capital_adela" length="7" />
+		</property>	
+		<property name="fechaCobroCapitalAdela" type="java.util.Date">
+			<column name="fecha_capital_adela" length="7" />
+		</property>	
+		<property name="montoCapitalAdela" type="java.lang.Double">
+			<column name="monto_capital_adela" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="fechaAppInteresesAdela" type="java.util.Date">
+			<column name="fecha_app_interes_adela" length="7" />
+		</property>	
+		<property name="fechaCobroInteresesAdela" type="java.util.Date">
+			<column name="fecha_interes_adela" length="7" />
+		</property>	
+		<property name="montoInteresesAdela" type="java.lang.Double">
+			<column name="monto_interes_adela" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="fechaAppIvaAdela" type="java.util.Date">
+			<column name="fecha_app_iva_adela" length="7" />
+		</property>	
+		<property name="fechaCobroIvaAdela" type="java.util.Date">
+			<column name="fecha_iva_adela" length="7" />
+		</property>	
+		<property name="montoIvaAdela" type="java.lang.Double">
+			<column name="monto_iva_adela" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="fechaAppLiquidacion" type="java.util.Date">
+			<column name="fecha_app_liq_capital" length="7" />
+		</property>	
+		<property name="fechaLiquidacion" type="java.util.Date">
+			<column name="fecha_liq" length="7" />
+		</property>	
+		<property name="montoLiqCapital" type="java.lang.Double">
+			<column name="monto_liq_capital" precision="14" scale="2" />
+		</property>	
+		<property name="montoLiqInteres" type="java.lang.Double">
+			<column name="monto_liq_interes" precision="14" scale="2" />
+		</property>
+		<property name="montoLiqIva" type="java.lang.Double">
+			<column name="monto_liq_iva" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="fechaAppCapitalVencido" type="java.util.Date">
+			<column name="fecha_app_capital_ven" length="7" />
+		</property>	
+		<property name="fechaCobroCapitalVencido" type="java.util.Date">
+			<column name="fecha_capital_ven" length="7" />
+		</property>	
+		<property name="montoPagoCapitalVencido" type="java.lang.Double">
+			<column name="monto_capital_ven" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="fechaAppInteresVencido" type="java.util.Date">
+			<column name="fecha_app_interes_ven" length="7" />
+		</property>	
+		<property name="fechaCobroInteresVencido" type="java.util.Date">
+			<column name="fecha_interes_ven" length="7" />
+		</property>	
+		<property name="montoPagoInteresVencido" type="java.lang.Double">
+			<column name="monto_interes_ven" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="fechaAppIvaInteres" type="java.util.Date">
+			<column name="fecha_app_iva_interes" length="7" />
+		</property>	
+		<property name="fechaCobroIvaInteres" type="java.util.Date">
+			<column name="fecha_iva_interes" length="7" />
+		</property>	
+		<property name="montoPagoIvaInteres" type="java.lang.Double">
+			<column name="monto_iva_interes" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="fechaAppInteresMoratorio" type="java.util.Date">
+			<column name="fecha_app_interes_mora" length="7" />
+		</property>	
+		<property name="fechaCobroInteresMoratorio" type="java.util.Date">
+			<column name="fecha_interes_mora" length="7" />
+		</property>	
+		<property name="montoInteresMoratorio" type="java.lang.Double">
+			<column name="monto_interes_mora" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="fechaAppIvaIntMoratorios" type="java.util.Date">
+			<column name="fecha_app_iva_int_mora" length="7" />
+		</property>	
+		<property name="fechaCobroIvaIntMoratorios" type="java.util.Date">
+			<column name="fecha_iva_int_mora" length="7" />
+		</property>	
+		<property name="montoIvaIntMoratorios" type="java.lang.Double">
+			<column name="monto_iva_int_mora" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="situacioncredito" type="java.lang.String">
+			<column name="situacion_credito" length="10"/>
+		</property>
+	
+	
+		<property name="diasAtraso" type="java.lang.Long">
+			<column name="dias_atraso" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="coutaT24" type="java.lang.Double">
+			<column name="couta_T24" precision="14" scale="2" />
+		</property>
+		<property name="fechaProxAmortizacion" type="java.util.Date">
+			<column name="fecha_proxima_amortiza" length="7" />
+		</property>	
+		<property name="principalProxVencer" type="java.lang.Double">
+			<column name="principal" precision="14" scale="2" />
+		</property>	
+		<property name="interesProxVencer" type="java.lang.Double">
+			<column name="interes" precision="14" scale="2" />
+		</property>	
+		<property name="ivaProxVencer" type="java.lang.Double">
+			<column name="iva" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="capitalVencido" type="java.lang.Double">
+			<column name="capital_ven" precision="14" scale="2" />
+		</property>	
+		<property name="interesVencido" type="java.lang.Double">
+			<column name="interes_ven" precision="14" scale="2" />
+		</property>	
+		<property name="ivaInteres" type="java.lang.Double">
+			<column name="iva_interes" precision="14" scale="2" />
+		</property>
+	
+	
+		<property name="interesMoratorio" type="java.lang.Double">
+			<column name="interes_mora" precision="14" scale="2" />
+		</property>
+	
+		<property name="ivaInteresMoratorio" type="java.lang.Double">
+			<column name="iva_interes_mora" precision="14" scale="2" />
+		</property>
+		
+	</class>
+</hibernate-mapping>

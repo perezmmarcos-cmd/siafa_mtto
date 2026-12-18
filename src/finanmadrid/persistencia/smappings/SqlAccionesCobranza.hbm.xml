@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlAccionesCobranza" >
+		<composite-id name="id" class="finanmadrid.persistencia.pojo.SqlAccionesCobranzaId">
+			<key-many-to-one name="operaciones" class="finanmadrid.persistencia.pojo.Operaciones" lazy="false">
+				<column name="ID_OPER" precision="6" scale="0" />
+			</key-many-to-one>
+			<key-property name="kidDetCobro" type="java.lang.Long">
+	            <column name="kid_det_cobro" precision="16" scale="0" />
+			</key-property>
+			<key-property name="kidAccionCobranza" type="java.lang.Long">
+	            <column name="kid_acccion_cobranza" precision="14" scale="0" />
+			</key-property>
+		</composite-id>
+		<many-to-one name="detCobros" class="finanmadrid.persistencia.pojo.DetCobros" fetch="select" lazy="false">
+            <column name="id_det_cobro" precision="16" scale="0" />
+		</many-to-one>
+		<many-to-one name="accionesCobranza" class="finanmadrid.persistencia.pojo.AccionesCobranza" fetch="select" lazy="false">
+            <column name="id_acccion_cobranza" precision="14" scale="0" />
+		</many-to-one>
+		<many-to-one name="relDetalleCartera" class="finanmadrid.persistencia.pojo.RelDetalleCartera" fetch="select" lazy="false">
+			<column name="id_rel_detalle_cartera" precision="14" scale="0" />
+		</many-to-one>
+		<many-to-one name="empresasCartera" class="finanmadrid.persistencia.pojo.EmpresasCartera" fetch="select" lazy="false">
+			<column name="id_empresa_Cartera" precision="14" scale="0" />
+		</many-to-one>
+		<property name="fecha" type="java.util.Date">
+			<column name="fecha" length="7" />
+		</property>
+		<property name="activa" type="java.lang.String">
+			<column name="activa" length="2" />
+		</property>
+	</class>
+</hibernate-mapping>

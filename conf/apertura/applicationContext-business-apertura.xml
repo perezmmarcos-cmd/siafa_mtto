@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+	<bean name="cotizacionesManejador" parent="siafaManejador" class="finanmadrid.dominio.apertura.cotizador.CotizacionesManejador">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="simuladorManejador" parent="siafaManejador" class="finanmadrid.dominio.apertura.cotizador.SimuladorManejador">
+	</bean>
+	
+	<bean name="aperturaConsultaManejador" parent="siafaManejador" class="finanmadrid.dominio.apertura.consultas.AperturaConsultaManejador">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="aperturaObservacionesManejador" parent="siafaManejador" class="finanmadrid.dominio.apertura.consultas.AperturaObservacionesManejador">
+	</bean>
+	
+	<bean name="estructuraVentasManejador" parent="siafaManejador" class="finanmadrid.dominio.comercial.EstructuraVentasManejador">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="accesoriosFinanManejador" parent="siafaManejador" class="finanmadrid.dominio.operaciones.AccesoriosFinanManejador">
+		<property name="filterService" ref="filterService" />
+		<property name="catalogosService" ref="catalogosService"/>
+	</bean>
+
+	<bean name="tarifaManejador" parent="siafaManejador" class="finanmadrid.dominio.operacionesFinanmadrid.TarifaManejador">
+		<property name="filterService" ref="filterService" />
+		<property name="amortizacionManejador" ref="amortizacionManejador" />
+	</bean>
+	
+	<bean name="varianteManejador" parent="siafaManejador" class="finanmadrid.dominio.operacionesFinanmadrid.VarianteManejador">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	
+	<bean name="domiciliosManejador" class="finanmadrid.dominio.domicilios.DomiciliosManejador" parent="siafaManejador">
+		<property name="prospectoManejador" ref="prospectoManejador" />
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="telefonosManejador" class="finanmadrid.dominio.telefonos.TelefonosManejador" parent="siafaManejador">
+		<property name="prospectoManejador" ref="prospectoManejador" />
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="clientesManejador" class="finanmadrid.dominio.clientes.ClientesManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="bitacoraSolicitudesManejador" class="finanmadrid.dominio.solicitud.BitacoraSolicitudesManejador" parent="siafaManejador">
+	</bean>	
+		
+	<bean name="catManejador" parent="siafaManejador" class="finanmadrid.dominio.operacionesFinanmadrid.CostoAnualTotalManejador">
+		<property name="amortizacionManejador" ref="amortizacionManejador" />	
+	</bean>
+	
+	<bean name="multiCotizadorManejador" parent="siafaManejador" class="finanmadrid.dominio.apertura.cotizador.MultiCotizadorManejador">
+			<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="multiCotizadorWsManejador" parent="siafaManejador" class="finanmadrid.dominio.servicios.MultiCotizadorWsManejador">
+			<property name="multiCotizadorManejador" ref="multiCotizadorManejador" />
+			<property name="datosUnidadManejador" ref="datosUnidadManejador" />
+			<property name="vehiculosManejador" ref="vehiculosManejador" />
+			<property name="serverClientLocator" ref="serverClientLocator" />
+<!--			<property name="multiCotizadorWsMurguiaManejador" ref="multiCotizadorWsMurguiaManejador" />-->
+	</bean>
+	
+	<bean name="emisionCotizadorManejador" parent="siafaManejador" class="finanmadrid.dominio.apertura.cotizador.EmisionCotizadorManejador">
+			<property name="filterService" ref="filterService"/>
+			<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>
+	</bean>
+	
+	<bean name="restructurarImpresoManejador" parent="siafaManejador" class="finanmadrid.dominio.apertura.RestructurarImpresoManejador">
+			<property name="emisionWsManejador" ref="emisionWsManejador"/>
+			<property name="observacionesManejador" ref="observacionesManejador" />
+	</bean>
+	
+	
+	<bean name="multiCotizadorMurguiaManejador" parent="siafaManejador" class="finanmadrid.dominio.apertura.cotizador.MultiCotizadorMurguiaManejador">
+			<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="multiCotizadorWsMurguiaManejador" parent="siafaManejador" class="finanmadrid.dominio.servicios.MultiCotizadorWsMurguiaManejador">
+			<property name="multiCotizadorMurguiaManejador" ref="multiCotizadorMurguiaManejador" />
+			<property name="emisionCotizadorManejador" ref="emisionCotizadorManejador" />
+			<property name="multiCotizadorManejador" ref="multiCotizadorManejador" />
+			<property name="datosUnidadManejador" ref="datosUnidadManejador" />
+			<property name="vehiculosManejador" ref="vehiculosManejador" />
+			<property name="serverClientLocator" ref="serverClientLocator" />
+			<property name="domiciliosManejador" ref="domiciliosManejador" />
+	</bean>
+	
+	<bean name="consultasPucBucManejador" parent="siafaManejador" class="finanmadrid.dominio.pucbuc.ConsultasPucBucManejador" >		
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="pucBucWsManejador" parent="siafaManejador" class="finanmadrid.dominio.pucbuc.PucBucWsManejador" >		
+		<property name="filterService" ref="filterService" />
+		<property name="consultasPucBucManejador" ref="consultasPucBucManejador" />
+		<property name="telefonosManejador" ref="telefonosManejador" />
+		<property name="serverClientLocator" ref="serverClientLocator" />
+		<property name="wsPldManejador" ref="wsPldService" />
+	</bean>
+	
+	<bean name="accionistasManejador" parent="siafaManejador" class="finanmadrid.dominio.apertura.AccionistasManejador" >		
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="documentosWsManejador" parent="siafaManejador" class="finanmadrid.dominio.documentos.DocumentosWsManejador" >           
+       <property name="serverClientLocator" ref="serverClientLocator" />
+       <property name="filterService" ref="filterService" />
+    </bean>
+	
+</beans>

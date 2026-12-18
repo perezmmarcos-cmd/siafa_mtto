@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlComisionesOperacion" mutable="false">
+        <id name="idOper" type="java.lang.Long">
+            <column name="id_oper" precision="6" scale="0" />
+        </id>
+        <property name="numeroContrato" type="java.lang.String">
+            <column name="numero_contrato" length="13" not-null="true" />
+        </property>
+        <property name="fechaActivacion" type="java.util.Date">
+            <column name="fecha_activacion" />
+        </property>
+        <property name="cveStatus" type="java.lang.Long">
+           <column name="CVE_STATUS" precision="3" scale="0" />
+        </property>
+       <property name="estatus" type="java.lang.String">
+            <column name="estatus" length="30" not-null="true" />
+        </property>
+       
+		<many-to-one name="cliente" class="finanmadrid.persistencia.pojo.VwClientesProspecto" fetch="select" lazy="false" update="false">
+            <column name="id_cliente" precision="6" scale="0" />
+        </many-to-one>
+        <many-to-one name="asesor" class="finanmadrid.persistencia.pojo.DatosPerNiveles" fetch="select" lazy="false" update="false">
+            <column name="id_asesor" precision="6" scale="0" />
+        </many-to-one>
+		<many-to-one name="prescriptor" class="finanmadrid.persistencia.pojo.DatosPerNiveles" fetch="select" lazy="false" update="false">
+            <column name="id_prescriptor" precision="6" scale="0" />
+        </many-to-one>
+		
+        <property name="importeFinanciado" type="java.lang.Double">
+        	<column name="importe_financiado" precision="22" scale="0" />
+		</property>
+        <property name="comisionInicial" type="java.lang.Double">
+        	<column name="comision_inicial" precision="22" scale="0" />
+		</property>
+		 <property name="comisionActual" type="java.lang.Double">
+        	<column name="comision_actual" precision="22" scale="0" />
+		</property>
+        <property name="importePagado" type="java.lang.Double">
+        	<column name="importe_pagado" precision="22" scale="0" />
+		</property>
+    </class>
+</hibernate-mapping>

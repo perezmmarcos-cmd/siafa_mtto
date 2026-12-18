@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SeguimientoComercialDiarioCuadroPlazo" mutable="false">
+	    <id name="plazo" type="java.lang.Long">
+            <column name="PLAZO" />
+            <generator class="assigned" />
+        </id>
+		<property name="noContratos" type="java.lang.Long" >
+			<column name="NO_CONTRATOS" />
+		</property>
+		<property name="montoColocacion" type="java.lang.Double">
+			<column name="MONTO_COLOCACION" precision="14" scale="2" />
+		</property>
+		<property name="cantPor" type="java.lang.Float" >
+			<column name="CANT_POR" precision="14" scale="2" />
+		</property>
+		<property name="montoPor" type="java.lang.Float" >
+			<column name="MONTO_POR" precision="14" scale="2" />
+		</property>
+
+	
+	</class>
+</hibernate-mapping>

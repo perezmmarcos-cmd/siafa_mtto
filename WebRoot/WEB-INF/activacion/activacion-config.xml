@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+<struts-config>
+	<form-beans>
+		<form-bean name="frmMenuActiva" type="finanmadrid.forms.activacion.ActivacionForm"/>
+		<form-bean name="frmSegRepre" type="finanmadrid.forms.activacion.SegRepreForm"/>
+		<form-bean name="frmSubeArchivoForm" type="finanmadrid.forms.activacion.SubeArchivoForm" />
+		<form-bean name="frmSeguroVidaMurguiaZurichPdf" type="finanmadrid.forms.activacion.SeguroVidaMetLifePdfForm"/>
+		
+	</form-beans>    	
+	<action-mappings>
+		<action 
+			attribute="frmMenuActiva"
+			input="/activacion/menuActivaciones.jsp" 
+			name="frmMenuActiva" 
+			path="/MenuActiva" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">		
+				<forward name="EXITO" path="/activacion/menuActivaciones.jsp" redirect="false" />
+				<forward name="FALLA" path="/activacion/menuActivaciones.jsp" redirect="false" />
+		</action>
+		<action
+      		attribute="frmSubeArchivoForm"
+      	    input="/activacion/subeArchivo.jsp"
+      		name="frmSubeArchivoForm"
+      		path="/activacion/SubeArchivo"
+      		scope="request"
+      		type="finanmadrid.actions.activacion.SubeArchivoAction"
+      		validate="false">
+      		<forward name="EXITO" path="/activacion/cargoArchivo.jsp" />
+      		<forward name="FALLA" path="/activacion/subeArchivo.jsp" />
+    	</action>
+    	<action
+			attribute="siafaForm"
+			path="/SeguroVidaMurguiaMetLifePDF"
+			scope="request"
+			name="frmSeguroVidaMurguiaZurichPdf"
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    </action>	
+    	
+	</action-mappings>
+</struts-config>

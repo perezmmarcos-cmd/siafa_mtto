@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+        http://www.springframework.org/schema/tx 
+        http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+	<bean name="/criteriosConsulta" class="finanmadrid.actions.consulta.CriteriosConsultaAction" parent="/menuSiafaAction" scope="request">
+			<property name="criteriosConsultaManejador" ref="criteriosConsultaManejador"/>
+			<property name="facultadesManejador" ref="facultadesManejador"/>
+	</bean>
+	
+	
+	<bean name="/ExpedientesAbiertosAction" class="finanmadrid.actions.consulta.ExpedientesAbiertosAction" parent="/menuSiafaAction" scope="request">
+			<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="/consultas/cambioEstatusAction" class="finanmadrid.actions.consulta.CambioEstatusAction" parent="/menuSiafaAction" scope="request" lazy-init="true">
+			<property name="criteriosConsultaManejador" ref="criteriosConsultaManejador"/>
+			<property name="cambioEstatusManejador" ref="cambioEstatusManejador"/>
+	</bean>
+	
+	<bean name="/ConsultaActualizaPolizaAutoAction" class="finanmadrid.actions.consulta.ConsultaActualizaPolizaAutoAction" parent="/siafaBaseAction">
+			<property name="consultaActualizaPolizaAutoManejador" ref="consultaActualizaPolizaAutoManejador"/>
+			<property name="catalogosManejador" ref="catalogosService"/>
+
+	</bean>
+
+</beans>

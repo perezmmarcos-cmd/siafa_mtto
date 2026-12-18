@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlCuentasContabilidad" >
+
+		<id name="idOper"	column="id_oper" type="java.lang.Long"/>	
+		
+		<property name="numeroContrato"	column="numero_contrato" type="java.lang.String"/>	
+  		<property name="estatus"	column="estatus" type="java.lang.String"/>	
+  		<property name="fechaRia"	column="fecha_ria" type="java.util.Date"/>
+  		<property name="mesesDif"	column="meses_dif" type="java.lang.Integer"/>
+  		
+  		<property name="capVigEx"	column="cap_vig_ex" type="java.math.BigDecimal"/>
+  		<property name="capVigNoEx"	column="cap_vig_no_ex" type="java.math.BigDecimal"/>
+  		<property name="capVenEx"	column="cap_ven_ex" type="java.math.BigDecimal"/>
+  		<property name="capVenNoEx"	column="cap_ven_no_ex" type="java.math.BigDecimal"/>
+  		
+  		<property name="intVigEx"	column="int_vig_ex" type="java.math.BigDecimal"/>
+  		<property name="intVigNoEx"	column="int_vig_no_ex" type="java.math.BigDecimal"/>
+  		<property name="intVenEx"	column="int_ven_ex" type="java.math.BigDecimal"/>
+  		<property name="intVenNoEx"	column="int_ven_no_ex" type="java.math.BigDecimal"/>
+  		
+  		<property name="ivaVigEx"	column="iva_vig_ex" type="java.math.BigDecimal"/>
+  		<property name="ivaVigNoEx"	column="iva_vig_no_ex" type="java.math.BigDecimal"/>
+  		<property name="ivaVenEx"	column="iva_ven_ex" type="java.math.BigDecimal"/>
+  		 
+  		<property name="balancePerdida"	column="balance_perdida" type="java.math.BigDecimal"/>
+  		<property name="balanceGanancia"	column="balance_ganancia" type="java.math.BigDecimal"/>
+  		
+  		<property name="capitalPerdida"	column="capital_perdida" type="java.math.BigDecimal"/>
+  		<property name="interesPerdida"	column="interes_perdida" type="java.math.BigDecimal"/>
+  		<property name="ivaPerdida"	column="iva_perdida" type="java.math.BigDecimal"/>
+  		
+  		<property name="provEsp"	column="prov_esp" type="java.math.BigDecimal"/>  		
+  		<property name="fondProvEsp"	column="fond_prov_esp" type="java.math.BigDecimal"/>
+  		
+  		<property name="cerditoIncobrable1"	column="cerdito_incobrable_1" type="java.math.BigDecimal"/>
+  		<property name="creditoIncobrable2"	column="credito_incobrable_2" type="java.math.BigDecimal"/>
+	
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.VwConsultaContratos" schema="DFM_FINANALPHA">
+	    
+        <id name="idOper" type="java.lang.Long">
+            <column name="ID_OPER"  />
+            <generator class="assigned" />
+        </id>
+		<property name="idPersona" type="java.lang.Long">
+			<column name="ID_PERSONA" />
+		</property>
+	    <property name="numeroContrato" type="java.lang.String">
+            <column name="NUMERO_CONTRATO" length="150" />
+        </property>
+		<property name="idEstatus" type="java.lang.Long">
+			<column name="CVE_STATUS" />
+		</property>
+        <property name="estatus" type="java.lang.String">
+            <column name="DESCRIPCION" length="100" not-null="false" />
+        </property>
+        
+	</class>
+</hibernate-mapping>

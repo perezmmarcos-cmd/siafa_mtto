@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+ 	
+ 	<class name="finanmadrid.persistencia.pojo.reportesCIBanco.SqlBajaware_3_Garantias" mutable="false">
+        
+        <id name="idGtia" type="java.lang.String">
+			<column name="IdGtia" length="50"/>
+		</id>
+		
+		<property name="idLine" type="java.lang.String">
+			<column name="IdLine" length="50"/>
+		</property>
+		
+		<property name="tgtia" type="java.lang.String">
+			<column name="Tgtia" length="50"/>
+		</property>
+		
+		<property name="valGtia" type="java.lang.String">
+			<column name="ValGtia" length="50"/>
+		</property>
+		
+		<property name="monGTia" type="java.lang.String">
+			<column name="MonGTia" length="50"/>
+		</property>
+		
+		<property name="tCVal" type="java.lang.String">
+			<column name="TCVal" length="50"/>
+		</property>
+		
+		<property name="fchVal" type="java.lang.String">
+			<column name="FchVal" length="50"/>
+		</property>
+		
+		<property name="gradPrel" type="java.lang.String">
+			<column name="GradPrel" length="50"/>
+		</property>
+		
+		<property name="descrip" type="java.lang.String">
+			<column name="Descrip" length="50"/>
+		</property>
+		
+		<property name="rug" type="java.lang.String">
+			<column name="RUG" length="50"/>
+		</property>
+		
+		<property name="autoMod" type="java.lang.String">
+			<column name="AutoMod" length="50"/>
+		</property>
+		
+		<property name="autoColor" type="java.lang.String">
+			<column name="AutoColor" length="50"/>
+		</property>
+		
+		<property name="autoSerie" type="java.lang.String">
+			<column name="AutoSerie" length="50"/>
+		</property>
+		
+		<property name="autoNMotor" type="java.lang.String">
+			<column name="AutoNMotor" length="50"/>
+		</property>
+		
+		<property name="autoCveVeh" type="java.lang.String">
+			<column name="AutoCveVeh" length="50"/>
+		</property>
+		
+		<property name="autoFactura" type="java.lang.String">
+			<column name="AutoFactura" length="50"/>
+		</property>
+		
+		<property name="autoExpiFact" type="java.lang.String">
+			<column name="ExpiFact" length="50"/>
+		</property>
+		
+		<property name="bienFinan" type="java.lang.String">
+			<column name="BienFinan" length="50"/>
+		</property>
+		
+		<property name="var" type="java.lang.String">
+			<column name="Var" length="50"/>
+		</property>
+		
+		<property name="burs" type="java.lang.String">
+			<column name="Burs" length="50"/>
+		</property>
+        
+        <property name="liquid" type="java.lang.String">
+			<column name="Liquid" length="50"/>
+		</property>
+        
+    </class>
+</hibernate-mapping>

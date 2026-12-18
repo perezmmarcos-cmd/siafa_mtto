@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+ 	<class name="finanmadrid.persistencia.pojo.reportesCIBanco.SqlDatosRepRUG"> 
+		<composite-id name="id" class="finanmadrid.persistencia.pojo.FmatfTGarantiaRugIdRpt">	    	
+	        <key-property  name="idGarantia" type="java.lang.Integer">
+	            <column name="ID_GARANTIA" precision="6" scale="0" />
+	        </key-property >
+	    	
+	        <key-property name="statusGarantia" type="java.lang.Integer">
+	            <column name="STATUS_GARANTIA" precision="3" scale="0"  />
+	        </key-property>
+	 		<key-property name="contrato" type="java.lang.String"> 
+	             <column name="contrato"  /> 
+	        </key-property>
+        </composite-id>
+ 
+        <property name="fechaActivacion" type="java.lang.String">
+            <column name="fecha_activacion"/>
+        </property>            
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre"/>
+        </property>
+        <property name="apellidoPaterno" type="java.lang.String">
+            <column name="apellido_paterno"/>
+        </property>
+        <property name="apellidoMaterno" type="java.lang.String">
+            <column name="apellido_materno"/>
+        </property>
+        <property name="denominacionRazonSocial" type="java.lang.String">
+            <column name="razon_social"/>
+        </property>        
+        <property name="estatusCredito" type="java.lang.String">
+            <column name="estatus_credito"/>
+        </property>
+        <property name="valorGarantia" type="java.lang.Float">
+            <column name="valor_Garantia"/>
+        </property>
+        <property name="importeFinanciado" type="java.lang.Float">
+            <column name="importe_financiado"/>
+        </property>
+        <property name="descVehiculo" type="java.lang.String">
+            <column name="desc_vehiculo"/>
+        </property>                                        
+        <property name="propietario" type="java.lang.String">
+            <column name="PROPIETARIO"/>
+        </property>
+        <property name="folioRug" type="java.lang.String">
+            <column name="folio_RUG"/>
+        </property>       
+        <property name="fechaInscrRug" type="java.lang.String">
+            <column name="fecha_inscripcion"/>
+        </property>       
+   		<property name="estatusRug" type="java.lang.String">
+   			<column name="ESTATUS_RUG"/>
+   		</property>	
+<!--    		<property name="statusGarantia" type="java.lang.Integer"> -->
+<!--    			<column name="status_garantia" /> -->
+<!--    		</property>	 -->
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+        http://www.springframework.org/schema/tx 
+        http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+    
+    <!-- Implementaciones -->
+    
+    <bean name="/reportesSiafa" parent="/siafaAction" class="finanmadrid.actions.reportes.ReportesSiafaAction">
+		<property name="menusManejador" ref="menusManejador" />
+	</bean>
+     
+	<bean name="/EstadoCuenta" class="finanmadrid.xls.contables.EstadoCuentaXLS" parent="/siafaBaseAction">
+		<property name="estadoCuentaManejador" ref="estadoCuentaManejador" />
+	</bean>
+
+	<bean name="/StatCobranzaDataXLS" class="finanmadrid.xls.cobranza.StatCobranzaDataXLS" parent="/siafaBaseAction">
+		<property name="cobranzaRptManejador" ref="cobranzaRptManejador" />
+	</bean>
+
+	<bean name="/CobranzaDataXLS" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.CobranzaDataXLS">
+		<property name="cobranzaRptManejador" ref="cobranzaRptManejador" />
+		<property name="facultadesManejador" ref="facultadesManejador"/>
+	</bean>
+
+	<bean name="/CobranzaXLS" class="finanmadrid.xls.cobranza.CobranzaXLS" parent="/siafaBaseAction">
+		<property name="cobranzaRptManejador" ref="cobranzaRptManejador" />
+	</bean>
+
+	<bean name="/StatCobranzaXLS" class="finanmadrid.xls.cobranza.StatCobranzaXLS" parent="/siafaBaseAction">
+		<property name="cobranzaRptManejador" ref="cobranzaRptManejador" />
+	</bean>
+	
+	<bean name="/ReporteCreditosNR" 
+		parent="/menuSiafaAction" class="finanmadrid.xls.procesos.ReporteCreditosNRAction" lazy-init="true">
+		<property name="reporteCreditosNRManejador" ref="reporteCreditosNRManejador" />
+	</bean>
+	
+	<bean name="/ReporteDetalleConta" 
+		parent="/menuSiafaAction" class="finanmadrid.actions.reportes.contabilidad.RptDetalleContaAction" lazy-init="true">
+		<property name="reportesContabilidadManejador" ref="reportesContabilidadManejador" />
+	</bean>
+	
+	<bean name="/ReporteInconsistenciasConta" 
+		parent="/menuSiafaAction" class="finanmadrid.actions.reportes.contabilidad.RptInconsistenciasContaAction" lazy-init="true">
+		<property name="reportesContabilidadManejador" ref="reportesContabilidadManejador" />
+	</bean>
+	
+	<bean name="/ReporteCobranzaSem" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.cobranza.RptCobranzaSemAction" lazy-init="true">
+		<property name="reporteCobranzaManejador" ref="reporteCobranzaManejador" />
+	</bean>
+	
+	<bean name="/ReporteCobranza" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.cobranza.RptCobranzaAction">
+	</bean>
+	
+	<bean name="/rptDispersionCobranza" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptDispersionCobranzaAction" lazy-init="true">
+		<property name="reporteCobranzaManejador" ref="reporteCobranzaManejador" />
+	</bean>
+	
+	<bean name="/ReporteValorFactura" 
+		parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptValorFacturaAction">
+	</bean>
+	
+	<bean name="/ReporteCifrasConta" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.contabilidad.RptCifrasContaAction" lazy-init="true">
+		<property name="reportesContabilidadManejador" ref="reportesContabilidadManejador" />
+	</bean>
+	
+	<bean name="/ReporteMapfreRenovacion" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.mapfre.ReporteMapfreRenovacionAction" lazy-init="true">
+	</bean>
+	
+	<bean name="/ReporteMultivaPagos" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.multiva.RptMultivaPagosAction">
+		<property name="reporteMultivaManejador" ref="reporteMultivaManejador" />
+	</bean>
+	
+	<bean name="/ReportesDiario" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.comerciales.ReportesDiarioAction">
+		<property name="reportesDiarioManejador" ref="reportesDiarioManejador" />
+	</bean>
+
+	<bean name="/rptMovimientosDiarios" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.multiva.RptMultivaMovimientosDiariosAction">
+	</bean>
+	
+	<bean name="/rptMultivaVencidos" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.multiva.RptMultivaVencidosAction">
+	</bean>
+	
+	<bean name="/StatCobranzaComXLS" parent="/siafaAction" class="finanmadrid.xls.cobranza.StatCobranzaComXLS">
+	</bean>
+
+	<bean name="/RptAccCobraXLS" parent="/siafaBaseAction"  class="finanmadrid.xls.cobranza.RptAccCobraXLS">
+		<property name="cobranzaRptManejador" ref="cobranzaRptManejador" />
+		<property name="catalogosCobranza" ref="catalogosCobranza" />
+		<property name="facultadesManejador" ref="facultadesManejador"/>		
+		<property name="catalogoManejador" ref="catalogosService" />
+	</bean>
+	
+	<bean name="/txt/PagoComisionistaText" parent="/siafaAction" class="finanmadrid.txt.comisiones.PagoComisionistaText">
+		<property name="consultaPagoComisionesManejador" ref="consultaPagoComisionesManejador" />
+	</bean>
+	
+	<bean name="/MuestraCalculoCat" parent="/siafaAction" class="finanmadrid.actions.consulta.MuestraCalculoCatAction">
+		<property name="calculoManejador"    ref="calculoManejador" />
+	</bean>
+
+	<bean name="/ConsultaAutenticaciones" parent="/siafaAction" class="finanmadrid.actions.consulta.ConsultaAutenticacionesAction">
+		<property name="autenticacionesManejador" ref="autenticacionesManejador" />
+	</bean>
+
+	<bean name="/rptSiafa/comercial/ReportesJato" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.comerciales.ReporteJatoAction">
+	</bean>
+		
+	<bean name="/rptSiafa/comercial/reporteVentas" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.comerciales.ReporteVentasAction">
+	</bean>
+
+	<!-- Configuracion Reportes de Cartera -->
+	<bean name="/rptSiafa/credito/reportesCartera" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.ReportesCarteraAction">
+		<property name="reporteCarterasManejador" ref="reporteCarterasManejador" />
+	</bean>
+	
+	<bean name="/rptSaldosCartera" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptSaldosCarteraAction">
+		<property name="reporteCarterasManejador" ref="reporteCarterasManejador" />
+	</bean>
+
+	<bean name="/rptCarteraXOficina" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptCarteraXOficinaAction">
+		<property name="reporteCarterasManejador" ref="reporteCarterasManejador" />
+	</bean>
+	
+	<bean name="/rptSiafa/credito/bajaware" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.BajawareAction" lazy-init="true">
+		<property name="bajawareManejador" ref="bajawareManejador" />
+	</bean>
+	
+	
+	
+	
+	<!-- RADT Dic/2013. Agregamos mapeo entre el Action y la clase que se ejecuta para generar 
+		 el Reporte Cartera de Datos -->
+	<bean name="/rptSiafa/credito/reporteCarteradeDatos" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.ReporteCarteraDatosAction" lazy-init="true">
+		<property name="reporteCarterasManejador" ref="reporteCarterasManejador" />
+	</bean>
+	
+	<bean name="/rptSiafa/credito/reporteLiquidados" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.ReporteLiquidadosAction">					
+		<property name="reporteLiquidadosManejador" ref="reporteLiquidadosManejador" />		
+	</bean>
+	
+	<bean name="/rptSiafa/credito/ReporteSerieVehiculoCredito" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.ReporteSerieVehiculoCreditoAction">					
+	</bean>
+	
+	<bean name="/rptSiafa/credito/RptCiScoreAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptCiScoreAction">					
+	</bean>
+	
+	<bean name="/reporteEstudioSocioeconomicoAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.ReporteEstudioSocioeconomicoAction">					
+	</bean>
+	
+	<bean name="/evaluacionCiScoreAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.ReporteEvaluacionCiScoreAction">					
+	</bean>
+
+	<bean name="/rptSiafa/credito/RptAnalisisCarteraAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptAnalisisCarteraAction">					
+	</bean>
+	
+	<bean name="/rptSiafa/credito/InsolvenciaXLS" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.ReporteInsolvenciaAction" lazy-init="true">
+		<property name="insolvenciasManejador" ref="insolvenciasManejador"/>
+	</bean>
+	
+	<bean name="/rptSiafa/credito/ReporteImpagadosXLS" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.ReporteImpagadosAction">
+	</bean>	
+	
+	<bean name="/rptSiafa/credito/NuevosSeminuevos" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptNuevosSemiAction">
+		<property name="reporteCarterasManejador" ref="reporteCarterasManejador"/>
+	</bean>	
+	
+	
+	<bean name="/procesos/RptProvisiones" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.contabilidad.RptProvisionAction" lazy-init="true">
+		<property name="comisionCedidaManejador" ref="comisionCedidaManejador" />
+		<property name="provisionInteresesManejador" ref="provisionInteresesManejador" />
+		<property name="comisionAperturaManejador" ref="comisionAperturaManejador" />
+	</bean>
+
+	<bean name="/rptSiafa/buro/ReportesBuroDiario" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.buro.RptBuroCreditoDiarioAction">
+		<property name="reporteBuroManejador" ref="reportesBuroCreditoManejador" />
+	</bean>
+
+	<bean name="/rptSiafa/buro/ReportesBuroMensual" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.buro.RptBuroCreditoMensualAction">
+		<property name="reporteBuroManejador" ref="reportesBuroCreditoManejador" />
+	</bean>
+
+	
+	<bean name="/ReporteCIBanco" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.regulatorios.ReporteBaseEPRCAction" lazy-init="true">
+		<property name="consultasEPRCConsumoManejador" ref="consultasEPRCConsumoManejador" />
+	</bean>
+
+	<bean name="/finanzas/rptGravadosExentos" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.finanzas.RptImpGravadosExentosAction" lazy-init="true">
+	</bean>
+
+	<bean name="/RptCatFinancieroAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.finanzas.RptCatFinancieroAction">
+	</bean>
+
+	<bean name="/finanzas/rptFee" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.finanzas.RptFeeAction">
+	</bean>
+	
+	<bean name="/ReporteCapacidadPredictivaScore" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptCapacidadPredictivaScoreAction">
+		<property name="reporteCapacidadPredictivaScoreManejador" ref="reporteCapacidadPredictivaScoreManejador" />
+	</bean>
+	
+	<bean name="/ReporteCatalogoUnicoProductos" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptCatalogoUnicoProductosAction">
+		<property name="reporteCatalogoUnicoProductosManejador" ref="reporteCatalogoUnicoProductosManejador" />
+	</bean>
+	
+	<!-- Configuracion del mapeo de los Reportes Regulatorios -->
+		
+		<bean name="/reportes/regulatorios/ReporteCnbv" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.regulatorios.ReporteCnbvAction" lazy-init="true">
+			<property name="reportesCNBVManejador" ref="reportesCNBVManejador" />
+			<property name="consultasCNBVManejador" ref="consultasCNBVManejador" />
+		</bean>
+		
+		
+		<bean name="/PagoAnticipadoPDF" parent="/siafaBaseAction" class="finanmadrid.pdf.PagoAnticipadoPDF">
+			<property name="simuladorPagosManejador" ref="simuladorPagosManejador"/>
+		</bean>	
+		<bean name="/PagoProveedorCIBInterCsv" parent="/siafaBaseAction" class="finanmadrid.txt.PagoProveedorCIBInterCsv">
+			<property name="pagoProveedoresManejador" ref="pagoProveedoresManejador" />
+			<property name="extraccionContableManejador" ref="extraccionContableManejador" />
+			<property name="activacionesManejador" ref="activacionesManejador" />
+		</bean>
+		<bean name="/PagoProveedorInterText" parent="/siafaBaseAction" class="finanmadrid.txt.PagoProveedorInterText">
+			<property name="pagoProveedoresManejador" ref="pagoProveedoresManejador" />
+			<property name="extraccionContableManejador" ref="extraccionContableManejador" />
+			<property name="activacionesManejador" ref="activacionesManejador" />
+		</bean>	
+		<bean name="/PagoProveedorText" parent="/siafaBaseAction" class="finanmadrid.txt.PagoProveedorText">
+			<property name="pagoProveedoresManejador" ref="pagoProveedoresManejador" />
+		</bean>	
+		<bean name="/CatalogosJsTxt" parent="/siafaBaseAction" class="finanmadrid.txt.cotizador.CatalogosJsTxt">
+		</bean>
+		
+		<bean name="/CotizacionPDF" parent="/siafaAction" class="finanmadrid.pdf.apertura.CotizacionPDF">
+			<property name="vehiculosManejador" ref="vehiculosManejador"></property>
+			<property name="segurosManejador" ref="segurosManejador"></property>
+			<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>
+		</bean>
+		
+		<bean name="/CalificacionCarteraBase" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.regulatorios.CalificacionCarteraBaseAction" lazy-init="true">
+		</bean>
+		
+		<bean name="/ReporteSeguros" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.comerciales.ReporteSegurosAction">
+	    </bean>
+		
+		<bean name="/ReportePerfilesAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.perfiles.ReportePerfilesAction">
+		</bean>
+
+		<bean name="/rptPagoComisiones" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.comerciales.RptPagoComisionesAction">
+			<property name="consultaPagoComisionesManejador" ref="consultaPagoComisionesManejador" />
+		</bean>
+
+		<bean name="/rptHistoriaSolicitudes" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.comerciales.RptHistoriaSolicitudesAction">
+			<property name="solicitudesEstadisticasManejador" ref="solicitudesEstadisticasManejador" />
+		</bean>
+		
+	<!-- Configuracion del mapeo de los Reportes Formato Pago -->
+		<bean name="/reportes/formatopago/ReporteTiemposRevision" parent="/reportesSiafa" class="finanmadrid.actions.reportes.formatopago.ReporteTiemposRevisionAction">
+			<property name="rptFormatoPagoManejador" ref="rptFormatoPagoManejador" />
+		</bean>
+		
+		<bean name="/reportes/formatopago/ReporteRechazos" parent="/reportesSiafa" class="finanmadrid.actions.reportes.formatopago.ReporteRechazosAction">
+			<property name="rptFormatoPagoManejador" ref="rptFormatoPagoManejador" />
+		</bean>
+		
+		<bean name="/reportes/formatopago/ReporteCierreOperaciones" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.formatopago.ReporteCierreOperacionesAction">
+			<property name="rptFormatoPagoManejador" ref="rptFormatoPagoManejador" />
+		</bean>
+
+		<bean name="/reportes/riesgos/ReporteListasNegrasAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.riesgos.ReporteListasNegrasAction">
+			<property name="filterService" ref="filterService"/>
+		</bean>
+		
+		<bean name="/reportes/riesgos/ReporteDiasDeAtraso" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.riesgos.ReporteDiasDeAtrasoAction">
+			<property name="rptDiasDeAtrasoManejador" ref="rptDiasDeAtrasoManejador" />
+		</bean>
+		
+		<bean name="/reportes/credito/ReporteAvales" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.ReporteAvalesAction">
+			<property name="rptAvalesManejador" ref="rptAvalesManejador" />
+		</bean>		
+
+		<bean name="/reportes/cobranza/ReporteProductividad" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.cobranza.ReporteProductividadAction">
+			<property name="rptProductividadManejador" ref="rptProductividadManejador" />
+		</bean>
+		
+		<bean name="/reportes/cobranza/ReporteProductividadIndicadores" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.cobranza.ReporteProductividadIndicadoresAction">
+			<property name="rptProductividadManejador" ref="rptProductividadManejador" />
+		</bean>
+		
+		<bean name="/reportes/seguros/ReporteConciliacionSeguros" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.seguros.ReporteConciliacionSegurosAction">
+			<property name="rptConciliacionManejador" ref="rptConciliacionManejador" />
+		</bean>		
+
+		<bean name="/OperacionComercialesAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.comerciales.OperacionComercialesAction">
+		</bean>		
+
+		
+		<bean name="/reportes/auditoria/ReporteAccionistas" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.auditoria.ReporteAccionistasAction">
+			<property name="rptAccionistasManejador" ref="rptAccionistasManejador" />
+		</bean>
+		
+		<bean name="/RptSolicitudesComercialAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.comerciales.RptSolicitudesComercialAction">
+		</bean>
+		<bean name="/ReporteLocalizadores" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.mapfre.ReporteLocalizadoresAction">
+		</bean>
+		<bean name="/ReporteServicioAsistencia" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.seguros.ReporteServicioAsistenciaAction">
+		</bean>
+		<bean name="/regulatorios/repuve" class="finanmadrid.actions.regulatorios.repuve.RepuveAction" parent="/menuSiafaAction" lazy-init="true">
+		</bean>
+
+		<bean name="/reporteCobrosMoratoriosAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.cobranza.ReporteCobrosMoratoriosAction">
+					<property name="cobrosMoratoriosManejador"    ref="cobrosMoratoriosManejador" />
+		</bean>
+
+		<bean name="/reporteCobrosCondonacionAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.cobranza.ReporteCobrosCondonadosAction">
+					<property name="cobrosMoratoriosManejador"    ref="cobrosMoratoriosManejador" />
+		</bean>
+
+		<bean name="/reportes/seguros/ReporteCarteraSeguros" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.seguros.ReporteCarteraSegurosAction">
+			<property name="rptCarteraSegurosManejador" ref="rptCarteraSegurosManejador" />
+		</bean>
+		
+		<bean name="/finanzas/rptFeeCibanco" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.finanzas.RptFeeCibancoAction" lazy-init="true">
+		</bean>
+		
+		<bean name="/RptInteresesDiferidosAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.finanzas.RptInteresesDiferidosAction" lazy-init="true">
+				<property name="lectorExcel" ref="lectorExcel" />
+				<property name="archivosManejador" ref="archivosManejador" />
+		</bean>
+
+		<bean name="/finanzas/rptCuentasVencidoImp" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.finanzas.RptCuentasVencidoImpAction">
+		</bean>
+		
+		<bean name="/finanzas/rptMoratorios" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.finanzas.RptCuentasMoratoriosAction">
+		</bean>
+	
+		<bean name="/reportes/pld/ReporteScreening" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.pld.ReporteScreeningAction">
+			<property name="rptScreeningManejador" ref="rptScreeningManejador" />
+		</bean>
+
+		<bean name="/finanzas/fah" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.finanzas.FahAction" lazy-init="true">
+			<property name="fahManejador" ref="fahManejador" />
+		</bean>
+		<bean name="/rptSiafa/credito/ReporteExcepciones" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.ReporteExcepcionesAction">
+			<property name="reporteExcepcionesManejador" ref="reporteExcepcionesManejador" />
+		</bean>
+
+		<bean name="/saldosAfavorObservacionAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.contabilidad.SaldosAfavorObservacionAction">
+			<property name="reportesContabilidadManejador" ref="reportesContabilidadManejador" />
+			<property name="expedientesManejador" ref="expedientesManejador"/>
+		</bean>
+
+		<bean name="/saldosAfavorAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.contabilidad.SaldosAfavorAction">
+			<property name="reportesContabilidadManejador" ref="reportesContabilidadManejador" />
+			<property name="expedientesManejador" ref="expedientesManejador"/>
+			<property name="saldosAfavorManejador" ref="saldosAfavorManejador"/>
+			<property name="contabilidadManejador" ref="contabilidadManejador"/>
+		</bean>
+		
+		<bean name="/saldosAfavorCatalogoAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.contabilidad.SaldosAfavorCatalogoAction">
+			<property name="expedientesManejador" ref="expedientesManejador"/>
+		</bean>
+
+		<bean name="/ReporteOpRiesgoAction" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.ReporteOpRiesgoAction">
+			<property name="filterService" ref="filterService"/>
+		</bean>
+
+
+		<bean name="/RptProductividadCredito" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptProductividadCreditoAction">
+			<property name="filterService" ref="filterService"/>
+		</bean>
+
+		<bean name="/RptContratosSubPrime" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptContratosSubPrimeAction">
+			<property name="filterService" ref="filterService"/>
+		</bean>
+		<bean name="/RptSolicitudesSubPrime" parent="/menuSiafaAction" class="finanmadrid.actions.reportes.credito.RptSolicitudesSubPrimeAction">
+			<property name="filterService" ref="filterService"/>
+		</bean>
+
+</beans>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+
+	<class name="finanmadrid.persistencia.pojo.SqlDatosCancelaAnticipada">
+		<id name="idGarantia" type="java.lang.String">
+            <column name="id_garantia"  />
+            <generator class="assigned" />
+        </id>
+        <property name="claveRastreo" type="java.lang.String">
+            <column name="clave_rastreo"/>
+        </property>
+        <property name="cveStatus" type="java.lang.Integer">
+            <column name="cve_status"/>
+        </property>                 
+        <property name="plazoOriginacion" type="java.lang.Integer">
+            <column name="plazo_originacion"/>
+        </property>          
+        <property name="plazoActual" type="java.lang.Integer">
+            <column name="plazo_actual"/>
+        </property>          
+        <property name="vencimientoOriginacion" type="java.util.Date">
+            <column name="vencimiento_originacion"/>
+        </property>         
+        <property name="vencimientoActual" type="java.util.Date">
+            <column name="vencimiento_actual"/>
+        </property>
+        <property name="fechaAplicacion" type="java.util.Date">
+            <column name="fecha_aplicacion"/>
+        </property>                  
+	</class>
+</hibernate-mapping>

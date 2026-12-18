@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN"
+ "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+<struts-config>
+	<form-beans>
+    	<form-bean name="frmConsultaComisiones" type="finanmadrid.forms.comision.ConsultaComisionesForm" />	
+		<form-bean name="frmComision" type="finanmadrid.forms.comision.ComisionForm" />
+		<form-bean name="frmReciboPagoComision" type="finanmadrid.forms.comision.ReciboPagoComisionForm" />
+		<form-bean name="frmConsultaComisionista" type="finanmadrid.forms.comision.ConsultaComisionistaForm" />
+		<form-bean name="frmRptPagoComisionista" type="finanmadrid.forms.comision.ReportePagoComisionistaForm" />
+		<form-bean name="frmRptPagoProveedores" type="finanmadrid.forms.procesos.pagos.ReportePagoProveedoresForm" />
+		<form-bean name="frmCatComisionistas" type="finanmadrid.forms.catalogos.CatComisionistasForm"/>
+		<form-bean name="frmCargaMasivaComisionistas" type="finanmadrid.forms.comision.CargaMasivaComisionistasForm"/>
+		<form-bean name="frmReciboPagoAsimilado" type="finanmadrid.forms.comision.ReciboPagoAsimiladoForm"/>
+		<form-bean name="frmBaremo" type="finanmadrid.forms.comision.BaremoForm"/>
+		
+		
+	</form-beans>
+	<action-mappings>
+		
+		<action attribute="siafaForm" name="frmCatComisionistas"
+				scope="request" 
+				path="/catalogos/catComisionistas"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+			<forward name="EXITO" path="comision.catalogoComisionista" />
+			<forward name="FALLA" path="comision.catalogoComisionista" />
+		</action>
+		
+		<action attribute="frmConsultaComisiones"
+			input="/comision/ConsultaComisiones.jsp" name="frmConsultaComisiones"
+			path="/comision/ConsultaComisiones" scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op"
+			validate="false">
+			<forward name="EXITO" path="/comision/ConsultaComisiones.jsp" />
+			<forward name="FALLA" path="/comision/ConsultaComisiones.jsp" />
+			<forward name="ExportarXLS" path="ConsultaComisionCedidaXLS.do" />
+		</action>
+		
+		
+		<action 
+		    attribute="frmCargaMasivaComisionistas"
+			name="frmCargaMasivaComisionistas"
+			input="/comision/cargaMasivaComisionistas.jsp" 
+			path="/comision/CargaMasivaComisionistasAction" 
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op"
+			validate="false">
+			<forward name="EXITO" path="/comision/cargaMasivaComisionistas.jsp" />
+			<forward name="FALLA" path="/comision/cargaMasivaComisionistas.jsp" />
+		</action>
+		
+		<action attribute="frmComision"
+			input="/comision/Comision.jsp" 
+			name="frmComision"
+			scope="request" path="/comision/Comision"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/comision/Comision.jsp"/>
+			<forward name="FALLA" path="/comision/Comision.jsp"/>
+		</action>
+		
+		<action attribute="frmComision"
+			name="frmReciboPagoComision"
+			scope="request" path="/comision/ReciboPagoComision"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op"
+			validate="false">
+		</action>
+		
+		<action attribute="frmConsultaComisionista"
+			name="frmConsultaComisionista"
+			scope="request" path="/ConsultaComisionista"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op"
+			validate="false">
+		<forward name="EXITO" path="/comision/consultaComisionistas.jsp"/>
+		</action>
+		
+		<action 
+			name="frmRptPagoComisionista"
+			scope="request" path="/RptPagoComisionista"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op"
+			validate="false">
+		<forward name="EXITO" path="/comision/reportePagoComisionistas.jsp"/>
+		</action>
+				
+		<action 
+			name="frmRptPagoProveedores"
+			scope="request" path="/RptPagoProveedores"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op"
+			validate="false">
+		<forward name="EXITO" path="/mdoProcesos/pagos/reportePagoProveedores.jsp"/>
+		</action>
+		
+		<action 
+			attribute="frmReciboPagoAsimilado"
+			name="frmReciboPagoAsimilado"
+			scope="request" path="/comision/ReciboPagoAsimilado"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op"
+			validate="false">
+		</action>
+
+
+
+
+		<action 
+			attribute="siafaForm"
+			name="frmBaremo"
+			scope="request" 
+			path="/comision/BaremoImporteFinanciado"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		<forward name="EXITO" path="reportes.baremo.financiado"/>
+		</action>
+		<action 
+			attribute="siafaForm"
+			name="frmBaremo"
+			scope="request" 
+			path="/comision/BaremoOperaciones"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		<forward name="EXITO" path="reportes.baremo.operaciones"/>
+		</action>
+		<action 
+			attribute="siafaForm"
+			name="frmBaremo"
+			scope="request" 
+			path="/comision/BaremoLocalizadores"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		<forward name="EXITO" path="reportes.baremo.localizadores"/>
+		</action>
+
+		<action 
+			attribute="siafaForm"
+			name="frmBaremo"
+			scope="request" 
+			path="/comision/BaremoCoordina"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		<forward name="EXITO" path="reportes.baremo.coordina"/>
+		</action>
+		<action 
+			attribute="siafaForm"
+			name="frmBaremo"
+			scope="request" 
+			path="/comision/BaremoDirect"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		<forward name="EXITO" path="reportes.baremo.direct"/>
+		</action>
+		<action 
+			attribute="siafaForm"
+			name="frmBaremo"
+			scope="request" 
+			path="/comision/BaremoPorcentaje"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		<forward name="EXITO" path="reportes.baremo.porcentaje"/>
+		</action>
+
+
+
+
+
+		<action 
+			attribute="siafaForm"
+			name="frmBaremo"
+			scope="request" 
+			path="/comision/BaremoGarantiaEstetica"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		<forward name="EXITO" path="reportes.baremo.estetica"/>
+		</action>
+		<action 
+			attribute="siafaForm"
+			name="frmBaremo"
+			scope="request" 
+			path="/comision/BaremoBeneficia"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		<forward name="EXITO" path="reportes.baremo.beneficia"/>
+		</action>
+		
+		<action 
+			attribute="siafaForm"
+			name="frmBaremo"
+			scope="request" 
+			path="/comision/BaremoPrincipal"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		<forward name="EXITO" path="reportes.baremo.principal"/>
+		</action>
+		
+		
+	</action-mappings>
+</struts-config>

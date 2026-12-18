@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SeguimientoComercialDiarioMarcaResumen" mutable="false">
+       
+	    <id name="marca" type="java.lang.String">
+            <column name="MARCA" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+		<property name="numero" type="java.lang.Long">
+			<column name="NUMERO" precision="12" scale="0" />
+		</property>
+		<property name="valorFactura" type="java.lang.Double">
+			<column name="VALOR_FACTURA" precision="14" scale="2" />
+		</property>
+		<property name="importeFinanciado" type="java.lang.Double">
+			<column name="IMPORTE_FINANCIADO" precision="14" scale="2" />
+		</property>
+		<property name="enganche" type="java.lang.Double">
+			<column name="ENGANCHE" precision="14" scale="2" />
+		</property>
+		<property name="enganchePor" type="java.lang.Float" >
+			<column name="ENGANCHE_POR" precision="14" scale="2" />
+		</property>
+		<property name="cantPor" type="java.lang.Float" >
+			<column name="CANT_POR" precision="14" scale="2" />
+		</property>
+		<property name="montoPor" type="java.lang.Float" >
+			<column name="MONTO_POR" precision="14" scale="2" />
+		</property>
+	
+	</class>
+</hibernate-mapping>

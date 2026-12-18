@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlComisionAperturaReporte">
+        <id name="idOper" type="java.lang.Long">
+            <column name="ID_OPER" precision="6" scale="0" />
+        </id>
+        <property name="numeroContrato" type="java.lang.String">
+            <column name="NUMERO_CONTRATO" length="13" not-null="true" />
+        </property>
+        <property name="fechaActivacion" type="java.util.Date">
+            <column name="FECHA_ACTIVACION" />
+        </property>
+        <property name="estatus" type="java.lang.String">
+            <column name="estatus" length="30" not-null="true" />
+        </property>
+        <property name="financiado" type="java.lang.Double">
+        	<column name="financiado" precision="22" scale="0" />
+		</property>
+        <property name="comisionApertura" type="java.lang.Double">
+        	<column name="comision_apertura" precision="22" scale="0" />
+		</property>
+        <property name="acumulado" type="java.lang.Double">
+        	<column name="acumulado" precision="22" scale="0" />
+		</property>
+        <property name="pendiente" type="java.lang.Double">
+        	<column name="pendiente" precision="22" scale="0" />
+		</property>
+        <property name="provisionPeriodo" type="java.lang.Double">
+        	<column name="provision_periodo" precision="22" scale="0" />
+		</property>
+		<property name="cartera" type="java.lang.String">
+            <column name="cartera" length="30" not-null="true" />
+        </property>
+        
+        <property name="baseComisionApertura" type="java.lang.Double">
+        	<column name="base_comision_apert" precision="22" scale="0" />
+		</property>
+        <property name="tasaComisionApertura" type="java.lang.Double">
+        	<column name="tasa_comision_apert" precision="22" scale="0" />
+		</property>
+        <property name="ivaApertura" type="java.lang.Double">
+        	<column name="iva_apertura" precision="22" scale="0" />
+		</property>
+        <property name="ivaAcumulado" type="java.lang.Double">
+        	<column name="iva_acumulado" precision="22" scale="0" />
+		</property>
+        <property name="ivaPendiente" type="java.lang.Double">
+        	<column name="iva_pendiente" precision="22" scale="0" />
+		</property>
+        <property name="ivaProvision" type="java.lang.Double">
+        	<column name="iva_provision" precision="22" scale="0" />
+		</property>
+        <property name="totalComisionCobrada" type="java.lang.Double">
+        	<column name="total_comision_cobrada" precision="22" scale="0" />
+		</property>
+        <property name="totalIvaComisionCobrada" type="java.lang.Double">
+        	<column name="total_iva_comision_cobrada" precision="22" scale="0" />
+		</property>
+        <property name="comisionPorCobrar" type="java.lang.Double">
+        	<column name="comision_por_cobrar" precision="22" scale="0" />
+		</property>
+        <property name="ivaComisionPorCobrar" type="java.lang.Double">
+        	<column name="iva_comision_por_cobrar" precision="22" scale="0" />
+		</property>
+		<property name="fechaUltimoPago" type="java.util.Date">
+            <column name="fec_ultimo_pago" />
+        </property>
+        <property name="recibosImpagados" type="java.lang.Long">
+        	<column name="recibos_impagados"  />
+		</property>
+		<property name="tipoCartera" type="java.lang.String">
+            <column name="TIPO_CARTERA" length="13" not-null="true" />
+        </property>        
+    </class>
+</hibernate-mapping>

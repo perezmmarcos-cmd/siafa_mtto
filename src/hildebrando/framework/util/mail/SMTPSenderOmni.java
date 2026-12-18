@@ -1,0 +1,295 @@
+package hildebrando.framework.util.mail;
+
+import finanmadrid.exceptions.ValidationException;
+import hildebrando.framework.util.ValidatorUtil;
+
+import java.io.IOException;
+import java.util.Date;
+import java.util.Properties;
+import java.util.ResourceBundle;
+
+import javax.activation.DataHandler;
+import javax.activation.FileDataSource;
+import javax.mail.Authenticator;
+import javax.mail.BodyPart;
+import javax.mail.Message;
+import javax.mail.MessagingException;
+import javax.mail.Multipart;
+import javax.mail.PasswordAuthentication;
+import javax.mail.SendFailedException;
+import javax.mail.Session;
+import javax.mail.Transport;
+import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeBodyPart;
+import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeMultipart;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
+import com.sun.mail.smtp.SMTPAddressFailedException;
+import com.sun.mail.smtp.SMTPAddressSucceededException;
+import com.sun.mail.smtp.SMTPSendFailedException;
+
+public abstract class SMTPSenderOmni {
+
+	private static Logger log = LogManager.getLogger(SMTPSenderOmni.class);	
+	private static ResourceBundle rb =	ResourceBundle.getBundle("finanmadrid.ApplicationResources");	
+	private static final String MAIL_SMTP_HOST = rb.getString("MAIL_SMTP_HOST");//"localhost";//"10.0.2.88";//rb.getString("MAIL_SMTP_HOST");
+	private static final  String HTTP_HOST ="http://100.162.2.43:8080/siafa"; //rb.getString("HTTP_HOST");
+	private static  String DE = "FINANMADRID MEXICO S.A. DE C.V.";//rb.getString("DE");
+	private static  String ASUNTO = "Rechazo Solicitud";//rb.getString("ASUNTO");
+	private static final String EXT ="";// rb.getString("EXT");
+	protected BodyPart mbp1 = new MimeBodyPart();	
+	private static SMTPSender instance = null;
+//	private static String user = "FACTFINANM";
+//	private static String password = "F@c$21.F%20_m";
+	private static String user = "SISTSIAFA";
+	private static String password = "F1N@N_m@20/15";
+	static Authenticator autho;
+	static Session session;
+	/**
+	 * 
+	 */
+	public SMTPSenderOmni() {
+	
+	}
+
+	/**
+	 * 
+	 * @param names
+	 * @param mails
+	 * @throws Exception 
+	 */
+	public  void send( String subject, String to, String []cc, String []bcc, String mensaje
+			) throws Exception{
+		String   from = null, url = null;	
+		InternetAddress addressesTo = null;
+		InternetAddress []addressesCc = null;
+		InternetAddress []addressesBcc = null;
+		String mailer = "smtpsend";        
+ 		boolean debug = false;
+		boolean verbose = true;
+		String swAutenticar = "false";
+		boolean ssl = false;			 	
+		try {
+			//Transforming the String object emails towards InternetAddress object
+			if(!ValidatorUtil.validateEmail(to)){
+				throw new Exception();
+			}
+			addressesTo = new InternetAddress(to);
+			if ( cc != null && cc.length > 0 ){	
+				addressesCc = new InternetAddress[ cc.length ];
+				for ( int i = 0; i < cc.length ; i ++ )
+					addressesCc[ i ] = new InternetAddress( cc[ i ] );
+			}			
+			if ( bcc != null && bcc.length > 0 ){	
+				addressesBcc = new InternetAddress[ bcc.length ];
+				for ( int i = 0; i < bcc.length ; i ++ )
+					addressesBcc[ i ] = new InternetAddress( bcc[ i ] );
+			}			
+		    //Getting the system properties 
+		    Properties props = System.getProperties();		    
+		    //Setting the smtp server ip which relies on to each target. 
+			props.put("mail.smtp.host", MAIL_SMTP_HOST);
+//			props.put("mail.smtp.host", "https://smtp.gmail.com");
+			// agregamos linea de puerto y habilitacion
+//			props.put("mail.smtp.starttls.enable", "true");			
+//			props.put("mail.smtp.port", "443");
+			props.put("mail.smtp.port", "25");
+			props.put("mail.smtp.auth", swAutenticar);
+//			props.put("mail.smtp.ssl.enable","true");
+		    // Get a Session object
+			if(swAutenticar.equals("true")){
+				autho = new MyAuthenticator();
+				session = Session.getInstance(props, autho);
+			}
+			else{
+				session = Session.getInstance(props);
+			}
+		    		    
+		    if ( debug )
+		    	session.setDebug( true );
+		    // construct the message
+		    Message msg = new MimeMessage(session);		    
+		    msg.setRecipient(Message.RecipientType.TO, addressesTo );		   
+		    if (cc != null)
+		    	msg.setRecipients(Message.RecipientType.CC, addressesCc );
+		    if (bcc != null)
+		    	msg.setRecipients(Message.RecipientType.BCC, addressesBcc);		    
+		    //msg.setFrom(new InternetAddress( "FinanmadridMexico@mapfre.com.mx"));
+//		    msg.setFrom(new InternetAddress( "sistsiafa@finanmadrid.com.mx"));
+		    msg.setFrom(new InternetAddress( "facturaelectronica@finanmadrid.com.mx"));
+		    //msg.setSubject( ASUNTO );
+		    msg.setSubject( subject );
+		    //msg.setFrom( interfasescontables )
+		    collect( msg, subject, mensaje );		    
+		    MimeMultipart multipart = new MimeMultipart("related");
+		    multipart.addBodyPart(mbp1);
+		    BodyPart mbp2 =null;
+		    Multipart mp = new MimeMultipart();
+		    mp.addBodyPart(mbp1);
+		      // add the Multipart to the message
+		    msg.setContent(mp);		   
+		    msg.setHeader("X-Mailer", mailer);		    
+		    msg.setSentDate(new Date());
+		    
+		    //validaing the protocol
+		    Transport t = (Transport)session.getTransport("smtp");
+		    
+		    try{
+		    	if (swAutenticar.equals("true"))
+		    		t.connect(MAIL_SMTP_HOST, user, password);
+		    	else
+		    		t.connect();
+		    	//msg.saveChanges(); //MACA 22/11/2013
+		    	t.sendMessage(msg, msg.getAllRecipients());
+		    	log.info("CORREO ENVIADO ARCHIVOS OMNI: ");
+//		    	t.send(msg);
+		    	//t.close();
+		    }
+		    finally{
+		    //		 log.info("Response: " +	t.getLastServerResponse());
+		    	if ( verbose )
+		    	t.close();
+		    }
+		}
+		catch (Exception e){
+			e.printStackTrace();
+			if (e instanceof SendFailedException){
+				MessagingException sfe = (MessagingException)e;
+				if (sfe instanceof SMTPSendFailedException){
+					SMTPSendFailedException ssfe =  (SMTPSendFailedException)sfe;
+					if (verbose){
+			/*			log.warn(ssfe.toString());
+						log.warn("  Command: " + ssfe.getCommand());
+						log.warn("  RetCode: " + ssfe.getReturnCode());
+						log.warn("  Response: " + ssfe.getMessage());*/
+						String [] error={"EL envio de mail fallo el servidor smtp puede a ver cambiado de ip"};
+						throw new ValidationException("msg.error.arg",error);
+					}
+				//	log.warn("SMTP SEND FAILED:");
+					
+				}
+				else{
+					if (verbose){
+						String [] error={"EL envio de mail fallo el servidor smtp puede a ver cambiado de ip"};
+					//	throw new ValidationException("msg.error.arg",error);
+					}
+				}
+				Exception ne;
+				while ((ne = sfe.getNextException()) != null &&	ne instanceof MessagingException){
+					sfe = (MessagingException)ne;
+					if (sfe instanceof SMTPAddressFailedException){
+						SMTPAddressFailedException ssfe = (SMTPAddressFailedException)sfe;
+					//	log.warn("ADDRESS FAILED:");
+						if (verbose){
+							log.warn(" Existen correos que no estan bien estructurados");
+				/*			log.warn("  Address: " + ssfe.getAddress());
+							log.warn("  Command: " + ssfe.getCommand());
+							log.warn("  RetCode: " + ssfe.getReturnCode());
+							log.warn("  Response: " + ssfe.getMessage());		*/					
+						
+						
+						}
+					}
+					else if (sfe instanceof SMTPAddressSucceededException){
+						//log.warn("ADDRESS SUCCEEDED:");
+						SMTPAddressSucceededException ssfe =(SMTPAddressSucceededException)sfe;
+						if (verbose){
+						/*	log.warn(ssfe.toString());
+							log.warn("  Address: " + ssfe.getAddress());
+							log.warn("  Command: " + ssfe.getCommand());
+							log.warn("  RetCode: " + ssfe.getReturnCode());
+							log.warn("  Response: " + ssfe.getMessage());*/	
+							log.warn(" Existen correos que no estan bien estructurados");
+						}
+					}	
+				}
+			}
+			else{
+				System.out.println("ERROR de correo electrónico: "+e);
+				//log.warn("Got Exception: " + e);
+				throw e;	
+				
+				
+				
+			}
+		}
+  }
+
+	
+	private  void addAttachment(Multipart multipart, DataHandler file,String filename,BodyPart  mp){
+		
+		try{ 
+			
+			mp.setHeader("Content-Disposition",
+					"attachment;filename=" + filename + ".xls");
+			mp.setDataHandler(file);
+			mp.setFileName(filename);
+			// create the Multipart and add its parts to it
+			
+			multipart.addBodyPart(mp);
+		}
+		catch(Exception e){
+				e.printStackTrace();
+		}		
+	}
+
+	private  void addAttachment(Multipart multipart, String filename,BodyPart  mp){
+		
+		try{
+			mp=new MimeBodyPart();
+			FileDataSource fds  = new FileDataSource(filename);
+			mp.setDataHandler(new DataHandler(fds));
+			mp.setFileName(fds.getName());		   
+			multipart.addBodyPart(mp);
+			}
+		catch(Exception e){
+				e.printStackTrace();
+		}		
+	}
+	
+	static class MyAuthenticator extends Authenticator 
+	{
+	   	PasswordAuthentication pwdAuth = new PasswordAuthentication(user, password);
+	    protected PasswordAuthentication getPasswordAuthentication() 
+	    {
+	    	return pwdAuth;
+	    }
+	}
+	
+	public abstract void collect(Message msg, String name,String mensaje) throws MessagingException, IOException;
+	public static String getASUNTO() {
+		return ASUNTO;
+	}
+
+	public static String getDE() {
+		return DE;
+	}
+
+	public static String getEXT() {
+		return EXT;
+	}
+
+	public static String getHTTP_HOST() {
+		return HTTP_HOST;
+	}
+
+	public static SMTPSender getInstance() {
+		return instance;
+	}
+
+	/*public static Logger getLog() {
+		return log;
+	}*/
+
+	public static String getMAIL_SMTP_HOST() {
+		return MAIL_SMTP_HOST;
+	}
+
+	public static void setASUNTO(String asunto) {
+		ASUNTO = asunto;
+	}
+	
+}

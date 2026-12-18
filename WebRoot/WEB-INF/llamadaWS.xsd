@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+	elementFormDefault="qualified" 
+	targetNamespace="http://www.finanmadrid.com.mx/spring/ws/schemas"
+	xmlns:schemas="http://www.finanmadrid.com.mx/spring/ws/schemas">
+	
+
+		<xsd:element name="registraLlamadaRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="idllamada" type="xsd:long" />
+				<xsd:element name="campania"	  type="xsd:string"/>
+				<xsd:element name="contrato"	  type="xsd:string"/>
+				<xsd:element name="usuarioSiafa"	  type="xsd:string"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+	
+	
+  <xsd:element name="registraLlamadaResponse">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element minOccurs="0" maxOccurs="unbounded" ref="schemas:respuesta"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  
+  <xsd:element name="respuesta">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="descripcion"	 type="xsd:string"/>
+        <xsd:element name="codRespuesta"	 type="xsd:long"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>	
+</xsd:schema>

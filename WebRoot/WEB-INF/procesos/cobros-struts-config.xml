@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD 
+Struts Configuration 1.3//EN" "http://struts.apache.org/dtds/struts-config_1_3.dtd">
+
+<struts-config>
+	<form-beans>
+		<form-bean name="frmCargaCobros" type="finanmadrid.forms.procesos.cobros.CargaCobrosForm" />
+		<form-bean name="frmConsultaCobros" type="finanmadrid.forms.procesos.cobros.ConsultaCobrosForm" />
+		<form-bean name="frmGeneraDomiciliado" type="finanmadrid.forms.procesos.cobros.GeneraDomiciliadoForm" />
+		<form-bean name="frmCalculaMoratorios" type="finanmadrid.forms.procesos.cobros.CalculaMoratoriosForm" />
+		<form-bean name="frmPagosManuales" type="finanmadrid.forms.procesos.cobros.PagosManualesForm" />
+		<form-bean name="frmReversoCobros" type="finanmadrid.forms.procesos.cobros.ReversoCobrosForm" />
+		<form-bean name="frmPagoProveedores" type="finanmadrid.forms.procesos.pagos.PagoProveedoresForm" />
+		<form-bean name="frmLiquidacion" type="finanmadrid.forms.procesos.cobros.CalculaLiquidacionForm" />
+		<form-bean name="frmConsultaCobrosAplicados" type="finanmadrid.forms.procesos.cobros.ConsultaCobrosAplicadosForm" />
+		<form-bean name="frmConteoCobrosPorAplicar" type="finanmadrid.forms.procesos.cobros.ConteoCobrosPorAplicarForm" />
+		<form-bean name="frmReversoDetalleAmortizacion" type="finanmadrid.forms.procesos.cobros.ReversoDetalleAmortizacionForm" />
+		<form-bean name="frmReamortizacionDetalle" type="finanmadrid.forms.procesos.cobros.ReamortizacionDetalleForm" />	
+		<form-bean name="frmAsientosEditables" type="finanmadrid.forms.procesos.cobros.AsientosEditablesForm" />
+		<form-bean name="frmVentaCartera" type="finanmadrid.forms.procesos.cobros.VentaCarteraForm" />
+		<form-bean name="frmReferenciaPagosSTP" type="finanmadrid.forms.procesos.cobros.ReferenciaPagosSTPForm" />
+		</form-beans>
+		
+	<action-mappings>
+		<action attribute="frmCargaCobros"
+			input="/mdoProcesos/cobros/CargaCobros.jsp" name="frmCargaCobros"
+			path="/mdoProcesos/cobros/CargaCobros" scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cobros/CargaCobros.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cobros/CargaCobros.jsp" />
+		</action>
+		<action attribute="frmConsultaCobros"
+			input="/mdoProcesos/cobros/ConsultaCobros.jsp"
+			name="frmConsultaCobros" path="/mdoProcesos/cobros/ConsultaCobros"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cobros/ConsultaCobros.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cobros/ConsultaCobros.jsp" />
+		</action>
+		<action attribute="frmGeneraDomiciliado"
+			input="/mdoProcesos/cobros/GeneraDomiciliado.jsp"
+			name="frmGeneraDomiciliado"
+			path="/mdoProcesos/cobros/GeneraDomiciliado" scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cobros/GeneraDomiciliado.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cobros/GeneraDomiciliado.jsp" />
+		</action>
+		<action attribute="frmCalculaMoratorios"
+			input="/mdoProcesos/cobros/CalculaMoratorios.jsp"
+			name="frmCalculaMoratorios"
+			path="/mdoProcesos/cobros/CalculaMoratorios" 
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cobros/CalculaMoratorios.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cobros/CalculaMoratorios.jsp" />
+		</action>
+		<action attribute="frmCalculaMoratorios"
+			input="/mdoProcesos/cobros/Moratorios.jsp"
+			name="frmCalculaMoratorios"
+			path="/Moratorios" 
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cobros/Moratorios.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cobros/Moratorios.jsp" />
+		</action>
+		<action attribute="frmPagosManuales"
+			input="/mdoProcesos/cobros/PagosManuales.jsp" name="frmPagosManuales"
+			path="/procesos/cobros/PagosManuales" scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cobros/PagosManuales.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cobros/PagosManuales.jsp" />
+		</action>
+		<action attribute="frmReversoCobros"
+			input="/mdoProcesos/cobros/ReversoCobros.jsp" name="frmReversoCobros"
+			path="/procesos/cobros/ReversoCobros" scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cobros/ReversoCobros.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cobros/ReversoCobros.jsp" />
+		</action>
+		<action attribute="frmPagoProveedores"
+			input="/mdoProcesos/pagos/PagoProveedores.jsp" name="frmPagoProveedores"
+			path="/procesos/pagos/PagoProveedores" scope="request"
+			type="finanmadrid.actions.procesos.pagos.PagoProveedoresAction"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/pagos/PagoProveedores.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/pagos/PagoProveedores.jsp" />
+		</action>		
+		<action attribute="frmLiquidacion"
+			input="/mdoProcesos/cobros/CalculaLiquidacion.jsp" name="frmLiquidacion"
+			path="/mdoProcesos/cobros/CalculaLiquidacion" scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cobros/CalculaLiquidacion.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cobros/CalculaLiquidacion.jsp" />
+		</action>		
+		
+		<action attribute="frmConsultaCobrosAplicados"
+			input="/mdoProcesos/cobros/ConsultaCobrosAplicados.jsp" 
+			name="frmConsultaCobrosAplicados"
+			path="/mdoProcesos/cobros/ConsultaCobrosAplicados" 
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cobros/ConsultaCobrosAplicados.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cobros/ConsultaCobrosAplicados.jsp" />
+		</action>	
+		
+		<action attribute="siafaForm"
+			input="/mdoProcesos/cobros/asientosEditables.jsp" 
+			name="frmAsientosEditables"
+			path="/mdoProcesos/cobros/AsientosEditablesAction" 
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cobros/asientosEditables.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cobros/asientosEditables.jsp" />
+		</action>	
+		
+		<action attribute="frmConteoCobrosPorAplicar"
+			input="/mdoProcesos/cobros/conteoCobrosPorAplicar.jsp" name="frmConteoCobrosPorAplicar"
+			path="/mdoProcesos/cobros/ConteoCobrosPorAplicar" scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">			 
+			<forward name="EXITO" path="/mdoProcesos/cobros/conteoCobrosPorAplicar.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cobros/conteoCobrosPorAplicar.jsp" />
+		</action>
+		<action path="/ReversosDetalleAmortizacion"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmReversoDetalleAmortizacion" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="reverso.amortiza" />
+			<forward name="FALLA" path="reverso.amortiza" />
+		</action>
+		
+		<action path="/ReferenciaPagosSTP"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmReferenciaPagosSTP" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="referencia.stp" />
+			<forward name="FALLA" path="referencia.stp" />
+		</action>
+				
+		
+		<action path="/ReamortizacionDetalle"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmReamortizacionDetalle" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="reamortizacion.amortiza" />
+			<forward name="FALLA" path="reamortizacion.amortiza" />
+		</action>
+		
+		<action attribute="siafaForm"
+			input="/cobros/ventaCartera.jsp" 
+			name="frmVentaCartera"
+			path="/ventaCarteraAction" 
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/cobros/ventaCartera.jsp" />
+			<forward name="FALLA" path="/cobros/ventaCartera.jsp" />
+		</action>
+				 		
+	</action-mappings>
+	
+</struts-config>
+

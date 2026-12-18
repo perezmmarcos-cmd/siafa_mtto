@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+
+	<class name="finanmadrid.persistencia.pojo.SqlDatosCancelaPropietario">
+		<id name="ActoContrato" type="java.lang.String">
+            <column name="acto_contrato"  />
+            <generator class="assigned" />
+        </id>
+        
+        <property name="Nombre" type="java.lang.String">
+            <column name="nombre"/>
+        </property>
+        <property name="ApellidoPaterno" type="java.lang.String">
+            <column name="apellido_paterno"/>
+        </property>
+        <property name="ApellidoMaterno" type="java.lang.String">
+            <column name="apellido_materno"/>
+        </property>
+        <property name="Curp" type="java.lang.String">
+            <column name="CURP"/>
+        </property>
+        <property name="DenominacionRazonSocial" type="java.lang.String">
+            <column name="razon_social"/>
+        </property>         
+        <property name="FolioElectronico" type="java.lang.String">
+            <column name="folio"/>
+        </property>          
+        <property name="FechaCelebracion" type="java.lang.String">
+            <column name="fecha_celebracion"/>
+        </property>
+        <property name="MontoMaximo" type="java.lang.Double">
+            <column name="monto_maximo"/>
+        </property>
+        <property name="FechaTerminacion" type="java.lang.String">
+            <column name="fecha_terminacion"/>
+        </property>
+        <property name="Plazo" type="java.lang.String">
+            <column name="plazo"/>
+        </property>          
+        <property name="idGarantia" type="java.lang.String">
+            <column name="id_garantia"/>
+        </property>
+        <property name="fechaInicio" type="java.util.Date">
+            <column name="fecha_inicio"/>
+        </property>         
+        <property name="cveStatus" type="java.lang.Integer">
+            <column name="cve_status"/>
+        </property>                 
+        <property name="plazoRestante" type="java.lang.Integer">
+            <column name="plazo_restante"/>
+        </property>         
+        <property name="plazoActual" type="java.lang.Integer">
+            <column name="plazo_actual"/>
+        </property>                 	        
+        <property name="vencimientoActual" type="java.util.Date">
+            <column name="vencimiento_actual"/>
+        </property>         
+        <property name="vencimientoOriginacion" type="java.util.Date">
+            <column name="vencimiento_originacion"/>
+        </property>         
+
+	</class>
+</hibernate-mapping>

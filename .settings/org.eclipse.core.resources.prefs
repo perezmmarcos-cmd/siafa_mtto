@@ -1,0 +1,6 @@
+eclipse.preferences.version=1
+encoding//conf/db/hibernate.cfg.xml=ISO-8859-1
+encoding//src/finanmadrid/pdf/documentos/ContratoCIBancoFisicasPDF.java=UTF-8
+encoding//src/finanmadrid/pdf/documentos/LeyOrganizacionesActividadesPDF.java=UTF-8
+encoding//src/finanmadrid/pdf/documentos/panel/SeguroAutoMapfrePanelPDF.java=UTF-8
+encoding/<project>=ISO-8859-1

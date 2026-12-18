@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportesCIBanco.PromedioBIBM">
+		<id name="idOper" type="java.lang.Long">
+            <column name="id_oper" precision="6" scale="0" />
+        </id>
+        
+        <property name="numeroContrato" type="java.lang.String">
+			<column name="numero_contrato" precision="6" scale="0" />
+		</property>
+		
+		<property name="serie" type="java.lang.Long">
+			<column name="serie" precision="6" scale="0" />
+		</property>
+		
+		<property name="idPersona" type="java.lang.Long">
+			<column name="id_persona" precision="6" scale="0" />
+		</property>
+	</class>
+</hibernate-mapping>

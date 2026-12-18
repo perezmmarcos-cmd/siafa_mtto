@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:dwr="http://www.directwebremoting.org/schema/spring-dwr"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd">
+	
+	<bean name="/siafaAction" class="finanmadrid.actions.SiafaAction" abstract="true" scope="request">
+		<property name="siafaManejador" ref="siafaManejador"/>
+		<property name="filterService" ref="filterService"/>
+		<property name="catalogosService" ref="catalogosService"/>
+		<property name="adminUsrManejador" ref="adminUsrManejador" />
+		<property name="menusManejador" ref="menusManejador" />
+		<property name="generadorExcel" ref="generadorExcel" />
+	</bean>
+	
+	<bean name="/siafaBaseAction" class="finanmadrid.actions.SiafaBaseAction" abstract="true" scope="request">
+		<property name="siafaManejador" ref="siafaManejador"/>
+		<property name="usuarioManejador" ref="usuarioManejador" />
+		<property name="menusManejador" ref="menusManejador" />
+		<property name="generadorExcel" ref="generadorExcel" />
+		<property name="catalogosService" ref="catalogosService"/>
+	</bean>
+	
+	<bean name="/menuSiafaAction" class="finanmadrid.actions.MenuSiafaAction" abstract="true" scope="request">
+		<property name="siafaManejador" ref="siafaManejador"/>
+		<property name="filterService" ref="filterService"/>
+		<property name="catalogosService" ref="catalogosService"/>
+		<property name="menusManejador" ref="menusManejador" />
+		<property name="generadorExcel" ref="generadorExcel" />
+		<property name="procesosActivosManejador" ref="procesosActivosManejador" />
+		<property name="usuarioManejador" ref="usuarioManejador" />
+	</bean>
+	
+	
+	<bean name="/Index" class="finanmadrid.actions.index.IndexAction" scope="request">
+		<property name="usuarioManejador" ref="usuarioManejador"/>
+		<property name="loginManejador" ref="loginManejador"/>
+	</bean>
+	
+	<bean name="/CambioContrasenia" class="finanmadrid.actions.index.CambioContraseniaAction" parent="/siafaBaseAction">
+		<property name="usuarioManejador" ref="usuarioManejador"/>
+		<property name="controlSesionesManejador" ref="controlSesionesManejador"/>
+	</bean>
+	
+	<bean name="/Top" class="finanmadrid.actions.menu.TopAction" parent="/siafaBaseAction" scope="request">
+		<property name="menusManejador" ref="menusManejador" />
+		<property name="controlSesionesManejador" ref="controlSesionesManejador"/>
+	</bean>
+	
+	<bean name="/DashMenu" class="finanmadrid.actions.menu.DashAction" parent="/siafaBaseAction" scope="request">
+		<property name="dashManejador" ref="dashManejador"/>
+		<property name="menusManejador" ref="menusManejador"/>
+	</bean>
+	
+	<bean name="/Home" class="finanmadrid.actions.HomeAction" parent="/menuSiafaAction" scope="request">
+	</bean>	
+	
+		<bean name="/MenuPrincipal" class="finanmadrid.actions.menu.MainAction" parent="/siafaBaseAction" scope="request">
+		<property name="menusManejador" ref="menusManejador" />
+	</bean>	
+	
+	
+	<bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver" >
+	  <property name="viewClass" value="org.springframework.web.servlet.view.JstlView"/>
+	  <property name="prefix" value="/WEB-INF/"/>
+	  <property name="suffix" value=".jsp"/>
+	</bean>
+	
+	
+	
+	<bean class="hildebrando.framework.ui.tags.BotonTag" scope="request" >
+	  <property name="botonManejador" ref="botonManejador" />
+	</bean>
+	<bean class="hildebrando.framework.ui.tags.ImageTag" scope="request">
+	  <property name="botonManejador" ref="botonManejador" />
+	</bean>
+	<bean class="hildebrando.framework.ui.tags.BotonCobranzaPendTag" scope="request">
+	  <property name="filterService" ref="filterService" />
+	</bean>
+	
+	
+</beans>

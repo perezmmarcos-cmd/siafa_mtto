@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.VwEdoCtaDet" >
+    	<id name="idOper" type="java.lang.Long">
+            <column name="ID_OPER" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="operaciones" class="finanmadrid.persistencia.pojo.Operaciones" update="false" insert="false"
+         fetch="select" lazy="false">
+            <column name="ID_OPER" precision="6" scale="0" />
+        </many-to-one>
+        <many-to-one name="vwClientesProspecto" class="finanmadrid.persistencia.pojo.VwClientesProspecto" fetch="select" lazy="false">
+            <column name="ID_PROS_OPER" precision="6" scale="0" />
+        </many-to-one>
+        <many-to-one name="vwProsVehiculoCotizacion" class="finanmadrid.persistencia.pojo.VwProsVehiculoCotizacion" fetch="select"
+         lazy="false">
+            <column name="VCID_PROS_OPER" precision="6" scale="0" />
+        </many-to-one>
+        <many-to-one name="vwMontoFinanciado" class="finanmadrid.persistencia.pojo.VwMontoFinanciado" fetch="select" lazy="false">
+            <column name="MID_PROS_OPER" precision="6" scale="0" />
+        </many-to-one>
+    </class>
+</hibernate-mapping>

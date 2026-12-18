@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd">
+	
+	<bean name="serviciosRemotosManejador" parent="siafaManejador" class="finanmadrid.dominio.soporte.ServiciosRemotosManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="indicadoresFinancierosManejador" parent="siafaManejador" class="finanmadrid.dominio.catalogos.IndicadoresFinancierosManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="catProveedoresManejador" parent="siafaManejador" class="finanmadrid.dominio.catalogos.CatProveedoresManejador" lazy-init="true" >
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="rechazadosSHCPManejador" parent="siafaManejador" class="finanmadrid.dominio.catalogos.RechazadosSHCPManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="batchRechazadosSHCPManejador" parent="siafaManejador" class="finanmadrid.dominio.catalogos.BatchRechazadosSHCPManejador" lazy-init="true">
+		<!--property name="filterService" ref="filterService" /-->
+		<property name="lectorExcel" ref="lectorExcel" />
+		<property name="rechazadosSHCPManejador" ref="rechazadosSHCPManejador" />
+		<property name="archivosManejador" ref="archivosManejador" />
+	</bean>
+
+	<bean name="catsManejador" parent="siafaManejador" class="finanmadrid.dominio.cat.Cat2015Manejador">
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador" />
+		<property name="amortizacionManejador" ref="amortizacionManejador" />
+		<property name="segurosManejador" ref="segurosManejador" />
+	</bean>
+	
+	<bean name="batchCalculoCatManejador" parent="siafaManejador" class="finanmadrid.dominio.cat.BatchCalculoCatManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+		<property name="segurosManejador" ref="segurosManejador" />
+		<property name="catManejador" ref="catsManejador" />
+	</bean>
+	
+	<bean name="batchFacturacionManejador" parent="siafaManejador" class="finanmadrid.dominio.procesos.factura.BatchFacturacionManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />
+		<property name="facturaManejador" ref="facturaManejador" />
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+	</bean>	
+	
+	<bean name="batchEmisionManejador" parent="siafaManejador" class="finanmadrid.dominio.procesos.factura.BatchEmisionManejador" >
+		<property name="filterService" ref="filterService" />
+		<property name="facturaManejador" ref="facturaManejador" />
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+	</bean>
+ 
+	<bean name="coloniasManejador" parent="siafaManejador" class="finanmadrid.dominio.domicilios.ColoniasManejador" >
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="tarifasManejador" parent="siafaManejador" class="finanmadrid.dominio.catalogos.tarifas.TarifasManejador" lazy-init="true">
+		<property name="facultadesManejador" ref="facultadesManejador" />
+		<property name="usuarioManejador" ref="usuarioManejador" />
+		<property name="consultasTarifasManejador" ref="consultasTarifasManejador" />
+	</bean>
+	
+	<bean name="consultasTarifasManejador" parent="siafaManejador" class="finanmadrid.dominio.catalogos.tarifas.ConsultasTarifasManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	
+	<bean name="canalesManejador" parent="siafaManejador" class="finanmadrid.dominio.catalogos.tarifas.CanalesManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	
+</beans>

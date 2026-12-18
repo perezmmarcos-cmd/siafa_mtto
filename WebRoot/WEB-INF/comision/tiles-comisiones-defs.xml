@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+<tiles-definitions>
+	
+	<definition name="comision.ConsultaComisionista"  extends="siafaTemplate">
+		<put name="titulo" value="Consulta Comisionistas" type="string" />
+		<put name="body" value="/comision/consultaComisionistas.jsp" type="page"/>
+	</definition>
+	
+	<definition name="comision.ConsultaRptPagoComisionista"  extends="siafaTemplate">
+		<put name="titulo" value="LAYOUT Carga Comisionistas" type="string" />
+		<put name="body" value="/comision/reportePagoComisionistas.jsp" type="page"/>
+	</definition>
+	
+	<definition name="comision.catalogoComisionista"  extends="submenuTemplate">
+		<put name="titulo" value="Catalogo Comisionistas" type="string" />
+		<put name="body" value="/comision/catalogoComisionistas.jsp" type="page"/>
+	</definition>
+	
+</tiles-definitions>

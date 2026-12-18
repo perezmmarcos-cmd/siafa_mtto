@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+		
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlComplementoMurguia" schema="DFM_FINANALPHA" >
+     <id name="idProsOper" type="java.lang.Long">
+            <column name="id_pros_oper" precision="3" scale="0" />
+            <generator class="assigned" />
+     </id>
+      <property name="tipoPersona" type="java.lang.String">
+            <column name="tipo_persona" length="200"/>
+      </property>  
+      <property name="fechaNacimiento" type="java.util.Date">
+            <column name="fecha_nacimiento" length="7"/>
+      </property>  
+      <property name="curp" type="java.lang.String">
+            <column name="curp" length="200"/>
+      </property>  
+      <property name="nacionalidad" type="java.lang.String">
+            <column name="nacionalidad" length="200"/>
+      </property>  
+      <property name="paisNacimiento" type="java.lang.Long">
+            <column name="Pais_Nacimiento" precision="10" />
+      </property>  
+      <property name="profesionId" type="java.lang.Long">
+            <column name="profesion_id" precision="10"/>
+      </property>  
+      <property name="giroId" type="java.lang.Long">
+            <column name="giro_id" precision="10"/>
+      </property>  
+      <property name="ocupacionId" type="java.lang.Long">
+            <column name="ocupacion_id" precision="10"/>
+      </property>  
+      <property name="segundoeMail" type="java.lang.String">
+            <column name="segundoeMail" length="200"/>
+      </property>  
+      <property name="regimenFiscal" type="java.lang.Long">
+            <column name="Regimen_Fiscal" precision="10"/>
+      </property>  
+      <property name="regimenCapital" type="java.lang.Long">
+            <column name="Regimen_Capital" precision="10"/>
+      </property>  
+      <property name="tipoIdentificacionId" type="java.lang.Long">
+            <column name="tipo_identificacion_id" precision="10"/>
+      </property>  
+      <property name="numeroIdentificacion" type="java.lang.String">
+            <column name="numero_Identificacion" length="200"/>
+      </property>  
+      <property name="tipoDomicilioExtranjero" type="java.lang.Long">
+            <column name="Tipo_Domicilio_Extranjero" precision="10"/>
+      </property>  
+      <property name="domicilioExtranjero" type="java.lang.String">
+            <column name="Domicilio_Extranjero" length="200"/>
+      </property>  
+	  <property name="trabajoGobiernoAsegurado" type="java.lang.String">
+            <column name="Trabajo_Gobierno_Asegurado" length="200"/>
+      </property>  
+      <property name="descripcionCargoGobiernoAsegurado" type="java.lang.String">
+            <column name="Descripcion_Cargo_Gobierno_Asegurado" length="200"/>
+      </property>  
+      <property name="actoObjetoSocial" type="java.lang.String">
+            <column name="Acto_Objeto_Social" length="200"/>
+      </property>  
+      <property name="apoderadoLegal" type="java.lang.String">
+            <column name="apoderado_Legal" length="200"/>
+      </property>  
+      <property name="apoderadoLegalRfc" type="java.lang.String">
+            <column name="apoderado_Legal_RFC" length="200"/>
+      </property>  
+      <property name="nacionalidadAdministrador" type="java.lang.String">
+            <column name="nacionalidad_Administrador" length="200"/>
+      </property>  
+      <property name="paisNacimientoAdministrador" type="java.lang.Long">
+            <column name="Pais_Nacimiento_Administrador" precision="10"/>
+      </property>  
+      <property name="fechaNacimientoApoderado" type="java.util.Date">
+            <column name="fecha_Nacimiento_Apoderado" length="7"/>
+      </property>  
+      <property name="folioMercantil" type="java.lang.String">
+            <column name="folio_mercantil" length="200"/>
+      </property>  
+      <property name="razonSocialCorta" type="java.lang.String">
+            <column name="Razon_Social_Corta" length="200"/>
+      </property>  
+      <property name="usoCfdi" type="java.lang.String">
+            <column name="Uso_CFDI" length="200"/>
+      </property>  
+      <property name="correo" type="java.lang.String">
+            <column name="correo" length="200"/>
+      </property>  
+      <property name="telefonoCelular" type="java.lang.String">
+            <column name="telefono_celular" length="200"/>
+      </property>  
+
+
+
+    </class>
+</hibernate-mapping>

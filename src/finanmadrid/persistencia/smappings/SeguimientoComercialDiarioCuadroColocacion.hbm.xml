@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SeguimientoComercialDiarioCuadroColocacion" mutable="false">
+	    <id name="fechaPago" type="java.lang.String">
+            <column name="FECHA_PAGO" />
+            <generator class="assigned" />
+        </id>
+		<property name="noCreditosDiario" type="java.lang.Long" >
+			<column name="NO_CREDITOS_DIARIO" />
+		</property>
+		<property name="montoDiarioColocacion" type="java.lang.Double">
+			<column name="MONTO_DIARIO_DE_COLOCACION" precision="14" scale="2" />
+		</property>
+		<property name="promedioDiarioDeColocacion" type="java.lang.Double">
+			<column name="PROMEDIO_DIARIO_DE_COLOCACION" precision="14" scale="2" />
+		</property>
+	
+	</class>
+</hibernate-mapping>

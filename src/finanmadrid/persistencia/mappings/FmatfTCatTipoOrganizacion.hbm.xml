@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.FmatfTCatTipoOrganizacion" table="fmtf_t_cat_tipo_organizacion" schema="DFM_FINANALPHA">
+        <id name="idTipoOrganizacion" type="java.lang.Long">
+            <column name="id_tipo_organizacion" precision="6" scale="0"/>
+            <generator class="assigned" />
+        </id>
+        <property name="descripcion" type="java.lang.String">
+            <column name="descripcion" length="200" />
+        </property>
+        <property name="claveCnbv" type="java.lang.String">
+            <column name="clave_cnbv" length="10" />
+        </property>
+
+    </class>
+</hibernate-mapping>

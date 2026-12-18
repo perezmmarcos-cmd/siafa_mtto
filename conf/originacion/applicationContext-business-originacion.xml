@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop 
+			http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx 
+           	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+           	
+	<bean name="impresionManejador" parent="activacionBaseManejador" class="finanmadrid.dominio.activacion.ImpresionManejador">
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="cat2015Manejador" ref="catsManejador" />
+		<property name="activacionesManejador" ref="activacionesManejador" />
+		<property name="amortizacionDetalleManejador" ref="amortizacionDetalleManejador" />
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador" />
+		<property name="referenciaPagosSTPManejador" ref="referenciaPagosSTPManejador" />
+	</bean>
+	
+	<bean name="pagoOperacionManejador" parent="activacionBaseManejador" class="finanmadrid.dominio.activacion.PagoOperacionManejador" />
+	
+	<bean name="formatoPagoManejador" parent="siafaManejador" class="finanmadrid.dominio.catalogos.ConsultaFormatoPagoManejador">
+		<property name="filterService" ref="filterService"/>	
+	</bean>
+	
+	<bean name="emisionWsManejador" parent="siafaManejador" class="finanmadrid.dominio.servicios.EmisionWsManejador">
+         <property name="multiCotizadorManejador" ref="multiCotizadorManejador" />
+         <property name="emisionCotizadorManejador" ref="emisionCotizadorManejador" />
+         <property name="serverClientLocator" ref="serverClientLocator" />
+	</bean>
+
+
+	<bean name="activacionRecaService" parent="siafaManejador" class="finanmadrid.dominio.activacion.ActivacionRecaManejador">
+         <property name="siafaDAO" ref="siafaDAO" />
+    </bean>
+
+	<bean name="activacionBaseManejador" abstract="true" class="finanmadrid.dominio.activacion.BaseActivacionManejador"/>
+    
+	<bean name="activacionCenterManejador" parent="activacionBaseManejador" class="finanmadrid.dominio.activacion.ActivaManejador" />
+	
+	<bean name="activacionManejador" parent="activacionBaseManejador" class="finanmadrid.dominio.activacion.ActivacionManejador">
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="activacionesManejador" ref="activacionesManejador"/>
+	</bean>
+	
+	<bean name="activacionesManejador" parent="siafaManejador" class="finanmadrid.dominio.activacion.ActivacionesManejador">
+         <property name="contabilidadManejador" ref="contabilidadManejador" />
+         <property name="accesoriosFinanManejador" ref="accesoriosFinanManejador" />
+         <property name="segurosManejador" ref="segurosManejador" />
+         <property name="impuestosManejador" ref="impuestosManejador" />
+	</bean>
+	
+	<bean name="pagoOperacionesManejador" parent="siafaManejador" class="finanmadrid.dominio.originacion.PagoOperacionesManejador">
+		<property name="filterService" ref="filterService" />
+		<property name="serverClientLocator" ref="serverClientLocator" />
+		<property name="expedientesManejador" ref="expedientesManejador" />
+		<property name="bitacoraFormatoPagoManejador" ref="bitacoraFormatoPagoManejador" />
+		
+    </bean>
+	
+	<bean name="bitacoraFormatoPagoManejador" parent="siafaManejador" class="finanmadrid.dominio.originacion.BitacoraFormatoPagoManejador">
+	</bean>
+	
+</beans>

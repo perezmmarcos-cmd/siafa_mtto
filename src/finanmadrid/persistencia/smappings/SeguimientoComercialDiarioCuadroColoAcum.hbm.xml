@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SeguimientoComercialDiarioCuadroColoAcum" mutable="false">
+	    <id name="fecha" type="java.lang.String">
+            <column name="FECHA" />
+            <generator class="assigned" />
+        </id>
+		<property name="noCreditosDiariosAcum" type="java.lang.Long" >
+			<column name="NO_CREDITOS_DIARIOS_ACUM" />
+		</property>
+		<property name="montoDiarioColocacionAcum" type="java.lang.Double">
+			<column name="MONTO_DIARIO_COLOCACION_ACUM" precision="14" scale="2" />
+		</property>
+		<property name="noCreditosMeta" type="java.lang.Long" >
+			<column name="NO_CREDITOS_META" />
+		</property>
+		<property name="saldoMeta" type="java.lang.Double">
+			<column name="SALDO_META" precision="14" scale="2" />
+		</property>
+		<property name="metaEsperadaCreditos" type="java.lang.Long" >
+			<column name="META_ESPERADA_CREDITOS" />
+		</property>
+		<property name="saldoEsperado" type="java.lang.Double">
+			<column name="SALDO_ESPERADO" precision="14" scale="2" />
+		</property>
+		<property name="diasTotalesDelMes" type="java.lang.Long" >
+			<column name="DIAS_TOTALES_DEL_MES" />
+		</property>
+		<property name="diasTranscurridos" type="java.lang.Long" >
+			<column name="DIAS_TRANSCURRIDOS" />
+		</property>
+	
+	</class>
+</hibernate-mapping>

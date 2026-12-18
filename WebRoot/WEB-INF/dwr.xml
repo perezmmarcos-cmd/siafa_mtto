@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dwr PUBLIC "-//GetAhead Limited//DTD Direct Web Remoting 2.0//EN" "https://getahead.org/dwr/dwr20.dtd">
+<dwr>
+  <allow>
+    <create creator="new" javascript="procesosActivos">
+      <param name="class" value="hildebrando.framework.util.remote.RProcesosActivosBean" />
+    </create>
+  	<create creator="new" javascript="bancos">
+      <param name="class" value="hildebrando.framework.util.remote.RBancoBean" />
+    </create>
+  	<create creator="new" javascript="apertura">
+      <param name="class" value="hildebrando.framework.util.remote.RAperturaBean" />
+    </create>
+    <create creator="new" javascript="domicilios">
+      <param name="class" value="hildebrando.framework.util.remote.RDomiciliosBean" />
+    </create>
+    <create creator="new" javascript="niveles">
+      <param name="class" value="hildebrando.framework.util.remote.RNivelesBean"/>
+    </create>
+    <create creator="new" javascript="catalogos">
+      <param name="class" value="hildebrando.framework.util.remote.RCatalogoBean"/>
+    </create>
+    <create creator="new" javascript="credito">
+      <param name="class" value="hildebrando.framework.util.remote.RCreditoBean"/>
+    </create>    
+    <create creator="new" javascript="vehiculos">
+      <param name="class" value="hildebrando.framework.util.remote.RVehiculoBean"/>
+    </create>
+    <create creator="new" javascript="calculos">
+      <param name="class" value="hildebrando.framework.util.remote.RDatosBean" />
+    </create>
+    <create creator="new" javascript="objetos">
+      <param name="class" value="hildebrando.framework.util.remote.RObjetosBean" />
+    </create>
+    <create creator="new" javascript="cotiza">
+      <param name="class" value="hildebrando.framework.util.remote.RCotizaBean" />
+    </create>
+    <create creator="new" javascript="cobranza">
+      <param name="class" value="hildebrando.framework.util.remote.RCobranzaBean" />
+    </create>
+    <create creator="new" javascript="domicilia">
+      <param name="class" value="hildebrando.framework.util.remote.RDomBean" />
+    </create>
+    <create creator="new" javascript="seguimiento">
+      <param name="class" value="hildebrando.framework.util.remote.RSegCobraBean" />
+    </create>
+    <create creator="new" javascript="utilstarifas">
+      <param name="class" value="hildebrando.framework.util.remote.RUtilsTarifasBean" />
+     </create>
+     <create creator="new" javascript="poliza">
+     	<param name="class" value="hildebrando.framework.util.remote.RPoliza"/>
+     </create>	
+    <create creator="new" javascript="menus">
+      <param name="class" value="hildebrando.framework.util.remote.RMenusBean" />
+    </create>
+	<create creator="new" javascript="seguros">
+      <param name="class" value="hildebrando.framework.util.remote.RSegurosBean"/>
+    </create>
+    <create creator="new" javascript="scoring">
+      <param name="class" value="hildebrando.framework.util.remote.RScoringBean" />
+    </create>
+    <create creator="new" javascript="impresion">
+      <param name="class" value="hildebrando.framework.util.remote.RImpresionBean" />
+    </create>
+    <convert converter="bean" match="finanmadrid.comun.dominio.NombreValor"/>
+    <convert converter="bean" match="finanmadrid.beans.amortizador.PagoBean"/>
+    <convert converter="bean" match="finanmadrid.comun.dominio.ClaveDescripcion"/>
+    <convert converter="bean" match="finanmadrid.beans.menu.OpcionesMenuBean"/>
+    <convert converter="bean" match="finanmadrid.persistencia.pojo.SqlMenus"/>
+    
+    
+  </allow>
+</dwr>

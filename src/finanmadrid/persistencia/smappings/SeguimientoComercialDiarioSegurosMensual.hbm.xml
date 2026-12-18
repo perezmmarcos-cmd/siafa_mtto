@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SeguimientoComercialDiarioSegurosMensual" mutable="false">
+       
+	    <id name="mes" type="java.lang.String">
+            <column name="MES" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+		<property name="noCreditos" type="java.lang.Long">
+			<column name="NO_CREDITOS" precision="12" scale="0" />
+		</property>
+		<property name="hdiSeguros" type="java.lang.Long">
+			<column name="HDI_SEGUROS" precision="12" scale="0" />
+		</property>
+		<property name="mapfre" type="java.lang.Long">
+			<column name="MAPFRE" precision="12" scale="0" />
+		</property>
+		<property name="qualitas" type="java.lang.Long">
+			<column name="QUALITAS" precision="12" scale="0" />
+		</property>
+		<property name="axa" type="java.lang.Long">
+			<column name="AXA" precision="12" scale="0" />
+		</property>
+		<property name="aba" type="java.lang.Long">
+			<column name="ABA" precision="12" scale="0" />
+		</property>
+		<property name="gratis" type="java.lang.Long">
+			<column name="GRATIS" precision="12" scale="0" />
+		</property>
+		<property name="seguroExternoFinanciado" type="java.lang.Long">
+			<column name="SEGURO_EXTERNO_FINANCIADO" precision="12" scale="0" />
+		</property>
+		<property name="seguroExternoContado" type="java.lang.Long">
+			<column name="SEGURO_EXTERNO_CONTADO" precision="12" scale="0" />
+		</property>
+		<property name="penetracionPor" type="java.lang.Float" >
+			<column name="PENETRACION_POR" precision="14" scale="2" />
+		</property>
+	
+	</class>
+</hibernate-mapping>

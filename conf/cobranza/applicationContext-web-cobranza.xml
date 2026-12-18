@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+        http://www.springframework.org/schema/tx 
+        http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	<bean name="/CobranzaJoin" class="finanmadrid.actions.cobranza.CobranzaJoinAction" parent="/siafaAction" scope="request">
+		<property name="carteraJoinManejador" ref="carteraJoinManejador" />
+	</bean>
+	
+	<bean name="/Cobranza" parent="/siafaAction" class="finanmadrid.actions.cobranza.CobranzaAction" scope="request">
+		<property name="carteraManejador" ref="carteraManejador" />
+		<property name="catalogosCobranza" ref="catalogosCobranza" />
+		<property name="saldosImpagadosManejador" ref="saldosImpagadosManejador" />
+	</bean>	
+	
+	<bean name="/SegCobra" class="finanmadrid.actions.cobranza.SegCobraAction" parent="/siafaBaseAction" scope="request">
+		<property name="segCobraManejador" ref="segCobraManejador" />
+		<property name="adminUsrManejador" ref="adminUsrManejador" />
+		<property name="llamadaSixbellManejador" ref="llamadaSixbellManejador" />
+	</bean>
+	
+	<bean name="/AccCobra" class="finanmadrid.actions.cobranza.AccionCobraAction" parent="/siafaBaseAction" scope="request">
+		<property name="segCobraManejador" ref="segCobraManejador" />
+		<property name="adminUsrManejador" ref="adminUsrManejador" />
+		<property name="cobranzaPromesasManejador" ref="cobranzaPromesasManejador" />
+		<property name="cobrosMoratoriosManejador" ref="cobrosMoratoriosManejador" />
+		<property name="filterService" ref="filterService" />
+		<property name="telefonosManejador" ref="telefonosManejador" />
+	</bean>	
+
+	<bean name="/vehiculos" parent="/siafaAction" class="finanmadrid.actions.cobranza.VehiculosRetiradosAction" scope="request">
+		<property name="vehiculosRetiradosService" ref="vehiculosRetiradosManejador" />
+		<property name="detalleManejador" ref="consultaDetalle"/>
+	</bean>	
+
+	<bean name="/visitadores" parent="/siafaAction" class="finanmadrid.actions.cobranza.VisitadoresAction" scope="request">
+		<property name="visitadoresManejador" ref="visitadoresManejador" />
+	</bean>	
+
+	<bean name="/PerfilCobra" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.PerfilCobraAction" scope="request">
+	</bean>	
+
+    <bean name="/RefCobranza" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.RefCobranzaAction" scope="request">
+    		<property name="filterService" ref="filterService"/>
+    		<property name="actualizarDomicilioManejador" ref="actualizarDomicilioManejador"/>
+    </bean>	
+	
+	<bean name="/HistoricoCobranza" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.HistoricoCobranzaAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+	</bean>	
+	
+	<bean name="/ReporteAdminCobranza" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.ReporteAdminCobranzaAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+		<property name="catalogoManejador" ref="catalogosService" />
+	</bean>	
+	
+	<bean name="/PromesasCobranza" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.PromesasAdminCobranzaAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+		<property name="catalogoManejador" ref="catalogosService" />
+		<property name="cobranzaPromesasManejador" ref="cobranzaPromesasManejador" />
+	</bean>	
+	
+	<bean name="/CobranzaMultiva" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.ReporteCobranzaMultivaAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+	</bean>	
+	
+	<bean name="/ReporteDemograficos" parent="/menuSiafaAction" class="finanmadrid.actions.cobranza.ReporteDemograficosAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="/RepartoCarteraCobranzaAction" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.RepartoCarteraCobranzaAction" scope="request">
+			<property name="cobranzaConsultasManejador" ref="cobranzaConsultasManejador" />
+	</bean>
+	
+	<bean name="/MasivoGestionesCobranzaAction" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.masivo.MasivoGestionesCobranzaAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="consultaCobranzaManejador" ref="consultaCobranzaService"/>
+	
+	</bean>
+		
+	<bean name="/ReestructuraCobranzaAction" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.masivo.ReestructuraCobranzaAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>
+		<property name="consultasTarifasManejador" ref="consultasTarifasManejador"/>
+		<property name="domicilioManejador" ref="domiciliosManejador"/>
+		<property name="telefonosManejador"	ref="telefonosManejador"/>
+		<property name="datosLaboralesManejador"	ref="datosLaboralesManejador"/>
+		<property name="restructurarImpresoManejador"	ref="restructurarImpresoManejador"/>
+		<property name="impresionManejador"	ref="impresionManejador"/>
+		<property name="tarifaManejador"	ref="tarifaManejador"/>
+		<property name="activacionManejador"	ref="activacionManejador"/>
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+		<property name="segurosManejador" ref="segurosManejador" />
+	</bean>	
+		<bean name="/ObservacionesCobranzaAction" parent="/menuSiafaAction" class="finanmadrid.actions.cobranza.masivo.ObservacionesCobranzaAction">
+			<property name="filterService" ref="filterService"/>
+			<property name="observacionesManejador" ref="observacionesManejador"/>
+			<property name="aperturaObservacionesManejador" ref="aperturaObservacionesManejador"/>
+	</bean>
+	<bean name="/LaboralesCobranzaReestructuraAction" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.masivo.LaboralesCobranzaReestructuraAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+	</bean>		
+	<bean name="/CobranzaAutorizacionAction" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.masivo.CobranzaAutorizacionAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+		<property name="observacionesManejador" ref="observacionesManejador" />
+	</bean>		
+		
+	<bean name="/consultas/ConsultaObserv" parent="/siafaBaseAction" class="finanmadrid.actions.consulta.ConsultaObservAction" scope="request">
+	</bean>	
+		
+	<bean name="/reestructurasEliminaAction" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.masivo.ReestructurasEliminaAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+		<property name="cobranzaManejador" ref="cobranzaManejador"/>
+	</bean>	
+		
+	<bean name="/PaseFallidoAction" parent="/siafaBaseAction" class="finanmadrid.actions.cobranza.masivo.PaseFallidoAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="consultaCobranzaManejador" ref="consultaCobranzaService"/>
+	</bean>	
+	
+	<bean name="/ReporteCobranzaPicosFinMesAction" class="finanmadrid.actions.cobranza.ReporteCobranzaPicosFinMesAction" parent="/menuSiafaAction" scope="request">
+		<property name="filterService" ref="filterService" />
+	</bean> 
+	
+	<bean name="/ReporteCondonacionMoratoriosAction" class="finanmadrid.actions.cobranza.ReporteCondonacionMoratoriosAction" parent="/menuSiafaAction" scope="request">
+		<property name="filterService" ref="filterService" />
+	</bean> 
+	
+	<bean name="/MasivoAsignaCondonaMoratoriosAction" class="finanmadrid.actions.cobranza.MasivoAsignaCondonaMoratoriosAction" parent="/menuSiafaAction" scope="request">
+		<property name="filterService" ref="filterService" />
+		<property name="cobranzaConsultasManejador" ref="cobranzaConsultasManejador" />
+	</bean> 
+
+</beans>

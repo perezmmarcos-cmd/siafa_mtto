@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/catalogos/catMarcas.do" location="30,30" dimension="331,96" />
+  <StrutsActivity path="/catalogos/catUnidades.do" location="0,322" dimension="331,96" />
+  <StrutsActivity path="/catalogos/CatMarcas.jsp" location="113,226" dimension="165,51" />
+  <StrutsActivity path="/catalogos/CatUnidades.jsp" location="77,518" dimension="176,51" />
+  <StrutsTransition id="/catalogos/catMarcas.do,EXITO,/catalogos/CatMarcas.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="112,126" />
+      <AbsolutePoint location="112,176" />
+      <AbsolutePoint location="154,176" />
+      <AbsolutePoint location="154,226" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catUnidades.do,EXITO,/catalogos/CatUnidades.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="82,418" />
+      <AbsolutePoint location="82,468" />
+      <AbsolutePoint location="121,468" />
+      <AbsolutePoint location="121,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catUnidades.do,FALLA,/catalogos/CatUnidades.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="248,418" />
+      <AbsolutePoint location="248,468" />
+      <AbsolutePoint location="209,468" />
+      <AbsolutePoint location="209,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catMarcas.do,FALLA,/catalogos/CatMarcas.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="278,126" />
+      <AbsolutePoint location="278,176" />
+      <AbsolutePoint location="236,176" />
+      <AbsolutePoint location="236,226" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catMarcas.do,INICIO,/catalogos/catMarcas.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="195,30" />
+      <AbsolutePoint location="195,0" />
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,78" />
+      <AbsolutePoint location="30,78" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

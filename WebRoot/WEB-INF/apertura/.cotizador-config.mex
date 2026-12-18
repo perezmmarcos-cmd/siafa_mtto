@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/Confia.do" location="376,780" dimension="265,96" />
+  <StrutsActivity path="/Cotizador.do" location="919,0" dimension="331,96" />
+  <StrutsActivity path="/Variante.do" location="4,0" dimension="331,96" />
+  <StrutsActivity path="/VariantePagado.do" location="0,347" dimension="339,96" />
+  <StrutsActivity path="/Simulador.do" location="426,488" dimension="331,96" />
+  <StrutsActivity path="/DatosVehiculo.do" location="384,151" dimension="331,96" />
+  <StrutsActivity path="/actualizaCotizador.do" location="0,488" dimension="381,96" />
+  <StrutsActivity path="/correoCotizador.do" location="802,488" dimension="331,96" />
+  <StrutsActivity path="/MultiCotizador.do" location="0,780" dimension="331,96" />
+  <StrutsActivity path="/ReciboConfianzaPDF" location="436,976" dimension="145,51" />
+  <StrutsActivity path="/AperturaConsulta.do" location="760,196" dimension="155,81" />
+  <StrutsActivity path="/apertura/cotizador/Operaciones.jsp" location="1015,211" dimension="222,51" />
+  <StrutsActivity path="/apertura/cotizador/variantesCotiza.jsp" location="51,196" dimension="236,51" />
+  <StrutsActivity path="/apertura/cotizador/simulaCotizador.jsp" location="470,684" dimension="242,51" />
+  <StrutsActivity path="/apertura/cotizador/DatosVehiculo.jsp" location="433,347" dimension="232,51" />
+  <StrutsActivity path="/apertura/cotizado/DatosVehiculo.jsp" location="435,0" dimension="228,51" />
+  <StrutsActivity path="/apertura/cotizador/actualizaCotizacion.jsp" location="61,684" dimension="258,51" />
+  <StrutsActivity path="/apertura/cotizador/correoFacturaCotizacion.jsp" location="825,684" dimension="285,51" />
+  <StrutsActivity path="/apertura/cotizador/multiCotizador.jsp" location="48,976" dimension="235,51" />
+  <StrutsTransition id="/Cotizador.do,EXITOSAL,/AperturaConsulta.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="960,96" />
+      <AbsolutePoint location="960,146" />
+      <AbsolutePoint location="837,146" />
+      <AbsolutePoint location="837,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Variante.do,FALLA,/apertura/cotizador/variantesCotiza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="169,96" />
+      <AbsolutePoint location="169,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Cotizador.do,EXITO,/apertura/cotizador/Operaciones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1043,96" />
+      <AbsolutePoint location="1043,146" />
+      <AbsolutePoint location="1052,146" />
+      <AbsolutePoint location="1052,211" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/DatosVehiculo.do,FALLA,/apertura/cotizador/DatosVehiculo.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="632,247" />
+      <AbsolutePoint location="632,297" />
+      <AbsolutePoint location="607,297" />
+      <AbsolutePoint location="607,347" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Simulador.do,FALLA,/apertura/cotizador/simulaCotizador.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="591,584" />
+      <AbsolutePoint location="591,684" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/MultiCotizador.do,EXITO,/apertura/cotizador/multiCotizador.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="82,876" />
+      <AbsolutePoint location="82,926" />
+      <AbsolutePoint location="106,926" />
+      <AbsolutePoint location="106,976" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/apertura/cotizador/multiCotizador.jsp,null,/MultiCotizador.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="224,976" />
+      <AbsolutePoint location="224,926" />
+      <AbsolutePoint location="248,926" />
+      <AbsolutePoint location="248,876" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/VariantePagado.do,EXITO,/apertura/cotizador/variantesCotiza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="169,347" />
+      <AbsolutePoint location="169,247" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/apertura/cotizador/actualizaCotizacion.jsp,null,/actualizaCotizador.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="276,684" />
+      <AbsolutePoint location="276,634" />
+      <AbsolutePoint location="317,634" />
+      <AbsolutePoint location="317,584" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/apertura/cotizador/simulaCotizador.jsp,null,/Simulador.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="672,684" />
+      <AbsolutePoint location="672,634" />
+      <AbsolutePoint location="701,634" />
+      <AbsolutePoint location="701,584" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Cotizador.do,FALLA,/apertura/cotizador/Operaciones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1126,96" />
+      <AbsolutePoint location="1126,211" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/apertura/cotizador/variantesCotiza.jsp,null,/Variante.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="248,196" />
+      <AbsolutePoint location="248,146" />
+      <AbsolutePoint location="279,146" />
+      <AbsolutePoint location="279,96" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/apertura/cotizado/DatosVehiculo.jsp,null,/DatosVehiculo.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="549,51" />
+      <AbsolutePoint location="549,151" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/apertura/cotizador/correoFacturaCotizacion.jsp,null,/correoCotizador.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1062,684" />
+      <AbsolutePoint location="1062,634" />
+      <AbsolutePoint location="1077,634" />
+      <AbsolutePoint location="1077,584" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Confia.do,EXITO,/ReciboConfianzaPDF,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="508,876" />
+      <AbsolutePoint location="508,976" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/VariantePagado.do,FALLA,/apertura/cotizador/variantesCotiza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="282,347" />
+      <AbsolutePoint location="282,297" />
+      <AbsolutePoint location="248,297" />
+      <AbsolutePoint location="248,247" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/DatosVehiculo.do,EXITO,/apertura/cotizador/DatosVehiculo.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="466,247" />
+      <AbsolutePoint location="466,297" />
+      <AbsolutePoint location="491,297" />
+      <AbsolutePoint location="491,347" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/actualizaCotizador.do,EXITO,/apertura/cotizador/actualizaCotizacion.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="63,584" />
+      <AbsolutePoint location="63,634" />
+      <AbsolutePoint location="104,634" />
+      <AbsolutePoint location="104,684" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/actualizaCotizador.do,FALLA,/apertura/cotizador/actualizaCotizacion.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="190,584" />
+      <AbsolutePoint location="190,684" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Simulador.do,EXITO,/apertura/cotizador/simulaCotizador.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="481,584" />
+      <AbsolutePoint location="481,634" />
+      <AbsolutePoint location="510,634" />
+      <AbsolutePoint location="510,684" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/apertura/cotizador/Operaciones.jsp,null,/Cotizador.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1200,211" />
+      <AbsolutePoint location="1200,146" />
+      <AbsolutePoint location="1208,146" />
+      <AbsolutePoint location="1208,96" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Variante.do,EXITO,/apertura/cotizador/variantesCotiza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="59,96" />
+      <AbsolutePoint location="59,146" />
+      <AbsolutePoint location="90,146" />
+      <AbsolutePoint location="90,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/correoCotizador.do,EXITO,/apertura/cotizador/correoFacturaCotizacion.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="857,584" />
+      <AbsolutePoint location="857,634" />
+      <AbsolutePoint location="872,634" />
+      <AbsolutePoint location="872,684" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/correoCotizador.do,FALLA,/apertura/cotizador/correoFacturaCotizacion.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="967,584" />
+      <AbsolutePoint location="967,684" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/apertura/cotizador/variantesCotiza.jsp,null,/VariantePagado.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="90,247" />
+      <AbsolutePoint location="90,297" />
+      <AbsolutePoint location="56,297" />
+      <AbsolutePoint location="56,347" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

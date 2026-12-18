@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlRefComerciales" table="PROSPECTO">
+    	
+    	<composite-id name="refPersonalesId" class="finanmadrid.persistencia.pojo.RefPersonalesId">
+            <key-property name="idProsOper" type="java.lang.Long">
+            	<column name="ID_PROS_OPER" precision="5" scale="0" />
+            </key-property>
+	    	<key-property name="idPersona" type="java.lang.Long">
+	    		<column name="ID_PERSONA" precision="5" scale="0" />
+	    	</key-property>
+        </composite-id>
+    	
+    	<many-to-one name="refComercial" class="finanmadrid.persistencia.pojo.RefComerciales" lazy="false" fetch="join" outer-join="true">
+			<column name="ID_REF_COMERCIAL" precision="8" scale="0" />
+        </many-to-one>
+        <many-to-one name="domicilio" class="finanmadrid.persistencia.pojo.Domicilios" lazy="false" fetch="join" outer-join="true" >
+			<column name="ID_DOMICILIO" precision="14" scale="0" />
+        </many-to-one>
+		<many-to-one name="telefono" class="finanmadrid.persistencia.pojo.Telefonos" lazy="false" fetch="join" outer-join="true" >
+			<column name="ID_TELEFONO" precision="14" scale="0" />
+		</many-to-one>
+		<many-to-one name="cp" class="finanmadrid.persistencia.pojo.Cp" lazy="false" fetch="join" outer-join="true">
+			<column name="ID_CP" precision="14" scale="0" />
+		</many-to-one>
+	</class>
+</hibernate-mapping>

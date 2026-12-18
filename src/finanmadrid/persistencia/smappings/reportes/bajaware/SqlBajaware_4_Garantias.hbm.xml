@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.reportesCIBanco.SqlBajaware_4_Credito" mutable="false">
+        
+        <id name="idCred" type="java.lang.String">
+			<column name="IdCred" length="50"/>
+		</id>
+		
+		<property name="idLine" type="java.lang.String">
+			<column name="IdLine" length="50"/>
+		</property>
+		
+		<property name="tipoAlta" type="java.lang.String">
+			<column name="TipoAlta" length="50"/>
+		</property>
+		
+		<property name="fchDisp" type="java.lang.String">
+			<column name="FchDisp" length="50"/>
+		</property>
+		
+		<property name="fchVnto" type="java.lang.String">
+			<column name="FchVnto" length="50"/>
+		</property>
+		
+		<property name="mon" type="java.lang.String">
+			<column name="Mon" length="50"/>
+		</property>
+		
+		<property name="montoOr" type="java.lang.String">
+			<column name="MontoOr" length="50"/>
+		</property>
+		
+		<property name="totPags" type="java.lang.String">
+			<column name="totPags" length="50"/>
+		</property>
+		
+		<property name="reest" type="java.lang.String">
+			<column name="Reest" length="50"/>
+		</property>
+		
+		<property name="numRes" type="java.lang.String">
+			<column name="NumRes" length="50"/>
+		</property>
+		
+		<property name="credRes" type="java.lang.String">
+			<column name="CredRes" length="50"/>
+		</property>
+		
+		<property name="sitLeg" type="java.lang.String">
+			<column name="SitLeg" length="50"/>
+		</property>
+		
+		<property name="identCreditoCNBV" type="java.lang.String">
+			<column name="Ident_Credito_CNBV" length="50"/>
+		</property>
+        
+        <property name="tasaAnual" type="java.lang.String">
+			<column name="tasa_anual" length="50"/>
+		</property>
+        
+        <property name="catOriginacion" type="java.lang.String">
+			<column name="cat_originacion" length="50"/>
+		</property>
+		
+		<property name="catPromocion" type="java.lang.String">
+			<column name="cat_promocion" length="50"/>
+		</property>
+        
+    </class>
+</hibernate-mapping>

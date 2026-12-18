@@ -1,0 +1,79 @@
+#submenuSiafa ul#primary {		
+	width: 100%;	
+	list-style-type: none;
+}
+
+#submenuSiafa ul#primary li.nivel1 {
+	float: left;
+	width: auto;	
+	margin-top: 1px;	
+}
+
+#submenuSiafa ul#primary li a, #submenuSiafa ul#primary li span#ssubmenuSiafa {
+	display: block;	
+	text-decoration: none;
+	font-family: verdana, sans-serif;
+	font-size: x-small;	
+	color: #fff;
+	background-color: #333333;		
+	border-top: 1px solid #737373;
+	border-bottom: 1px solid #737373;
+	padding: 5px 20px 5px 20px;
+	white-space: nowrap;
+	text-align: center;	
+	position: relative;	
+}
+
+#submenuSiafa ul#primary li a:hover, #submenuSiafa ul#primary li:hover a.nivel1, #submenuSiafa ul#primary li span#ssubmenuSiafa:hover {
+	background-color: #990000;
+	color:#ffffff;
+	border-color: #666;	
+}
+
+#submenuSiafa ul#primary li a.nivel1 {
+	display: block !important;
+	display: none;	
+}
+
+#submenuSiafa ul#primary li ul#secondary {
+	display: none;	
+	background-color: #a6a6a6;	
+	border-bottom-style: solid;	
+	border-bottom: 1px;
+	border-bottom-color: #333333;
+	border-right-style: solid;	
+	border-right: 1px;
+	border-right-color: #333333;
+	list-style: none;
+}
+
+#submenuSiafa ul#primary li a:hover ul#secondary, #submenuSiafa ul#primary li:hover ul#secondary {
+	display: block;
+	position: absolute;
+	z-index: 100;		
+}
+
+#submenuSiafa ul#primary li ul#secondary li a {
+	min-width: 160px;			
+	margin: 0px;
+	border: 0px;
+	padding: 5px;
+	text-align: left;
+	font-size: x-small;
+	background-color: #a6a6a6;
+	color:black;
+}
+
+#submenuSiafa ul#primary li ul#secondary li a:hover {
+	background-color: #990000;
+	color:#ffffff;
+	border-color: #666;	
+	z-index: 100;
+}
+
+table.falsa {
+	border-collapse: collapse;
+	border: 0px;
+	float: left;
+	position: relative;	
+}

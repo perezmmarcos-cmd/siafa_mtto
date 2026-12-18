@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SeguimientoComercialDiarioSolicitudes" mutable="false">
+	    <id name="solicitud" type="java.lang.Long">
+            <column name="SOLICITUD" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+		<property name="titular" type="java.lang.String">
+			<column name="TITULAR" />
+		</property>
+		<property name="oficina" type="java.lang.String">
+			<column name="OFICINA" />
+		</property>
+		<property name="asesorFmm" type="java.lang.String">
+			<column name="ASESOR_FMM" />
+		</property>
+		<property name="fechaAsignacion" type="java.lang.String" >
+			<column name="FECHA_ASIGNACION" />
+		</property>		
+		<property name="importeFinanciado" type="java.lang.Double">
+			<column name="IMPORTE_FINANCIADO" precision="14" scale="2" />
+		</property>
+		<property name="estatus" type="java.lang.String" >
+			<column name="ESTATUS" />
+		</property>
+
+	
+		<property name="fechaCaptura" type="java.lang.String" >
+			<column name="fecha_captura" />
+		</property>		
+		<property name="prescriptor" type="java.lang.String" >
+			<column name="prescriptor" />
+		</property>	
+		
+		<property name="dictamen" type="java.lang.String" >
+			<column name="dictamen" />
+		</property>	
+		<property name="marca" type="java.lang.String" >
+			<column name="marca" />
+		</property>			
+		<property name="anio" type="java.lang.String" >
+			<column name="anio" />
+		</property>		
+		<property name="modelo" type="java.lang.String" >
+			<column name="modelo" />
+		</property>		
+		<property name="tipoVehiculo" type="java.lang.String" >
+			<column name="tipo_vehiculo" />
+		</property>		
+		<property name="uso" type="java.lang.String" >
+			<column name="uso" />
+		</property>	
+		<property name="tasa" type="java.lang.String" >
+			<column name="tasa" />
+		</property>	
+		<property name="nombre" type="java.lang.String" >
+			<column name="nombre" />
+		</property>	
+		<property name="tipoPlan" type="java.lang.String" >
+			<column name="tipo_plan" />
+		</property>	
+		<property name="pr" type="java.lang.String" >
+			<column name="pr" />
+		</property>	
+		<property name="vendedor" type="java.lang.String" >
+			<column name="vendedor" />
+		</property>	
+		<property name="sucursalCi" type="java.lang.String" >
+			<column name="sucursal_ci" />
+		</property>	
+		<property name="regionalCi" type="java.lang.String" >
+			<column name="regional_ci" />
+		</property>	
+		
+		
+		<property name="malHistorialDeCredito" type="java.lang.String">
+            <column name="MAL_HISTORIAL_DE_CREDITO" precision="6" length="100"/>
+        </property>
+	    <property name="documentacionIncongruente" type="java.lang.String">
+            <column name="DOCUMENTACION_INCONGRUENTE" precision="6" length="100"/>
+        </property>
+	    <property name="estudioNegativo" type="java.lang.String">
+            <column name="ESTUDIO_NEGATIVO" precision="6" length="100"/>
+        </property>
+	    <property name="verificacionDeDatos" type="java.lang.String">
+            <column name="VERIFICACION_DE_DATOS_NEGATIVO" precision="6" length="100"/>
+        </property>
+	    <property name="sinCapacidad" type="java.lang.String">
+            <column name="SIN_CAPACIDAD_DE_PAGO" precision="6" length="100"/>
+        </property>
+	    <property name="usoDeVehiculo" type="java.lang.String">
+            <column name="USO_DE_VEHICULO" precision="6" length="100"/>
+        </property>
+	    <property name="arraigoMenor" type="java.lang.String">
+            <column name="ARRAIGO_MENOR_A_POLITICAS" precision="6" length="100"/>
+        </property>
+	    <property name="fueraDePoliticas" type="java.lang.String">
+            <column name="FUERA_DE_POLITICAS" precision="6" length="100"/>
+        </property>
+	    <property name="altoRiesgoExceso" type="java.lang.String">
+            <column name="ALTO_RIESGO_EXCESO_DE_CONSULTAS" precision="6" length="100"/>
+        </property>
+	    <property name="altoRiesgoAltoporcentaje" type="java.lang.String">
+            <column name="ALTO_RIESGO_ALTO_PORCENTAJE_DE_UTILIZAION_EN_CUENTAS_REVOLVENTES" precision="6" length="100"/>
+        </property>
+	    <property name="altoRiesgoDiferentesDomicilios" type="java.lang.String">
+            <column name="ALTO_RIESGO_DIFERENTES_DOMICILIOS_Y_ACTIVIDADES_EN_BC" precision="6" length="100"/>
+        </property>
+	    <property name="altoRiesgoMultiplesCuentas" type="java.lang.String">
+            <column name="ALTO_RIESGO_MULTIPLES_CUENTAS_DE_RECIENTE_APERTURA" precision="6" length="100"/>
+        </property>
+		
+		<property name="plazo" type="java.lang.String" >
+			<column name="PLAZO" />
+		</property>	
+		<property name="porcEnganche" type="java.lang.String" >
+			<column name="PORC_ENGANCHE" />
+		</property>			
+	    <property name="niveladoTradicional" type="java.lang.String" >
+			<column name="NIVELADO_TRADICIONAL" />
+		</property>	
+		<property name="modoRenovacionVida" type="java.lang.String" >
+			<column name="MODO_RENOVACION_VIDA" />
+		</property>	
+		<property name="modoRenovacionAuto" type="java.lang.String" >
+			<column name="MODO_RENOVACION_AUTO" />
+		</property>	
+			<property name="tipoAprobacion" type="java.lang.String" >
+			<column name="TIPO_APROBACION" />
+		</property>		
+		
+		
+	</class>
+</hibernate-mapping>

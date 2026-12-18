@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/comision/ConsultaComisiones.do" location="650,50" dimension="344,96" />
+  <StrutsActivity path="/comision/Comision.do" location="650,250" dimension="286,96" />
+  <StrutsActivity path="/comision/ConsultaComisiones.jsp" location="350,250" dimension="216,51" />
+  <StrutsActivity path="/comision/Comision.jsp" location="50,350" dimension="158,51" />
+  <StrutsActivity path="/comision/ConsultaPagoComisiones.jsp" location="950,1050" dimension="214,49" />
+  <StrutsActivity path="/mdoProcesos/cierre/comisiones/ProvisionComisionApertura.jsp" location="50,1350" dimension="332,49" />
+  <StrutsActivity path="/procesos/procesoCierre" location="650,1350" dimension="147,49" />
+  <StrutsActivity path="/mdoProcesos/cierre/comisiones/ProvisionComisionCedida.jsp" location="950,1350" dimension="322,49" />
+  <StrutsActivity path="/consultas/menuCriteriosConsulta.jsp" location="801,488" dimension="230,51" />
+  <StrutsActivity path="/consultas/menuCriterios.jsp" location="43,1072" dimension="183,51" />
+  <StrutsActivity path="/consultas/tablaAmortizacion.jsp" location="442,488" dimension="205,51" />
+  <StrutsActivity path="/consultas/simuladorPagos.jsp" location="62,780" dimension="193,51" />
+  <StrutsActivity path="/consultas/ConsultaDetalle.jsp" location="784,780" dimension="191,51" />
+  <StrutsActivity path="/consultas/ActualizarDomicilio.jsp" location="61,488" dimension="211,51" />
+  <StrutsActivity path="/consultas/ConsultaCobros.jsp" location="423,780" dimension="193,51" />
+  <StrutsActivity path="/comision/ReciboPagoComision.do" location="350,950" dimension="308,88" />
+  <StrutsTransition id="/comision/ReciboPagoComision.do,FALLA,/comision/Comision.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="408,950" />
+      <AbsolutePoint location="408,416" />
+      <AbsolutePoint location="129,416" />
+      <AbsolutePoint location="129,401" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/comision/ReciboPagoComision.do,EXITO,/comision/Comision.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="350,994" />
+      <AbsolutePoint location="-32,994" />
+      <AbsolutePoint location="-32,375" />
+      <AbsolutePoint location="50,375" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/comision/Comision.jsp,null,/comision/Comision.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="99,401" />
+      <AbsolutePoint location="99,446" />
+      <AbsolutePoint location="799,446" />
+      <AbsolutePoint location="799,346" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/comision/ConsultaComisiones.do,FALLA,/comision/ConsultaComisiones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,128" />
+      <AbsolutePoint location="488,128" />
+      <AbsolutePoint location="488,250" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/comision/Comision.do,FALLA,/comision/Comision.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,316" />
+      <AbsolutePoint location="129,316" />
+      <AbsolutePoint location="129,350" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/comision/Comision.do,EXITO,/comision/Comision.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="723,346" />
+      <AbsolutePoint location="723,375" />
+      <AbsolutePoint location="208,375" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/comision/ConsultaComisiones.jsp,null,/comision/ConsultaComisiones.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="428,250" />
+      <AbsolutePoint location="428,68" />
+      <AbsolutePoint location="650,68" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/comision/ConsultaComisiones.do,EXITO,/comision/ConsultaComisiones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,98" />
+      <AbsolutePoint location="458,98" />
+      <AbsolutePoint location="458,250" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

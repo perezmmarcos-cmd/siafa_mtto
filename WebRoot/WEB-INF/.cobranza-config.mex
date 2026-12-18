@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/PerfilCobra.do" location="323,470" dimension="268,88" />
+  <StrutsActivity path="/RefCobranza.do" location="0,470" dimension="278,88" />
+  <StrutsActivity path="/Cobranza.do" location="636,470" dimension="261,88" />
+  <StrutsActivity path="/SegCobra.do" location="298,0" dimension="262,88" />
+  <StrutsActivity path="/AccCobra.do" location="0,188" dimension="275,88" />
+  <StrutsActivity path="/cobranza/perfilCobra.jsp" location="381,658" dimension="152,49" />
+  <StrutsActivity path="/cobranza/seguimiento/refCobranza.jsp" location="29,658" dimension="220,49" />
+  <StrutsActivity path="/cobranza/cobranza.jsp" location="695,658" dimension="143,49" />
+  <StrutsActivity path="/cobranza/seguimiento/seguimiento.jsp" location="375,207" dimension="217,49" />
+  <StrutsActivity path="/cobranza/seguimiento/accionCobra.jsp" location="35,376" dimension="219,49" />
+  <StrutsTransition id="/cobranza/cobranza.jsp,null,/Cobranza.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="802,658" />
+      <AbsolutePoint location="802,608" />
+      <AbsolutePoint location="831,608" />
+      <AbsolutePoint location="831,558" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SegCobra.do,EXITO,/cobranza/seguimiento/seguimiento.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="429,88" />
+      <AbsolutePoint location="429,207" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/AccCobra.do,EXITO,/cobranza/seguimiento/accionCobra.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="68,276" />
+      <AbsolutePoint location="68,326" />
+      <AbsolutePoint location="90,326" />
+      <AbsolutePoint location="90,376" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/RefCobranza.do,EXITO,/cobranza/seguimiento/refCobranza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="69,558" />
+      <AbsolutePoint location="69,608" />
+      <AbsolutePoint location="84,608" />
+      <AbsolutePoint location="84,658" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/seguimiento/accionCobra.jsp,null,/AccCobra.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="200,376" />
+      <AbsolutePoint location="200,326" />
+      <AbsolutePoint location="206,326" />
+      <AbsolutePoint location="206,276" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/perfilCobra.jsp,null,/PerfilCobra.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="495,658" />
+      <AbsolutePoint location="495,608" />
+      <AbsolutePoint location="524,608" />
+      <AbsolutePoint location="524,558" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SegCobra.do,DOPER,/AccCobra.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="341,88" />
+      <AbsolutePoint location="341,138" />
+      <AbsolutePoint location="137,138" />
+      <AbsolutePoint location="137,188" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/seguimiento/refCobranza.jsp,null,/RefCobranza.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="194,658" />
+      <AbsolutePoint location="194,608" />
+      <AbsolutePoint location="208,608" />
+      <AbsolutePoint location="208,558" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/seguimiento/seguimiento.jsp,null,/SegCobra.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="537,207" />
+      <AbsolutePoint location="537,138" />
+      <AbsolutePoint location="516,138" />
+      <AbsolutePoint location="516,88" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Cobranza.do,EXITO,/cobranza/cobranza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="701,558" />
+      <AbsolutePoint location="701,608" />
+      <AbsolutePoint location="730,608" />
+      <AbsolutePoint location="730,658" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/PerfilCobra.do,EXITO,/cobranza/perfilCobra.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="390,558" />
+      <AbsolutePoint location="390,608" />
+      <AbsolutePoint location="419,608" />
+      <AbsolutePoint location="419,658" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

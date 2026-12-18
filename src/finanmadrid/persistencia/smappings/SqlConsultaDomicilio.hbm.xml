@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlConsultaDomicilios" table="PROSPECTO">
+        <composite-id name="domiciliosId" class="finanmadrid.persistencia.pojo.DomiciliosId">
+            <key-property name="idProsOper" type="java.lang.Long">
+            	<column name="ID_PROS_OPER" precision="5" scale="0" />
+            </key-property>
+	    	<key-property name="idDomicilio" type="java.lang.Long">
+	    		<column name="ID_DOMICILIO" precision="5" scale="0" />
+	    	</key-property>
+        </composite-id>
+        
+        
+		<many-to-one name="domicilio" class="finanmadrid.persistencia.pojo.Domicilios" lazy="false" fetch="join" outer-join="true" >
+			<column name="ID_DOMICILIO_OBJ" precision="14" scale="0" />
+        </many-to-one>
+		<many-to-one name="cp" class="finanmadrid.persistencia.pojo.Cp" lazy="false" fetch="join" outer-join="true">
+			<column name="ID_CP" precision="14" scale="0" />
+		</many-to-one>
+		<property name="tipoDomicilio" type="java.lang.String">
+            <column name="TIPO_DOMICILIO" length="1" />
+        </property>
+	</class>
+</hibernate-mapping>

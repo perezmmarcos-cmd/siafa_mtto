@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.VwConsultaEstadoCuenta" schema="DFM_FINANALPHA">
+	    
+ 	    <composite-id class="finanmadrid.persistencia.pojo.VwConsultaEstadoCuentaId" name="id">
+ 	     	<key-property name="numeroContrato" type="java.lang.String"> 
+         		<column name="contrato" precision="14" scale="0" /> 
+         	</key-property>
+         	<key-property name="rfc" type="java.lang.String"> 
+         		<column name="rfc" precision="14" scale="0" /> 
+         	</key-property>
+         	<key-property name="vehiculo" type="java.lang.String"> 
+         		<column name="serie_vehiculo" precision="14" scale="0" /> 
+         	</key-property>
+ 	    </composite-id> 
+	
+	    <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="150" />
+        </property>
+        <property name="numeroCelular" type="java.lang.String">
+            <column name="telefono" length="20" not-null="false" />
+        </property>
+        <property name="correoElectronico" type="java.lang.String">
+            <column name="correo" length="100" not-null="false" />
+        </property>
+	
+		<property name="idPersona" type="java.lang.Long">
+			<column name="ID_PERSONA" />
+		</property>
+        <property name="idOper" type="java.lang.Long">
+			<column name="ID_OPER" />
+		</property>
+        
+	</class>
+</hibernate-mapping>

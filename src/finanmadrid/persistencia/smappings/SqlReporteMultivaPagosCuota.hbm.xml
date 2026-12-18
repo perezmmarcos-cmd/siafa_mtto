@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.ReporteMultivaPagosCuota" mutable="false">
+        <id name="idCredito" type="java.lang.String">
+            <column name="idCredito" length="13" precision="6" scale="0"/>
+            <generator class="assigned" />
+        </id>
+		<property name="fechaPago" type="java.lang.String">
+			<column name="fechaPago" precision="6" scale="0" />
+		</property>
+		<property name="montoPago" type="java.lang.String">
+			<column name="montoPago" precision="6" scale="0"/>
+		</property>
+		<property name="cuenta" type="java.lang.String">
+			<column name="cuenta" precision="6" scale="0" />
+		</property>
+		<property name="cuota" type="java.lang.String">
+			<column name="cuota" precision="6" scale="0" />
+		</property>
+	</class>
+</hibernate-mapping>

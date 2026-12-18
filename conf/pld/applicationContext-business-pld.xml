@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop 
+			http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx 
+           	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	<bean name="pldService" parent="siafaManejador" class="finanmadrid.dominio.pld.PldManejador" >
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="filterService" ref="filterService"/>
+		<property name="serverClientLocator" ref="serverClientLocator" />	
+	</bean>
+	
+	<bean name="wsPldService" parent="siafaManejador" class="finanmadrid.dominio.pld.WSPldManejador" >
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="filterService" ref="filterService"/>	
+	</bean>
+
+	<bean name="reporteConfidencialService" parent="siafaManejador" class="finanmadrid.dominio.pld.ReporteConfidencialManejador" >
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="filterService" ref="filterService"/>	
+	</bean>
+	
+	<bean id="generacionArchivosPldCron" class="finanmadrid.crones.GeneracionArchivosPldCron">
+		<property name="pldManejador" ref="pldService" />
+		<property name="serverClientLocator" ref="serverClientLocator" />
+	</bean>
+
+	<bean id="saldosAfavorEnvioCorreoCron" class="finanmadrid.crones.SaldosAfavorEnvioCorreoCron">
+		<property name="saldosAfavorManejador" ref="saldosAfavorManejador" />
+	</bean>
+
+	<bean id="currentCron" class="finanmadrid.crones.CurrentCron">
+			<property name="cobranzaConsultasManejador" ref="cobranzaConsultasManejador" />
+	</bean>
+
+	
+	<bean id="alertaClientesAltoRiesgoPldCron" class="finanmadrid.crones.AlertaClientesAltoRiesgoPldCron">
+		<property name="pldManejador" ref="pldService" />
+		<property name="reporteConfidencialManejador" ref="reporteConfidencialService" />
+	</bean>
+	
+	<bean id="reporteScreeningPldCron" parent="/menuSiafaAction" class="finanmadrid.crones.ReporteScreeningPldCron">
+		<property name="pldManejador" ref="pldService" />
+	</bean>	
+		
+	<bean id="expedientesAbiertosCron" class="finanmadrid.crones.ExpedientesAbiertosCron">
+		<property name="filterService" ref="filterService" />
+	</bean>	
+		
+	
+	
+</beans>

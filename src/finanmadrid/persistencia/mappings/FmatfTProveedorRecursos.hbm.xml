@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.FmatfTProveedorRecursos" table="fmatf_t_proveedor_recursos" schema="DFM_FINANALPHA">
+        <id name="idProveedorRecursos" type="java.lang.Long">
+            <column name="id_proveedor_recursos" precision="6" scale="0" />
+            <generator class="increment" />
+        </id>
+        <many-to-one name="prospectoOperaciones" class="finanmadrid.persistencia.pojo.ProspectoOperaciones" fetch="select">
+            <column name="id_pros_oper" precision="6" scale="0" />
+        </many-to-one>
+        <many-to-one name="fmatfTTipoProveeRecursos" class="finanmadrid.persistencia.pojo.FmatfTTipoProveeRecursos" fetch="select">
+            <column name="id_tipo_provee_recu" precision="6" scale="0" />
+        </many-to-one>
+        
+        
+        <property name="otrosTipoProveesor" type="java.lang.String">
+            <column name="otros_tipo_proveedor" length="50" />
+        </property>
+ 
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="50" />
+        </property>
+ 
+        <property name="paterno" type="java.lang.String">
+            <column name="paterno" length="50" />
+        </property>
+ 
+        <property name="materno" type="java.lang.String">
+            <column name="materno" length="50" />
+        </property>
+ 
+        <property name="rfc" type="java.lang.String">
+            <column name="rfc" length="50" />
+        </property>
+ 
+        <property name="numeroIdentifFiscal" type="java.lang.String">
+            <column name="numero_identif_fiscal" length="20" />
+        </property>
+ 
+        <many-to-one name="catNacionalidades" class="finanmadrid.persistencia.pojo.CatNacionalidades" fetch="select">
+            <column name="cve_nacionalidad" precision="6" scale="0" />
+        </many-to-one>
+ 
+       <property name="efirma" type="java.lang.String">
+            <column name="efirma" length="20" />
+       </property>
+ 
+ 
+         <many-to-one name="fmatfTCatTiposDomicilios" class="finanmadrid.persistencia.pojo.FmatfTCatTiposDomicilios" fetch="select">
+            <column name="id_tipos_domicilios" precision="6" scale="0" />
+        </many-to-one>
+        
+        
+       <many-to-one name="catNacionalidades2" class="finanmadrid.persistencia.pojo.CatNacionalidades" fetch="select">
+            <column name="cve_nacionalidad_2" precision="6" scale="0" />
+        </many-to-one>
+ 
+         <many-to-one name="catTiposCalle" class="finanmadrid.persistencia.pojo.CatTiposCalle" fetch="select">
+            <column name="CVE_TIPO_CALLE" precision="6" scale="0" />
+        </many-to-one>
+ 
+ 
+   		<property name="calle" type="java.lang.String">
+            <column name="calle" length="60" />
+       </property>
+       
+       <property name="no_ext" type="java.lang.String">
+            <column name="no_ext" length="10" />
+       </property>
+       <property name="no_int" type="java.lang.String">
+            <column name="no_int" length="10" />
+       </property>
+       <property name="CP" type="java.lang.String">
+            <column name="CP" length="5" />
+       </property>
+       
+        <many-to-one name="catEstados" class="finanmadrid.persistencia.pojo.CatEstados" fetch="select">
+            <column name="CVE_ESTADO" precision="6" scale="0" />
+        </many-to-one>
+        <many-to-one name="catCiudades" class="finanmadrid.persistencia.pojo.CatCiudades" fetch="select">
+            <column name="CVE_CIUDAD" precision="6" scale="0" />
+        </many-to-one>
+       <property name="colonia" type="java.lang.String">
+            <column name="colonia" length="40" />
+       </property>
+       <many-to-one name="fmatFtEmpleoInegi" class="finanmadrid.persistencia.pojo.FmatFtEmpleoInegi" fetch="select" lazy="false">
+            <column name="id_empleo_inegi" precision="6" scale="0" />
+       </many-to-one>
+       <many-to-one name="fmatfTCatActividadEcoCnbv" class="finanmadrid.persistencia.pojo.FmatfTCatActividadEcoCnbv" fetch="select" lazy="false">
+            <column name="ID_ACTIVIDAD_ECO_CNBV" precision="6" scale="0" />
+       </many-to-one>
+       <many-to-one name="fmatfTCatParientesConPep" class="finanmadrid.persistencia.pojo.FmatfTCatParientesConPep" fetch="select" lazy="false">
+            <column name="id_parientes_con_pep" precision="6" scale="0" />
+       </many-to-one>
+       <property name="curp" type="java.lang.String">
+            <column name="curp" length="50" />
+       </property>
+       <property name="fechaNacimiento" type="java.util.Date">
+            <column name="fecha_nacimiento" length="7" />
+        </property>
+        <property name="idGenero" type="java.lang.Long">
+            <column name="id_genero" precision="6" scale="0" />
+        </property>
+        <property name="idDocumentos" type="java.lang.Long">
+            <column name="id_documentos" precision="6" scale="0" />
+        </property>
+        <property name="arraigoAnios" type="java.lang.Long">
+            <column name="arraigo_anios" precision="6" scale="0" />
+        </property>
+        <property name="arraigoMeses" type="java.lang.Long">
+            <column name="arraigo_meses" precision="6" scale="0" />
+        </property>
+       <property name="telefono" type="java.lang.String">
+            <column name="telefono" length="15" />
+       </property>
+       <property name="extension" type="java.lang.String">
+            <column name="extension" length="15" />
+       </property>
+       <property name="lada" type="java.lang.String">
+            <column name="lada" length="5" />
+       </property>
+       <property name="email" type="java.lang.String">
+            <column name="email" length="50" />
+       </property>
+       <property name="idPucDomi" type="java.lang.Integer">
+            <column name="id_puc_domi" precision="20" scale="0"  />
+       </property>
+       <property name="idPucTercero" type="java.lang.Integer">
+            <column name="id_puc_tercero" precision="20" scale="0"  />
+       </property>
+       
+        
+    </class>
+</hibernate-mapping>

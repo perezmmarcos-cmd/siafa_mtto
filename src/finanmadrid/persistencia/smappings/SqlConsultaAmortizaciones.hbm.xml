@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlConsultaAmortizaciones" table="AMORTIZACIONES">
+		<id name="numeroRecibo" type="java.lang.Long">
+            <column name="NUMERO_RECIBO" precision="3" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <property name="fechaInicio" type="java.util.Date">
+            <column name="FECHA_INICIO" precision="7" />
+        </property>
+		<property name="fechaFin" type="java.util.Date">
+            <column name="FECHA_FIN" precision="7" />
+        </property>
+		<property name="cobroAmortizacion" type="java.lang.Double">
+            <column name="COBRO_AMORTIZACION" precision="14" />
+        </property>
+        <property name="cobroIva" type="java.lang.Double">
+            <column name="COBRO_IVA" precision="14" />
+        </property>
+        <property name="cobroInteres" type="java.lang.Double">
+            <column name="COBRO_INTERES" precision="14" not-null="true" />
+        </property>
+		<property name="pagoAmortizacion" type="java.lang.Double">
+            <column name="PAGO_AMORTIZACION" precision="14" />
+        </property>
+        <property name="pagoInteres" type="java.lang.Double">
+            <column name="PAGO_INTERES" precision="14" />
+        </property>
+        <property name="pagoIva" type="java.lang.Double">
+            <column name="PAGO_IVA" precision="14" />
+        </property>
+		<many-to-one name="detCobros" class="finanmadrid.persistencia.pojo.DetCobros" lazy="false" fetch="join" outer-join="true">
+			<column name="ID_DET_COBRO" precision="16" scale="0" />
+        </many-to-one>				 
+		<many-to-one name="cobros" class="finanmadrid.persistencia.pojo.Cobros" lazy="false" fetch="join" outer-join="true" >
+			<column name="ID_COBRO" precision="16" scale="0" />
+        </many-to-one>
+		<many-to-one name="catTiposCobro" class="finanmadrid.persistencia.pojo.CatTiposCobro" lazy="false" fetch="join" outer-join="true" >
+			<column name="ID_TIPO_COBRO" precision="2" scale="0" />
+		</many-to-one>
+	</class>
+</hibernate-mapping>

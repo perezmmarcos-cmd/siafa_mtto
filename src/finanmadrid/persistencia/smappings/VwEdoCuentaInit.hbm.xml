@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.VwEdoCuentaInit">
+        <id name="idOper" type="java.lang.Long">
+            <column name="ID_oper" precision="30" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <property name="movto13120200" type="java.lang.String">
+        	<column name="movto_13120200" length="1" />
+        </property>
+        <property name="monto13120200" type="java.lang.Double">
+        	<column name="C_13120200" precision="14" />
+        </property>
+        <property name="movto13190800" type="java.lang.String">
+        	<column name="movto_13190800" length="1" />
+        </property>
+        <property name="monto13190800" type="java.lang.Double">
+        	<column name="C_13190800" precision="14" />
+        </property>
+        <property name="movto14030002" type="java.lang.String">
+        	<column name="movto_14030002" length="1" />
+        </property>
+        <property name="monto14030002" type="java.lang.Double">
+        	<column name="C_14030002" precision="14" />
+        </property>
+        <property name="movto13120100" type="java.lang.String">
+        	<column name="movto_13120100" length="1" />
+        </property>
+        <property name="monto13120100" type="java.lang.Double">
+        	<column name="C_13120100" precision="14" />
+        </property>
+        <property name="movto13190500" type="java.lang.String">
+        	<column name="movto_13190500" length="1" />
+        </property>
+        <property name="monto13190500" type="java.lang.Double">
+        	<column name="C_13190500" precision="14" />
+        </property>
+        <property name="movto14030100" type="java.lang.String">
+        	<column name="movto_14030100" length="1" />
+        </property>
+        <property name="monto14030100" type="java.lang.Double">
+        	<column name="C_14030100" precision="14" />
+        </property>
+        <property name="movto13533200" type="java.lang.String">
+        	<column name="movto_13533200" length="1" />
+        </property>
+        <property name="monto13533200" type="java.lang.Double">
+        	<column name="C_13533200" precision="14" />
+        </property>
+        <property name="movto13530300" type="java.lang.String">
+        	<column name="movto_13530300" length="1" />
+        </property>
+        <property name="monto13530300" type="java.lang.Double">
+        	<column name="C_13530300" precision="14" />
+        </property>
+        <property name="movto13720100" type="java.lang.String">
+        	<column name="movto_13720100" length="1" />
+        </property>
+        <property name="monto13720100" type="java.lang.Double">
+        	<column name="C_13720100" precision="14" />
+        </property>
+        <property name="movto14030200" type="java.lang.String">
+        	<column name="movto_14030200" length="1" />
+        </property>
+        <property name="monto14030200" type="java.lang.Double">
+        	<column name="C_14030200" precision="14" />
+        </property>
+        <property name="movto78000305" type="java.lang.String">
+        	<column name="movto_78000305" length="1" />
+        </property>
+        <property name="monto78000305" type="java.lang.Double">
+        	<column name="C_78000305" precision="14" />
+        </property>
+        <property name="movto78000306" type="java.lang.String">
+        	<column name="movto_78000306" length="1" />
+        </property>
+        <property name="monto78000306" type="java.lang.Double">
+        	<column name="C_78000306" precision="14" />
+        </property>
+        <property name="movto53050001" type="java.lang.String">
+        	<column name="movto_53050001" length="1" />
+        </property>
+        <property name="monto53050001" type="java.lang.Double">
+        	<column name="C_53050001" precision="14" />
+        </property>
+        <property name="movto24030701" type="java.lang.String">
+        	<column name="movto_24030701" length="1" />
+        </property>
+        <property name="monto24030701" type="java.lang.Double">
+        	<column name="C_24030701" precision="14" />
+        </property>
+        <property name="movto63014000" type="java.lang.String">
+        	<column name="movto_63014000" length="1" />
+        </property>
+        <property name="monto63014000" type="java.lang.Double">
+        	<column name="c_63014000" precision="14" />
+        </property>
+        <property name="movto53050002" type="java.lang.String">
+        	<column name="movto_53050002" length="1" />
+        </property>
+        <property name="monto53050002" type="java.lang.Double">
+        	<column name="c_53050002" precision="14" />
+        </property>
+        <property name="movto24030702" type="java.lang.String">
+        	<column name="movto_24030702" length="1" />
+        </property>
+        <property name="monto24030702" type="java.lang.Double">
+        	<column name="c_24030702" precision="14" />
+        </property>
+        <property name="movto62010000" type="java.lang.String">
+        	<column name="movto_62010000" length="1" />
+        </property>
+        <property name="monto62010000" type="java.lang.Double">
+        	<column name="C_62010000" precision="14" />
+        </property>
+        <property name="movto26010100" type="java.lang.String">
+        	<column name="movto_26010100" length="1" />
+        </property>
+        <property name="monto26010100" type="java.lang.Double">
+        	<column name="C_26010100" precision="14" />
+        </property>
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.BitacoraTarifas" table="FMATF_T_BIT_TARIFAS" schema="DFM_FINANALPHA">
+        <id name="idEvento" type="java.lang.Long">
+            <column name="ID_EVENTO" precision="8" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <property name="fechaEvento" type="java.util.Date">
+            <column name="FECHA_EVENTO" length="7" not-null="true" />
+        </property>
+        <property name="usuario" type="java.lang.String">
+            <column name="USUARIO" length="30" not-null="true" />
+        </property>
+        <property name="cveTarifa" type="java.lang.Long">
+            <column name="CVE_TARIFA" precision="8" scale="0" not-null="true" />
+        </property>
+        <property name="fechaInicioVigencia" type="java.util.Date">
+            <column name="FECHA_INICIO_VIGENCIA" length="7" not-null="true" />
+        </property>
+        <property name="fechaFinVigencia" type="java.util.Date">
+            <column name="FECHA_FIN_VIGENCIA" length="7" not-null="true" />
+        </property>
+        <property name="idTipoPersonaTarifa" type="java.lang.Long">
+            <column name="ID_TIPO_PERSONA_TARIFA" precision="8" scale="0" not-null="true" />
+        </property>
+        <property name="idTipoAutoTarifa" type="java.lang.Long">
+            <column name="ID_TIPO_AUTO_TARIFA" precision="8" scale="0" not-null="true" />
+        </property>
+        <property name="idVariante" type="java.lang.Long">
+            <column name="ID_VARIANTE" precision="8" scale="0" not-null="true" />
+        </property>
+        <property name="antiguedad" type="java.lang.Long">
+            <column name="ANTIGUEDAD" precision="8" scale="0" not-null="true" />
+        </property>
+        <property name="status" type="java.lang.String">
+            <column name="STATUS" length="1" not-null="true" />
+        </property>
+    </class>
+</hibernate-mapping>

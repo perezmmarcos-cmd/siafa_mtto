@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ <!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+       
+<tiles-definitions>
+
+	<definition  name="datosGrales.TitFisico" path="/apertura/PFisicas/datosGeneralesTitularFisico.jsp">
+		<put name="errorMesaje" value="/errorMensaje.jsp"/>
+		<put name="menuApertura" value="/apertura/menu.jsp"/>
+		<put name="prescriptor" value="/apertura/prescriptor.jsp"/>
+		<put name="cliente" value="/apertura/PFisicas/clienteFisico.jsp"/>		
+		<put name="domicilioAnt" value="/apertura/domicilioAnt.jsp"/>
+		<put name="telefonos" value="/apertura/telefonos.jsp"/>
+	</definition>
+	
+	<definition  name="datosGrales.AvalFisico" path="/apertura/PFisicas/datosGeneralesAvalFisico.jsp">
+		<put name="errorMesaje" value="/errorMensaje.jsp"/>
+		<put name="menuApertura" value="/apertura/menu.jsp"/>
+		<put name="cliente" value="/apertura/PFisicas/clienteFisico.jsp"/>
+		<put name="domicilioAnt" value="/apertura/domicilioAnt.jsp"/>
+		<put name="telefonos" value="/apertura/telefonos.jsp"/>
+	</definition>
+	
+	
+	<definition  name="calidad.Expediente" path="/calidad/calidadExpediente.jsp">
+		<put name="paginaWeb" value="/calidad/calidadPaginaWab.jsp"/>
+	</definition>
+	
+	
+	
+	
+</tiles-definitions>

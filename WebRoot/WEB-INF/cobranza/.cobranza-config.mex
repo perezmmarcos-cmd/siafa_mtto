@@ -1,0 +1,586 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/CobranzaJoin.do" location="637,0" dimension="308,88" />
+  <StrutsActivity path="/PerfilCobra.do" location="0,752" dimension="268,88" />
+  <StrutsActivity path="/RefCobranza.do" location="706,470" dimension="278,88" />
+  <StrutsActivity path="/Cobranza.do" location="313,752" dimension="261,88" />
+  <StrutsActivity path="/SegCobra.do" location="298,0" dimension="262,88" />
+  <StrutsActivity path="/AccCobra.do" location="0,188" dimension="275,88" />
+  <StrutsActivity path="/cobranza/empresasCobranza.do" location="1250,650" dimension="308,88" />
+  <StrutsActivity path="/cobranza/empresasCobranzaEdicion.do" location="950,1050" dimension="308,88" />
+  <StrutsActivity path="/cobranza/empresasCobranzaAgregar.do" location="950,1450" dimension="308,88" />
+  <StrutsActivity path="/cobranza/empresasCobranzaAgregarSubzona.do" location="50,1650" dimension="308,88" />
+  <StrutsActivity path="/cobranza/carteras.do" location="1250,1250" dimension="308,88" />
+  <StrutsActivity path="/vehiculos.do" location="1550,450" dimension="308,88" />
+  <StrutsActivity path="/visitadores.do" location="1550,150" dimension="331,96" />
+  <StrutsActivity path="/StatCobranzaComXLS.do" location="2150,150" dimension="331,96" />
+  <StrutsActivity path="/HistoricoCobranza.do" location="2150,350" dimension="331,96" />
+  <StrutsActivity path="/ReporteAdminCobranza.do" location="2150,550" dimension="331,96" />
+  <StrutsActivity path="/PromesasCobranza.do" location="1850,750" dimension="331,96" />
+  <StrutsActivity path="/CobranzaMultiva.do" location="1550,950" dimension="331,96" />
+  <StrutsActivity path="/ReporteDemograficos.do" location="2150,950" dimension="331,96" />
+  <StrutsActivity path="/reporteCobrosMoratoriosAction.do" location="1850,1150" dimension="331,96" />
+  <StrutsActivity path="/reporteCobrosCondonacionAction.do" location="1850,1350" dimension="331,96" />
+  <StrutsActivity path="/RepartoCarteraCobranzaAction.do" location="1850,1550" dimension="331,96" />
+  <StrutsActivity path="cobranza.joinOpera" location="1250,250" dimension="124,49" />
+  <StrutsActivity path="cobranza.joinQuery" location="350,350" dimension="124,49" />
+  <StrutsActivity path="/cobranza/perfiles/perfilCobra.jsp" location="650,1650" dimension="208,51" />
+  <StrutsActivity path="/cobranza/perfilCobra.jsp" location="58,940" dimension="152,49" />
+  <StrutsActivity path="/cobranza/seguimiento/refCobranza.jsp" location="735,658" dimension="220,49" />
+  <StrutsActivity path="cobranza.collectAsign" location="1250,350" dimension="133,49" />
+  <StrutsActivity path="/CobranzaXLS.do" location="50,1450" dimension="122,75" />
+  <StrutsActivity path="cobranza.collectUnsolve" location="950,1750" dimension="158,51" />
+  <StrutsActivity path="cobranza.collectQuery" location="1550,350" dimension="137,49" />
+  <StrutsActivity path="/cobranza/carteraCobranza/cobranza.jsp" location="1550,1750" dimension="245,51" />
+  <StrutsActivity path="/cobranza/seguimiento/seguimiento.jsp" location="375,207" dimension="217,49" />
+  <StrutsActivity path="/cobranza/seguimiento/accionCobra.jsp" location="35,376" dimension="219,49" />
+  <StrutsActivity path="cobranza.catEmpresasNuevo" location="650,950" dimension="169,49" />
+  <StrutsActivity path="/cobranza/catEmpresasCobranzaEdicion.do" location="50,1150" dimension="247,75" />
+  <StrutsActivity path="cobranza.catEmpresas" location="85,658" dimension="138,49" />
+  <StrutsActivity path="cobranza.catEmpresasAgregar" location="50,1050" dimension="177,49" />
+  <StrutsActivity path="cobranza.catEmpresasEdicion" location="650,850" dimension="171,49" />
+  <StrutsActivity path="cobranza.catEmpresasAgregarZona" location="1250,450" dimension="201,49" />
+  <StrutsActivity path="cobranza.catEmpresasAgregarSubzona" location="1250,550" dimension="218,49" />
+  <StrutsActivity path="cobranza.empresasAgregarSubzona" location="350,1550" dimension="203,49" />
+  <StrutsActivity path="cobranza.catCarterasNuevo" location="350,1350" dimension="165,49" />
+  <StrutsActivity path="cobranza.carteras" location="50,1350" dimension="117,49" />
+  <StrutsActivity path="cobranza.retirados" location="1250,1650" dimension="120,49" />
+  <StrutsActivity path="/cobranza/vehiculosRetirados/vehiculosRetirados.jsp" location="950,1950" dimension="309,51" />
+  <StrutsActivity path="/cobranza/visitadores/visitadores.jsp" location="1550,1950" dimension="223,51" />
+  <StrutsActivity path="/cobranza/reportes/reportesEmpresas.jsp" location="1850,1950" dimension="247,51" />
+  <StrutsActivity path="/cobranza/historico/historicoCobranza.jsp" location="2150,1950" dimension="253,51" />
+  <StrutsActivity path="/cobranza/reportes/reporteAdminCobranza.jsp" location="50,2050" dimension="278,51" />
+  <StrutsActivity path="/cobranza/reportes/promesasAdminCobranza.jsp" location="650,2150" dimension="291,51" />
+  <StrutsActivity path="/cobranza/reportes/cobranzaMultiva.jsp" location="1250,2150" dimension="242,51" />
+  <StrutsActivity path="/cobranza/reportes/reporteDemograficos.jsp" location="1550,2150" dimension="266,51" />
+  <StrutsActivity path="/reportes/cobranza/reporteCobrosMoratorios.jsp" location="2150,2150" dimension="288,51" />
+  <StrutsActivity path="/reportes/cobranza/reporteCobrosCondonados.jsp" location="50,2250" dimension="298,51" />
+  <StrutsActivity path="/cobranza/carteraCobranza/repartoCobranza.jsp" location="650,2350" dimension="285,51" />
+  <StrutsActivity path="/cobranza/cobranza.jsp" location="372,940" dimension="143,49" />
+  <StrutsActivity path="/cobranza/reportes/cobrosAplicados.jsp" location="650,1550" dimension="221,49" />
+  <StrutsActivity path="/cobranza/vehiculosRetirados.jsp" location="1550,1650" dimension="189,49" />
+  <StrutsActivity path="/cobranza/cobranzaJoinAsg.jsp" location="950,250" dimension="180,49" />
+  <StrutsActivity path="/cobranza/cobranzaJoin.jsp" location="710,188" dimension="162,49" />
+  <StrutsActivity path="/empresasCobranza" location="350,1050" dimension="308,88" />
+  <StrutsActivity path="/cobranza/reportes/consultaCobrosAplicados.jsp" location="375,658" dimension="263,49" />
+  <StrutsActivity path="cobranza.catEmpresasEdicionZona" location="350,1250" dimension="195,49" />
+  <StrutsActivity path="/catEmpresasCobranza" location="0,470" dimension="308,88" />
+  <StrutsActivity path="/catEmpresasCobranzaEdicion" location="950,850" dimension="308,88" />
+  <StrutsActivity path="/SegCobra/op=DOPER" location="650,1250" dimension="150,51" />
+  <StrutsActivity path="/SegCobra.do/op=DOPER" location="950,1250" dimension="167,51" />
+  <StrutsTransition id="/cobranza/reportes/cobranzaMultiva.jsp,null,/CobranzaMultiva.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1385,2150" />
+      <AbsolutePoint location="1385,1524" />
+      <AbsolutePoint location="1573,1524" />
+      <AbsolutePoint location="1573,1046" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Cobranza.do,PENDIENTE,cobranza.collectUnsolve,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="443,840" />
+      <AbsolutePoint location="443,865" />
+      <AbsolutePoint location="-75,865" />
+      <AbsolutePoint location="-75,1775" />
+      <AbsolutePoint location="950,1775" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/RefCobranza.do,EXITO,/cobranza/seguimiento/refCobranza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="845,558" />
+      <AbsolutePoint location="845,658" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/seguimiento/accionCobra.jsp,null,/AccCobra.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="174,376" />
+      <AbsolutePoint location="174,276" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/seguimiento/refCobranza.jsp,null,/RefCobranza.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="875,658" />
+      <AbsolutePoint location="875,558" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/empresasCobranzaAgregar.do,agregarZonaCatEmpresas,cobranza.catEmpresasAgregarZona,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1258,1494" />
+      <AbsolutePoint location="2556,1494" />
+      <AbsolutePoint location="2556,-75" />
+      <AbsolutePoint location="1398,-75" />
+      <AbsolutePoint location="1398,450" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/empresasCobranzaEdicion.do,agregarCatEmpresas,cobranza.catEmpresasAgregar,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1104,1050" />
+      <AbsolutePoint location="1104,1014" />
+      <AbsolutePoint location="138,1014" />
+      <AbsolutePoint location="138,1050" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteAdminCobranza.do,EXITO,/cobranza/reportes/reporteAdminCobranza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2150,614" />
+      <AbsolutePoint location="1764,614" />
+      <AbsolutePoint location="1764,865" />
+      <AbsolutePoint location="1273,865" />
+      <AbsolutePoint location="1273,1217" />
+      <AbsolutePoint location="568,1217" />
+      <AbsolutePoint location="568,2065" />
+      <AbsolutePoint location="328,2065" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/empresasCobranza.do,edicionCatEmpresas,/cobranza/catEmpresasCobranzaEdicion.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1423,738" />
+      <AbsolutePoint location="1423,1187" />
+      <AbsolutePoint location="297,1187" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/HistoricoCobranza.do,EXITO,/cobranza/historico/historicoCobranza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2150,414" />
+      <AbsolutePoint location="2076,414" />
+      <AbsolutePoint location="2076,565" />
+      <AbsolutePoint location="1633,565" />
+      <AbsolutePoint location="1633,895" />
+      <AbsolutePoint location="1513,895" />
+      <AbsolutePoint location="1513,1125" />
+      <AbsolutePoint location="2376,1125" />
+      <AbsolutePoint location="2376,1950" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Cobranza.do,RASIGN,cobranza.collectAsign,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="574,798" />
+      <AbsolutePoint location="1059,798" />
+      <AbsolutePoint location="1059,374" />
+      <AbsolutePoint location="1250,374" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/empresasCobranza.do,catalogoCatEmpresas,cobranza.catEmpresas,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1250,722" />
+      <AbsolutePoint location="154,722" />
+      <AbsolutePoint location="154,707" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Cobranza.do,EXITO,cobranza.collectQuery,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="335,752" />
+      <AbsolutePoint location="335,314" />
+      <AbsolutePoint location="1618,314" />
+      <AbsolutePoint location="1618,350" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SegCobra.do,CONTINUA,/SegCobra/op=DOPER,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="298,14" />
+      <AbsolutePoint location="-210,14" />
+      <AbsolutePoint location="-210,1316" />
+      <AbsolutePoint location="725,1316" />
+      <AbsolutePoint location="725,1301" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteDemograficos.do,EXITO,/cobranza/reportes/reporteDemograficos.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2453,1046" />
+      <AbsolutePoint location="2453,2476" />
+      <AbsolutePoint location="1683,2476" />
+      <AbsolutePoint location="1683,2201" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/CobranzaJoin.do,EXITO,cobranza.joinQuery,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="887,88" />
+      <AbsolutePoint location="887,374" />
+      <AbsolutePoint location="474,374" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reporteCobrosCondonacionAction.do,FALLA,/reportes/cobranza/reporteCobrosCondonados.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1850,1436" />
+      <AbsolutePoint location="7,1436" />
+      <AbsolutePoint location="7,2275" />
+      <AbsolutePoint location="50,2275" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/visitadores.do,EXITO,/cobranza/visitadores/visitadores.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1550,203" />
+      <AbsolutePoint location="1175,203" />
+      <AbsolutePoint location="1175,796" />
+      <AbsolutePoint location="1483,796" />
+      <AbsolutePoint location="1483,1187" />
+      <AbsolutePoint location="1831,1187" />
+      <AbsolutePoint location="1831,1975" />
+      <AbsolutePoint location="1773,1975" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reporteCobrosMoratoriosAction.do,FALLA,/reportes/cobranza/reporteCobrosMoratorios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2181,1228" />
+      <AbsolutePoint location="2196,1228" />
+      <AbsolutePoint location="2196,1816" />
+      <AbsolutePoint location="2112,1816" />
+      <AbsolutePoint location="2112,2175" />
+      <AbsolutePoint location="2150,2175" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/vehiculos.do,search,/cobranza/vehiculosRetirados/vehiculosRetirados.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1858,494" />
+      <AbsolutePoint location="2526,494" />
+      <AbsolutePoint location="2526,1846" />
+      <AbsolutePoint location="1093,1846" />
+      <AbsolutePoint location="1093,1950" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/vehiculosRetirados/vehiculosRetirados.jsp,null,/vehiculos.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1123,1950" />
+      <AbsolutePoint location="1123,1876" />
+      <AbsolutePoint location="2616,1876" />
+      <AbsolutePoint location="2616,895" />
+      <AbsolutePoint location="1734,895" />
+      <AbsolutePoint location="1734,538" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SegCobra.do,CONTINUA,/SegCobra.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="429,0" />
+      <AbsolutePoint location="429,-150" />
+      <AbsolutePoint location="607,-150" />
+      <AbsolutePoint location="607,44" />
+      <AbsolutePoint location="560,44" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/reportes/reporteAdminCobranza.jsp,null,/ReporteAdminCobranza.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="328,2095" />
+      <AbsolutePoint location="916,2095" />
+      <AbsolutePoint location="916,1565" />
+      <AbsolutePoint location="1663,1565" />
+      <AbsolutePoint location="1663,1165" />
+      <AbsolutePoint location="926,1165" />
+      <AbsolutePoint location="926,914" />
+      <AbsolutePoint location="-15,914" />
+      <AbsolutePoint location="-15,133" />
+      <AbsolutePoint location="2106,133" />
+      <AbsolutePoint location="2106,565" />
+      <AbsolutePoint location="2150,565" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/historico/historicoCobranza.jsp,null,/HistoricoCobranza.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2226,1950" />
+      <AbsolutePoint location="2226,1716" />
+      <AbsolutePoint location="1784,1716" />
+      <AbsolutePoint location="1784,1095" />
+      <AbsolutePoint location="1926,1095" />
+      <AbsolutePoint location="1926,865" />
+      <AbsolutePoint location="1794,865" />
+      <AbsolutePoint location="1794,695" />
+      <AbsolutePoint location="1926,695" />
+      <AbsolutePoint location="1926,384" />
+      <AbsolutePoint location="2150,384" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/empresasCobranza.do,nuevoCatEmpresas,cobranza.catEmpresasNuevo,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1333,738" />
+      <AbsolutePoint location="1333,974" />
+      <AbsolutePoint location="819,974" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/carteras.do,nuevoCatCarteras,cobranza.catCarterasNuevo,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1310,1338" />
+      <AbsolutePoint location="1310,1374" />
+      <AbsolutePoint location="515,1374" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SegCobra.do,CONTINUA,/SegCobra.do/op=DOPER,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="298,14" />
+      <AbsolutePoint location="-210,14" />
+      <AbsolutePoint location="-210,1316" />
+      <AbsolutePoint location="1033,1316" />
+      <AbsolutePoint location="1033,1301" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/AccCobra.do,EXITO,/cobranza/seguimiento/accionCobra.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="144,276" />
+      <AbsolutePoint location="144,376" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteDemograficos.do,FALLA,/cobranza/reportes/reporteDemograficos.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2418,1046" />
+      <AbsolutePoint location="2418,2125" />
+      <AbsolutePoint location="1691,2125" />
+      <AbsolutePoint location="1691,2150" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/seguimiento/seguimiento.jsp,null,/SegCobra.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="513,207" />
+      <AbsolutePoint location="513,88" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/empresasCobranzaEdicion.do,catalogoCatEmpresas,/cobranza/empresasCobranza.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1258,1095" />
+      <AbsolutePoint location="1363,1095" />
+      <AbsolutePoint location="1363,738" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/reportes/promesasAdminCobranza.jsp,null,/PromesasCobranza.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,2175" />
+      <AbsolutePoint location="634,2175" />
+      <AbsolutePoint location="634,1239" />
+      <AbsolutePoint location="1535,1239" />
+      <AbsolutePoint location="1535,798" />
+      <AbsolutePoint location="1850,798" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/CobranzaMultiva.do,EXITO,/cobranza/reportes/cobranzaMultiva.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1715,1046" />
+      <AbsolutePoint location="1715,1614" />
+      <AbsolutePoint location="1434,1614" />
+      <AbsolutePoint location="1434,2150" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SegCobra.do,EXITO,/cobranza/seguimiento/seguimiento.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="483,88" />
+      <AbsolutePoint location="483,207" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/RepartoCarteraCobranzaAction.do,EXITO,/cobranza/carteraCobranza/repartoCobranza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2181,1625" />
+      <AbsolutePoint location="2556,1625" />
+      <AbsolutePoint location="2556,2397" />
+      <AbsolutePoint location="935,2397" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/visitadores/visitadores.jsp,null,/visitadores.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1661,2001" />
+      <AbsolutePoint location="1661,2065" />
+      <AbsolutePoint location="598,2065" />
+      <AbsolutePoint location="598,1165" />
+      <AbsolutePoint location="836,1165" />
+      <AbsolutePoint location="836,796" />
+      <AbsolutePoint location="1145,796" />
+      <AbsolutePoint location="1145,173" />
+      <AbsolutePoint location="1550,173" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/empresasCobranzaAgregar.do,agregarSubzonaCatEmpresas,cobranza.catEmpresasAgregarSubzona,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1123,1538" />
+      <AbsolutePoint location="1123,1816" />
+      <AbsolutePoint location="-135,1816" />
+      <AbsolutePoint location="-135,574" />
+      <AbsolutePoint location="1250,574" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/empresasCobranzaAgregarSubzona.do,agregarSubzonaCatEmpresas,cobranza.empresasAgregarSubzona,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="204,1650" />
+      <AbsolutePoint location="204,1574" />
+      <AbsolutePoint location="350,1574" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Cobranza.do,XLS,/CobranzaXLS.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="335,840" />
+      <AbsolutePoint location="335,1487" />
+      <AbsolutePoint location="172,1487" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/CobranzaJoin.do,RFCASG,cobranza.joinOpera,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="945,44" />
+      <AbsolutePoint location="1312,44" />
+      <AbsolutePoint location="1312,250" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SegCobra.do,DOPER,/AccCobra.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="298,44" />
+      <AbsolutePoint location="137,44" />
+      <AbsolutePoint location="137,188" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/vehiculos.do,exito,/cobranza/vehiculosRetirados/vehiculosRetirados.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1704,538" />
+      <AbsolutePoint location="1704,614" />
+      <AbsolutePoint location="-105,614" />
+      <AbsolutePoint location="-105,1975" />
+      <AbsolutePoint location="950,1975" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/empresasCobranzaAgregar.do,agregarCatEmpresas,cobranza.catEmpresasAgregar,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1093,1538" />
+      <AbsolutePoint location="1093,1614" />
+      <AbsolutePoint location="-45,1614" />
+      <AbsolutePoint location="-45,1074" />
+      <AbsolutePoint location="50,1074" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/PerfilCobra.do,EXITO,/cobranza/perfiles/perfilCobra.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="35,840" />
+      <AbsolutePoint location="35,1876" />
+      <AbsolutePoint location="754,1876" />
+      <AbsolutePoint location="754,1701" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/vehiculos.do,salidaVen,cobranza.retirados,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1858,464" />
+      <AbsolutePoint location="2586,464" />
+      <AbsolutePoint location="2586,1906" />
+      <AbsolutePoint location="1310,1906" />
+      <AbsolutePoint location="1310,1699" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/CobranzaJoin.do,RETURN,/Cobranza.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="691,88" />
+      <AbsolutePoint location="691,766" />
+      <AbsolutePoint location="574,766" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/carteraCobranza/cobranza.jsp,null,/Cobranza.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1754,1750" />
+      <AbsolutePoint location="1754,1095" />
+      <AbsolutePoint location="1393,1095" />
+      <AbsolutePoint location="1393,826" />
+      <AbsolutePoint location="574,826" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/carteras.do,catalogoCarteras,cobranza.carteras,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1385,1338" />
+      <AbsolutePoint location="1385,1414" />
+      <AbsolutePoint location="108,1414" />
+      <AbsolutePoint location="108,1399" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reporteCobrosMoratoriosAction.do,EXITO,/reportes/cobranza/reporteCobrosMoratorios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2181,1198" />
+      <AbsolutePoint location="2226,1198" />
+      <AbsolutePoint location="2226,1595" />
+      <AbsolutePoint location="2496,1595" />
+      <AbsolutePoint location="2496,2175" />
+      <AbsolutePoint location="2438,2175" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/reportes/reportesEmpresas.jsp,null,/StatCobranzaComXLS.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2003,1950" />
+      <AbsolutePoint location="2003,1765" />
+      <AbsolutePoint location="2346,1765" />
+      <AbsolutePoint location="2346,1065" />
+      <AbsolutePoint location="2076,1065" />
+      <AbsolutePoint location="2076,925" />
+      <AbsolutePoint location="2316,925" />
+      <AbsolutePoint location="2316,695" />
+      <AbsolutePoint location="2016,695" />
+      <AbsolutePoint location="2016,198" />
+      <AbsolutePoint location="2150,198" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/empresasCobranzaEdicion.do,edicionCatEmpresas,cobranza.catEmpresasEdicion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="950,1094" />
+      <AbsolutePoint location="896,1094" />
+      <AbsolutePoint location="896,874" />
+      <AbsolutePoint location="821,874" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/StatCobranzaComXLS.do,EXITO,/cobranza/reportes/reportesEmpresas.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2481,198" />
+      <AbsolutePoint location="2616,198" />
+      <AbsolutePoint location="2616,865" />
+      <AbsolutePoint location="2016,865" />
+      <AbsolutePoint location="2016,1095" />
+      <AbsolutePoint location="2286,1095" />
+      <AbsolutePoint location="2286,1665" />
+      <AbsolutePoint location="1973,1665" />
+      <AbsolutePoint location="1973,1950" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/RepartoCarteraCobranzaAction.do,FALLA,/cobranza/carteraCobranza/repartoCobranza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2134,1646" />
+      <AbsolutePoint location="2134,2375" />
+      <AbsolutePoint location="935,2375" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/empresasCobranzaAgregarSubzona.do,agregarCatEmpresas,cobranza.catEmpresasAgregar,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="50,1694" />
+      <AbsolutePoint location="-15,1694" />
+      <AbsolutePoint location="-15,1114" />
+      <AbsolutePoint location="138,1114" />
+      <AbsolutePoint location="138,1099" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/cobranza/perfilCobra.jsp,null,/PerfilCobra.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="134,940" />
+      <AbsolutePoint location="134,840" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/PromesasCobranza.do,EXITO,/cobranza/reportes/promesasAdminCobranza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1986,846" />
+      <AbsolutePoint location="1986,1065" />
+      <AbsolutePoint location="1603,1065" />
+      <AbsolutePoint location="1603,1414" />
+      <AbsolutePoint location="1464,1414" />
+      <AbsolutePoint location="1464,2016" />
+      <AbsolutePoint location="795,2016" />
+      <AbsolutePoint location="795,2150" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reporteCobrosCondonacionAction.do,EXITO,/reportes/cobranza/reporteCobrosCondonados.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1850,1374" />
+      <AbsolutePoint location="1507,1374" />
+      <AbsolutePoint location="1507,2275" />
+      <AbsolutePoint location="348,2275" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SegCobra.do,FALLA,/cobranza/seguimiento/seguimiento.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="429,44" />
+      <AbsolutePoint location="483,231" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/vehiculos.do,guardar,cobranza.retirados,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1858,524" />
+      <AbsolutePoint location="2496,524" />
+      <AbsolutePoint location="2496,1465" />
+      <AbsolutePoint location="1310,1465" />
+      <AbsolutePoint location="1310,1650" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

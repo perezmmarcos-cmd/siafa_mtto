@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ <!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+       
+<tiles-definitions>
+	<definition  name="cobranza.template" path="/cobranza/carteraCobranza/cobranzaTemplate.jsp">
+	</definition>
+	
+	<definition  name="cobranza.catEmpresas" extends="cobranza.template">
+		<put name="titulo" value="Cobranza" type="string" />
+		<put name="body" value="/cobranza/catalogos/empresasCobranza/catEmpresasCobranza.jsp"/>
+	</definition>
+	
+	<definition  name="cobranza.catEmpresasNuevo" extends="cobranza.template">
+		<put name="titulo" value="Nueva Empresa" type="string" />
+		<put name="body" value="/cobranza/catalogos/empresasCobranza/catEmpresasCobranzaNuevo.jsp" type="page"/>
+	</definition>
+	
+	<definition  name="cobranza.catEmpresasEdicion" extends="cobranza.template">
+		<put name="titulo" value="Edición de Empresa de Cobranza" type="string" />
+		<put name="body" value="/cobranza/catalogos/empresasCobranza/catEmpresasCobranzaEdicion.jsp" type="page"/>
+	</definition>
+	
+	<definition  name="cobranza.catEmpresasAgregar" extends="cobranza.template">
+		<put name="titulo" value="Agregar Cartera" type="string" />
+		<put name="body" value="/cobranza/catalogos/empresasCobranza/catEmpresasCobranzaAgregar.jsp" type="page"/>
+	</definition>
+	
+	<definition  name="cobranza.catEmpresasAgregarZona" extends="cobranza.template">
+		<put name="titulo" value="Editar Zonas" type="string" />
+		<put name="body" value="/cobranza/catalogos/empresasCobranza/catEmpresasCobranzaAgregarZona.jsp" type="page"/>
+	</definition>
+	
+	<definition  name="cobranza.empresasAgregarSubzona" extends="cobranza.template">
+		<put name="titulo" value="Editar Subzonas" type="string" />
+		<put name="body" value="/cobranza/catalogos/empresasCobranza/empresasCobranzaAgregarSubzona.jsp" type="page"/>
+	</definition>
+	
+	<definition  name="cobranza.carteras" extends="cobranza.template">
+		<put name="titulo" value="Carteras" type="string" />
+		<put name="body" value="/cobranza/catalogos/cartera/carteras.jsp" type="page"/>
+	</definition>
+	
+	<definition  name="cobranza.catCarterasNuevo" extends="cobranza.template">
+		<put name="titulo" value="Edición Cartera" type="string" />
+		<put name="body" value="/cobranza/catalogos/cartera/catCarterasNuevo.jsp" type="page"/>
+	</definition>
+	
+	<definition  name="cobranza.joinTemplate" path="/cobranza/carteraCobranza/joinTemplate.jsp">
+		<put name="titulo" value="Integracion Cobranza" type="string" />
+	</definition>
+	
+	<definition  name="cobranza.joinQuery" extends="cobranza.joinTemplate">
+		<put name="body" value="/cobranza/carteraCobranza/joinQuery.jsp"/>
+	</definition>
+	
+	<definition  name="cobranza.joinOpera" extends="cobranza.joinTemplate">
+		<put name="body" value="/cobranza/carteraCobranza/joinEdit.jsp"/>
+	</definition>
+
+	<definition  name="cobranza.collectTemplate" path="/cobranza/carteraCobranza/collectTemplate.jsp">
+	</definition>
+	<definition  name="cobranza.collectQuery" extends="cobranza.collectTemplate">
+		<put name="body" value="/cobranza/carteraCobranza/collectQuery.jsp"/>
+	</definition>
+	<definition  name="cobranza.collectAsign" extends="cobranza.collectTemplate">
+		<put name="body" value="/cobranza/carteraCobranza/collectAsign.jsp"/>
+	</definition>
+	<definition  name="cobranza.collectUnsolve" extends="cobranza.collectTemplate">
+		<put name="body" value="/cobranza/carteraCobranza/collectUnsolve.jsp"/>
+	</definition>
+	<!-- Vehiculos retirados -->
+
+	<definition  name="cobranza.retirados" path="/cobranza/vehiculosRetirados/editarVehiculosRetirados.jsp">
+	
+	<put name="contrato"      value="/cobranza/templateCobranza/templateContrato.jsp"/>	
+	<put name="datosNombreTitular"  value="/cobranza/templateCobranza/templateNombreTitular.jsp"/>		
+	<put name="datosVehiculo" value="/cobranza/templateCobranza/templateDatosVehiculo.jsp"/>	
+	<put name="datosDireccion" value="/cobranza/templateCobranza/templateDireccion.jsp"/>	
+	<put name="impagados"     value="/cobranza/templateCobranza/templateImpagados.jsp"/>		
+	<put name="insolutos"     value="/cobranza/templateCobranza/templateInsolutos.jsp"/>		
+	<put name="plazos"        value="/cobranza/templateCobranza/templatePlazos.jsp"/>		
+	<put name="seguroAuto"    value="/cobranza/templateCobranza/templateSeguroAuto.jsp"/>	
+	 
+	</definition>
+	
+	<definition name="cobranza.templateContrato"      extends="cobranza.retirados"> 
+	</definition>
+	
+	<definition name="cobranza.templateDatosNombreTitular"  extends="cobranza.retirados"> 
+	</definition>
+
+	<definition name="cobranza.templateDatosDireccion"  extends="cobranza.retirados"> 
+	</definition>
+
+	<definition name="cobranza.templateDatosVehiculo" extends="cobranza.retirados"> 
+	</definition>
+	
+	<definition name="cobranza.templateImpagados"     extends="cobranza.retirados">
+	</definition>
+	
+	<definition name="cobranza.templateInsolutos"     extends="cobranza.retirados">
+	</definition>
+	
+	<definition name="cobranza.templatePlazos"        extends="cobranza.retirados">
+	</definition>
+	
+	<definition name="cobranza.templateSeguroAuto"    extends="cobranza.retirados">
+	</definition>
+	
+</tiles-definitions>

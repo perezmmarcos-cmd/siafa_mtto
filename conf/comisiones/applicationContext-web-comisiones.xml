@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+        http://www.springframework.org/schema/tx 
+        http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	
+	<bean name="/catalogos/catComisionistas" class="finanmadrid.actions.catalogos.CatComisionistasAction" parent="/menuSiafaAction" scope="request">
+		<property name="comisionistasManejador" ref="comisionistasManejador" />
+		<property name="domiciliosManejador" ref="domiciliosManejador"/>
+		<property name="catalogosService" ref="catalogosService" />
+	</bean>
+	
+	
+	<bean name="/comision/Comision" class="finanmadrid.actions.comision.ComisionAction" parent="/siafaBaseAction" scope="request">
+		<property name="datosUnidadManejador" ref="datosUnidadManejador" />
+		<property name="cotizacionesManejador" ref="cotizacionesManejador"/>
+		<property name="comisionistasManejador" ref="comisionistasManejador" />
+	</bean>	
+	
+	<bean name="/comision/ConsultaComisiones" class="finanmadrid.actions.comision.ConsultaComisionesAction" parent="/siafaAction" scope="request">
+		<property name="consultaComisionesManejador" ref="consultaComisionesManejador" />
+		<property name="facultadesManejador" ref="facultadesManejador"/>
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="/comision/CargaMasivaComisionistasAction" class="finanmadrid.actions.comision.CargaMasivaComisionistasAction" parent="/siafaBaseAction" scope="request">
+		<property name="consultaComisionesManejador" ref="consultaComisionesManejador" />
+		<property name="filterService" ref="filterService" />
+		<property name="archivosManejador" ref="archivosManejador" />
+		<property name="comisionistasManejador" ref="comisionistasManejador"/>
+		<property name="archivosManejadorCatalogo" ref="archivosManejador"/>
+	</bean>
+	
+	<bean name="/comision/ReciboPagoComision" class="finanmadrid.pdf.comision.ReciboPagoComisionPDF" parent="/siafaAction" scope="request">
+		<property name="impuestosManejador" ref="impuestosManejador" />
+	</bean>
+	
+	<bean name="/ConsultaComisionista" class="finanmadrid.actions.comision.ConsultaComisionistasAction" parent="/siafaAction" scope="request">
+	<property name="consultaComisionistasService" ref="consultaComisionistasManejador" />
+	</bean>
+
+	<bean name="/RptPagoComisionista" class="finanmadrid.actions.comision.ReportePagoComisionistaAction" parent="/siafaAction" scope="request">
+	<property name="reportePagoComisionistasService" ref="reportesComisionistasManejador" />
+	</bean>
+	
+	<bean name="/comision/ReciboPagoAsimilado" class="finanmadrid.pdf.documentos.ReciboPagoAsimiladoPDF" parent="/siafaAction" scope="request">
+		<property name="impuestosManejador" ref="impuestosManejador" />
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	
+	
+	
+	
+	
+	<bean name="/comision/BaremoPrincipal" class="finanmadrid.actions.comision.BaremoPrincipalAction" parent="/menuSiafaAction" scope="request">
+	<property name="baremoComisionistasManejador" ref="baremoComisionistasManejador" />
+	</bean>
+	
+	<bean name="/comision/BaremoImporteFinanciado" class="finanmadrid.actions.comision.BaremoImporteFinanciadoAction" parent="/menuSiafaAction" scope="request">
+	<property name="baremoComisionistasManejador" ref="baremoComisionistasManejador" />
+	</bean>
+	
+	<bean name="/comision/BaremoOperaciones" class="finanmadrid.actions.comision.BaremoOperacionesAction" parent="/menuSiafaAction" scope="request">
+	<property name="baremoComisionistasManejador" ref="baremoComisionistasManejador" />
+	</bean>
+	
+	<bean name="/comision/BaremoLocalizadores" class="finanmadrid.actions.comision.BaremoLocalizadoresAction" parent="/menuSiafaAction" scope="request">
+	<property name="baremoComisionistasManejador" ref="baremoComisionistasManejador" />
+	</bean>
+	
+	<bean name="/comision/BaremoGarantiaEstetica" class="finanmadrid.actions.comision.BaremoGarantiaEsteticaAction" parent="/menuSiafaAction" scope="request">
+	<property name="baremoComisionistasManejador" ref="baremoComisionistasManejador" />
+	</bean>
+	
+	<bean name="/comision/BaremoBeneficia" class="finanmadrid.actions.comision.BaremoBeneficiaAction" parent="/menuSiafaAction" scope="request">
+	<property name="baremoComisionistasManejador" ref="baremoComisionistasManejador" />
+	</bean>
+	
+	<bean name="/comision/BaremoDirect" class="finanmadrid.actions.comision.BaremoDirectAction" parent="/menuSiafaAction" scope="request">
+	<property name="baremoComisionistasManejador" ref="baremoComisionistasManejador" />
+	</bean>
+
+	<bean name="/comision/BaremoCoordina" class="finanmadrid.actions.comision.BaremoCoordinaAction" parent="/menuSiafaAction" scope="request">
+	<property name="baremoComisionistasManejador" ref="baremoComisionistasManejador" />
+	</bean>
+
+	<bean name="/comision/BaremoPorcentaje" class="finanmadrid.actions.comision.BaremoPorcentajeAction" parent="/menuSiafaAction" scope="request">
+	<property name="baremoComisionistasManejador" ref="baremoComisionistasManejador" />
+	</bean>
+	
+	
+	
+	
+	
+</beans>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlProductosBaseOperativa" table="fmatf_t_productos_base_oper" schema="DFM_FINANALPHA">
+
+		<id name="idSubProd" column="id_sub_prod" type="java.lang.Integer"/>	
+		
+		<property name="fechaInicioOferta" column="fecha_inicio_oferta" type="java.lang.String"/>
+		<property name="cveInstitucion" column="cve_institucion" type="java.lang.String"/>
+		<property name="idSubProducto" column="id_sub_producto" type="java.lang.String"/>
+		<property name="identificadorOperativo" column="identificador_operativo" type="java.lang.String"/>
+		<property name="nombreOperativo" column="nombre_operativo" type="java.lang.String"/>
+		<property name="periodicidad" column="periodicidad" type="java.lang.Integer"/>
+		<property name="fechaInicioOferta2" column="fecha_inicio_oferta_2" type="java.lang.String"/>
+		<property name="fechaFinOferta" column="fecha_fin_oferta" type="java.lang.String"/>
+		
+	</class>
+</hibernate-mapping>		

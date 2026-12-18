@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportesCIBanco.ReporteBIBM">
+		
+		<id name="folioCredito" type="java.lang.String">
+			<column name="c2_num_contrato" precision="6" scale="0" />
+		</id>
+		<property  name="idProducto" type="java.lang.Long">
+            <column name="c1_id_producto" precision="6" scale="0" />
+        </property>
+		<property name="folioCliente" type="java.lang.String">
+			<column name="c3_num_cliente" precision="6" scale="0" />
+		</property>
+		<property name="reestructura" type="java.lang.Integer">
+			<column name="c4_reestructura" precision="6" scale="0" />
+		</property>
+		<property name="fechaInicioCredito" type="java.lang.String">
+			<column name="c5_fecha_reg" precision="6" scale="0" />
+		</property>
+		<property name="fechaTVencimiento" type="java.lang.String">
+			<column name="c6_fecha_vto" precision="6" scale="0" />
+		</property>
+		<property name="escalaPeriodos" type="java.lang.Integer">
+			<column name="c7_periodos" precision="6" scale="0" />
+		</property>
+		<property name="plazoTotal" type="java.lang.Integer">
+			<column name="c8_plazo_total" precision="6" scale="0" />
+		</property>
+		<property name="importeOriginalCredito" type="java.lang.Double">
+			<column name="c9_importe_credito" precision="6" scale="0" />
+		</property>
+		<property name="valorOriginalBien" type="java.lang.Double">
+			<column name="c10_VB" precision="6" scale="0" />
+		</property>
+		<property name="tasaInteres" type="java.lang.Double">
+			<column name="c11_tasa_interes" precision="14" scale="2" />
+		</property>
+		<property name="mecanismoPago" type="java.lang.Integer">
+			<column name="c12_mecanismo_pago" precision="6" scale="0" />
+		</property>
+		<property name="codigoPostal" type="java.lang.String">
+			<column name="c13_cp" precision="6" scale="0" />
+		</property>
+		<property name="fechaCorte" type="java.lang.String">
+			<column name="c14_fecha_corte" precision="6" scale="0" />
+		</property>
+		<property name="plazoRemanente" type="java.lang.Integer">
+			<column name="c15_plazo_remanente" precision="6" scale="0" />
+		</property>
+		<property name="saldoCredito" type="java.lang.Double">
+			<column name="c16_saldo_credito" precision="14" scale="2" />
+		</property>
+		<property name="montoExigible" type="java.lang.Double">
+			<column name="c17_monto_exigible" precision="14" scale="2" />
+		</property>
+		<property name="pagoRealizado" type="java.lang.Double">
+			<column name="c18_pago_realizado" precision="14" scale="2" />
+		</property>
+		<property name="promedioPorcentajePR" type="java.lang.Double">
+			<column name="c19_promedio_porcentaje_pago" precision="14" scale="2" />
+		</property>
+		<property name="diasAtraso" type="java.lang.Integer">
+			<column name="c20_dias_atraso" precision="6" scale="0" />
+		</property>
+		<property name="numeroAtrasos" type="java.lang.Integer">
+			<column name="c21_atr" precision="6" scale="0" />
+		</property>
+		<property name="maxNumAtrasos" type="java.lang.Integer">
+			<column name="c22_max_numero_atrasos" precision="6" scale="0" />
+		</property>
+		<property name="indicadorAtrasos" type="java.lang.Integer">
+			<column name="c23_indicador_retraso" precision="6" scale="0" />
+		</property>
+		<property name="sumaExigiblesTC" type="java.lang.Double">
+			<column name="c24_suma_exigibles_teoricos" precision="14" scale="2" />
+		</property>
+		<property name="tipoGarantia" type="java.lang.Integer">
+			<column name="c25_tipo_garantia" precision="6" scale="0" />
+		</property>
+		<property name="importeGarantia" type="java.lang.Double">
+			<column name="c26_importe_garantia" precision="14" scale="2" />
+		</property>
+		<property name="registroUnicoGM" type="java.lang.String">
+			<column name="c27_reg_garantias_mob" precision="6" scale="0" />
+		</property>
+		<property name="pi" type="java.lang.Double">
+			<column name="c28_pi" precision="14" scale="2" />
+		</property>
+		<property name="spNoCubierta" type="java.lang.Long">
+			<column name="c29_sp_no_cubierta" precision="6" scale="0" />
+		</property>
+		<property name="spCubierta" type="java.lang.Long">
+			<column name="c30_sp_cubierta" precision="6" scale="0" />
+		</property>
+		<property name="expInmNoCubierta" type="java.lang.Double">
+			<column name="c31_exp_incumplimiento_pnoc" precision="14" scale="2" />
+		</property>
+		<property name="expInmCubierta" type="java.lang.Double">
+			<column name="c32_exp_incumplimiento_pc" precision="14" scale="2" />
+		</property>
+		<property name="montoReserva" type="java.lang.Double">
+			<column name="c33_monto_reserva" precision="14" scale="2" />
+		</property>
+		<property name="clasificacionCredito" type="java.lang.Integer">
+			<column name="c34_clasificacion_credito" precision="6" scale="0" />
+		</property>
+		<property name="qcbd" type="java.lang.Double">
+			<column name="c35_qcbd" precision="14" scale="2" />
+		</property>
+		<property name="relAcreditado" type="java.lang.Integer">
+			<column name="c36_rel_acreditado" precision="6" scale="0" />
+		</property>
+		<property name="cveConsulta" type="java.lang.Integer">
+			<column name="c37_clave_consulta" precision="6" scale="0" />
+		</property>
+		<property name="metodologia" type="java.lang.Integer">
+			<column name="c38_metodologia" precision="6" scale="0" />
+		</property>
+		<property name="piInterna" type="java.lang.Double">
+			<column name="c39_pi_interna" precision="14" scale="2" />
+		</property>
+		<property name="severidadPerdidaInterna" type="java.lang.Double">
+			<column name="c40_severidad_perd_interna" precision="14" scale="2" />
+		</property>
+		<property name="expIncumpInterna" type="java.lang.Double">
+			<column name="c41_exp_incumplimiento_interna" precision="14" scale="2" />
+		</property>
+		<property name="montoReservasConst" type="java.lang.Double">
+			<column name="c42_MR_constituir" precision="14" scale="2" />
+		</property>
+		<property name="aforo" type="java.lang.Double">
+			<column name="c43_aforo" precision="14" scale="2" />
+		</property>
+		<property name="enganche" type="java.lang.Double">
+			<column name="c44_enganche" precision="14" scale="2" />
+		</property>
+		<property name="valorTotalBienACredito" type="java.lang.Double">
+			<column name="c45_valor_total_bien" precision="14" scale="2" />
+		</property>
+		<property name="cat" type="java.lang.Double">
+			<column name="c46_cat_calculado" precision="14" scale="2" />
+		</property>
+		<property name="montoExigibleSinSeguros" type="java.lang.Double">
+			<column name="c47_monto_exigible_ssyc" precision="14" scale="2" />
+		</property>
+		<property name="catalogoModCAT" type="java.lang.Integer">
+			<column name="c48_catalogo_calculo_cat" precision="6" scale="0" />
+		</property>
+		<property name="primaSeguroObligatorio" type="java.lang.Double">
+			<column name="c49_prima_seg_obligatorio" precision="14" scale="2" />
+		</property>
+		<property name="primaSeguroDanios" type="java.lang.Double">
+			<column name="c50_prima_seg_danio" precision="14" scale="2" />
+		</property>
+	</class>
+</hibernate-mapping>

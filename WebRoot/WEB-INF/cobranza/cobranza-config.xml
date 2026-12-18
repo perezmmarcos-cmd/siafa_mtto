@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" 
+	"http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>
+		<form-bean name="frmCobranzaReporte" 		 type="finanmadrid.forms.cobranza.CobranzaReporteForm"/>
+		<form-bean name="frmCobranza" 				 type="finanmadrid.forms.cobranza.CobranzaForm" />
+		<form-bean name="frmSegCobra" 				 type="finanmadrid.forms.cobranza.SegCobranzaForm" />
+		<form-bean name="frmAccCobra" 				 type="finanmadrid.forms.cobranza.AccionCobraForm" />
+		<form-bean name="frmRefCobra" 				 type="finanmadrid.forms.cobranza.RefCobranzaForm" />
+		<form-bean name="frmPerfilCobra" 			 type="finanmadrid.forms.cobranza.PerfilCobraForm" />
+		<form-bean name="frmStatCobranza" 			 type="finanmadrid.forms.cobranza.StatCobranzaForm"/>	
+		<form-bean name="frmCobranzaJoin"     		 type="finanmadrid.forms.cobranza.CobranzaJoinForm" />
+		<form-bean name="frmEmpresasCobranza" 		 type="finanmadrid.forms.cobranza.catalogos.empresasCartera.EmpresasCobranzaForm" />
+		<form-bean name="frmEmpresasCobranzaEdicion" type="finanmadrid.forms.cobranza.catalogos.empresasCartera.EmpresasCobranzaEdicionForm" />
+		<form-bean name="frmEmpresasCobranzaAgregar" type="finanmadrid.forms.cobranza.catalogos.empresasCartera.EmpresasCobranzaAgregarForm" />
+		<form-bean name="frmEmpresasCobranzaAgregarSubzona" type="finanmadrid.forms.cobranza.catalogos.empresasCartera.EmpresasCobranzaAgregarSubzonaForm" />
+		<form-bean name="frmCobrosAplicados" 		type="finanmadrid.forms.cobranza.reportes.CobrosAplicadosForm" />
+		<form-bean name="frmCarteras" 		 		type="finanmadrid.forms.cobranza.catalogos.carteras.CarterasForm" />
+		<form-bean name="frmVehiculosRetirados" 	type="finanmadrid.forms.cobranza.VehiculosRetiradosForm" />
+		<form-bean name="frmVisitadores" 			type="finanmadrid.forms.cobranza.VisitadoresForm" />
+		<form-bean name="frmHistoricoCobranza" 		type="finanmadrid.forms.cobranza.HistoricoCobranzaForm" />
+		<form-bean name="frmReporteAdminCobranza" 	type="finanmadrid.forms.cobranza.ReporteAdminCobranzaForm" />
+		<form-bean name="frmPromesasAdminCobranza" 	type="finanmadrid.forms.cobranza.PromesasAdminCobranzaForm" />
+		<form-bean name="frmCobranzaMultiva" 	    type="finanmadrid.forms.cobranza.CobranzaMultivaForm" />
+		<form-bean name="reporteDemograficosForm" 	type="finanmadrid.forms.cobranza.ReporteDemograficosForm" />
+		<form-bean name="reporteCobrosMoratoriosForm" type="finanmadrid.forms.reportes.cobranza.ReporteCobrosMoratoriosForm"/>	
+		<form-bean name="reporteCobrosCondonadosForm" type="finanmadrid.forms.reportes.cobranza.ReporteCobrosCondonadosForm"/>	
+		<form-bean name="frmRepartoCarteraCobranza" type="finanmadrid.forms.reportes.cobranza.RepartoCarteraCobranzaForm"/>	
+		<form-bean name="frmMasivoGestionesCobranza" type="finanmadrid.forms.cobranza.masivo.MasivoGestionesCobranzaForm"/>	
+		<form-bean name="frmReestructuraCobranza" type="finanmadrid.forms.cobranza.masivo.ReestructuraCobranzaForm"/>	
+		<form-bean name="frmCobranzaAutorizacion" type="finanmadrid.forms.cobranza.masivo.CobranzaAutorizacionForm"/>	
+		<form-bean name="frmLaboralesCobranzaReestructura" type="finanmadrid.forms.cobranza.masivo.LaboralesCobranzaReestructuraForm"/>	
+		<form-bean name="frmreestructurasElimina" type="finanmadrid.forms.cobranza.masivo.ReestructurasEliminaForm"/>	
+		<form-bean name="frmObservacionesCobranza" type="finanmadrid.forms.cobranza.masivo.ObservacionesCobranzaForm"/>
+		<form-bean name="frmPaseFallidoAction" type="finanmadrid.forms.cobranza.masivo.PaseFallidoForm"/>	
+		<form-bean name="frmReporteCobranzaPicosFinMes" type="finanmadrid.forms.cobranza.ReporteCobranzaPicosFinMesForm"/>	
+		<form-bean name="frmReporteCondonacionMoratorios" type="finanmadrid.forms.cobranza.ReporteCondonacionMoratoriosForm"/>
+		<form-bean name="frmMasivoAsignaCondonaMoratorios" type="finanmadrid.forms.cobranza.MasivoAsignaCondonaMoratoriosForm"/>
+		<form-bean name="frmLaboralesEditar" type="finanmadrid.forms.consulta.LaboralesEditarForm"/>	
+		</form-beans>
+	<action-mappings>
+		<action name="frmCobranzaJoin" attribute="frmCobranzaJoin" path="/CobranzaJoin" scope="request"
+			parameter="op" type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="cobranza.joinQuery" />
+			<forward name="RFCASG" path="cobranza.joinOpera" />
+			<forward name="RETURN" path="/Cobranza.do?op=init" />
+		</action>
+		<action input="/cobranza/perfilCobra.jsp" name="frmPerfilCobra"
+			path="/PerfilCobra" scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy" validate="false">
+			<forward name="EXITO" path="/cobranza/perfiles/perfilCobra.jsp" />
+		</action>
+		<action input="/cobranza/seguimiento/refCobranza.jsp" name="frmRefCobra"
+			path="/RefCobranza" scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy" validate="false">
+			<forward name="EXITO" path="/cobranza/seguimiento/refCobranza.jsp" />
+		</action>
+		<action input="/cobranza/carteraCobranza/cobranza.jsp" 
+			name="frmCobranza" 
+			path="/Cobranza"
+			parameter="op" 
+			scope="request" 
+			type="finanmadrid.actions.cobranza.CobranzaAction"
+			validate="false">
+			<forward name="EXITO" path="cobranza.collectQuery" />
+			<forward name="RASIGN" path="cobranza.collectAsign" />
+			<forward name="PENDIENTE" path="cobranza.collectUnsolve" />
+			<forward name="XLS" path="/CobranzaXLS.do" redirect="false"  />
+		</action>
+		<action input="/cobranza/seguimiento/seguimiento.jsp" name="frmSegCobra"
+			path="/SegCobra" scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy" validate="false">
+			<forward name="EXITO" path="/cobranza/seguimiento/seguimiento.jsp" />
+			<forward name="DOPER" path="/AccCobra.do" />
+			<forward name="FALLA" path="/cobranza/seguimiento/seguimiento.jsp" />
+		</action>
+		<action input="/cobranza/seguimiento/accionCobra.jsp" name="frmAccCobra"
+			path="/AccCobra" scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy" validate="false">
+			<forward name="EXITO" path="/cobranza/seguimiento/accionCobra.jsp" />
+		</action>
+		<action path="/cobranza/empresasCobranza"
+			type="org.springframework.web.struts.DelegatingActionProxy" name="frmEmpresasCobranza"
+			parameter="op" scope="request" validate="false">
+			<forward name="catalogoCatEmpresas" path="cobranza.catEmpresas" />
+			<forward name="nuevoCatEmpresas" path="cobranza.catEmpresasNuevo" />
+			<forward name="edicionCatEmpresas" path="/cobranza/catEmpresasCobranzaEdicion.do" />
+		</action>
+		<action path="/cobranza/empresasCobranzaEdicion"
+			type="org.springframework.web.struts.DelegatingActionProxy" name="frmEmpresasCobranzaEdicion"
+			attribute="frmEmpresasCobranzaEdicion" parameter="op" scope="request"
+			validate="false">
+			<forward name="edicionCatEmpresas" path="cobranza.catEmpresasEdicion" />
+			<forward name="agregarCatEmpresas" path="cobranza.catEmpresasAgregar" />
+			<forward name="catalogoCatEmpresas" path="/cobranza/empresasCobranza.do?op=init" />
+		</action>
+		<action path="/cobranza/empresasCobranzaAgregar"
+			type="org.springframework.web.struts.DelegatingActionProxy" name="frmEmpresasCobranzaAgregar"
+			attribute="frmEmpresasCobranzaAgregar" parameter="op" scope="request"
+			validate="false">
+			<forward name="agregarCatEmpresas" path="cobranza.catEmpresasAgregar" />
+			<forward name="agregarZonaCatEmpresas" path="cobranza.catEmpresasAgregarZona" />
+			<forward name="agregarSubzonaCatEmpresas" path="cobranza.catEmpresasAgregarSubzona" />
+		</action>
+		<action path="/cobranza/empresasCobranzaAgregarSubzona"
+			type="org.springframework.web.struts.DelegatingActionProxy" name="frmEmpresasCobranzaAgregarSubzona"
+			attribute="frmEmpresasCobranzaAgregarSubzona" parameter="op" scope="request"
+			validate="false">
+			<forward name="agregarCatEmpresas" path="cobranza.catEmpresasAgregar" />
+			<forward name="agregarSubzonaCatEmpresas" path="cobranza.empresasAgregarSubzona" />
+		</action>
+		<action path="/cobranza/carteras"
+			type="org.springframework.web.struts.DelegatingActionProxy" name="frmCarteras"
+			parameter="op" scope="request" validate="false">
+			<forward name="catalogoCarteras" path="cobranza.carteras" />
+			<forward name="nuevoCatCarteras" path="cobranza.catCarterasNuevo" />
+		</action>
+		<action path="/vehiculos"
+			type="org.springframework.web.struts.DelegatingActionProxy" name="frmVehiculosRetirados"
+			attribute="frmVehiculosRetirados" input="/cobranza/vehiculosRetirados/vehiculosRetirados.jsp"
+			parameter="op" scope="request" validate="false">
+			<forward name="exito" path="/cobranza/vehiculosRetirados/vehiculosRetirados.jsp" redirect="false" />
+			<forward name="salidaVen" path="cobranza.retirados" redirect="false" />
+			<forward name="guardar" path="cobranza.retirados" redirect="false" />
+			<forward name="search" path="/cobranza/vehiculosRetirados/vehiculosRetirados.jsp" redirect="false" />
+			<forward name="salidaVen" path="cobranza.retirados" redirect="false" />
+		</action>
+		<action path="/visitadores"
+			type="org.springframework.web.struts.DelegatingActionProxy" name="frmVisitadores"
+			attribute="frmVisitadores" input="/cobranza/visitadores/visitadores.jsp"
+			parameter="op" scope="request" validate="false">
+		    <forward name="EXITO" path="/cobranza/visitadores/visitadores.jsp" redirect="false" />
+		</action>
+		<action
+			path="/StatCobranzaComXLS"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmStatCobranza" 
+			attribute="frmStatCobranza"
+			input="/cobranza/reportes/reportesEmpresas.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/cobranza/reportes/reportesEmpresas.jsp" 	redirect="false" />
+		</action>
+		<action
+			path="/HistoricoCobranza"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmHistoricoCobranza" 
+			attribute="frmHistoricoCobranza"
+			input="/cobranza/historico/historicoCobranza.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/cobranza/historico/historicoCobranza.jsp" 	redirect="false" />
+		</action>
+		<action
+			path="/ReporteAdminCobranza"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmReporteAdminCobranza" 
+			attribute="frmReporteAdminCobranza"
+			input="/cobranza/reportes/reporteAdminCobranza.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/cobranza/reportes/reporteAdminCobranza.jsp" 	redirect="false" />
+		</action>
+		<action
+			path="/PromesasCobranza"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmPromesasAdminCobranza" 
+			attribute="frmPromesasAdminCobranza"
+			input="/cobranza/reportes/promesasAdminCobranza.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/cobranza/reportes/promesasAdminCobranza.jsp" 	redirect="false" />
+		</action>
+		<action
+			path="/CobranzaMultiva"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmCobranzaMultiva" 
+			attribute="frmCobranzaMultiva"
+			input="/cobranza/reportes/cobranzaMultiva.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/cobranza/reportes/cobranzaMultiva.jsp" 	redirect="false" />
+		</action>
+		
+		<action path="/ReporteDemograficos"
+			name="reporteDemograficosForm" attribute="siafaForm" 
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="rpt.cobranza.demograficos" 	redirect="false" />
+			<forward name="FALLA" 	path="rpt.cobranza.demograficos" 	redirect="false" />
+		</action>	   	
+			  
+		<action path="/reporteCobrosMoratoriosAction"
+			name="reporteCobrosMoratoriosForm" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="/reportes/cobranza/reporteCobrosMoratorios.jsp" redirect="false" />
+				<forward name="FALLA" path="/reportes/cobranza/reporteCobrosMoratorios.jsp" redirect="false" />
+		</action>	  
+		
+		<action path="/reporteCobrosCondonacionAction"
+			name="reporteCobrosCondonadosForm" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="/reportes/cobranza/reporteCobrosCondonados.jsp" redirect="false" />
+				<forward name="FALLA" path="/reportes/cobranza/reporteCobrosCondonados.jsp" redirect="false" />
+		</action>	
+		
+		
+		<action path="/RepartoCarteraCobranzaAction"
+				name="frmRepartoCarteraCobranza" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/cobranza/carteraCobranza/repartoCobranza.jsp" redirect="false" />
+				<forward name="FALLA" path="/cobranza/carteraCobranza/repartoCobranza.jsp" redirect="false" />
+		</action>	
+		
+		
+		<action path="/MasivoGestionesCobranzaAction"
+				name="frmMasivoGestionesCobranza" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/cobranza/masivoCobranza/masivoCobranza.jsp" redirect="false" />
+				<forward name="FALLA" path="/cobranza/masivoCobranza/masivoCobranza.jsp" redirect="false" />
+		</action>	
+		
+		<action path="/ReestructuraCobranzaAction"
+				name="frmReestructuraCobranza" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/cobranza/masivoCobranza/reestructuraCobranza.jsp" redirect="false" />
+				<forward name="FALLA" path="/cobranza/masivoCobranza/reestructuraCobranza.jsp" redirect="false" />
+		</action>	
+		
+		<action
+			path="/ObservacionesCobranzaAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmObservacionesCobranza" 
+			attribute="frmObservacionesCobranza"
+			input="/cobranza/masivoCobranza/observacionesCobranza.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/cobranza/masivoCobranza/observacionesCobranza.jsp" 	redirect="false" />
+		</action>	
+		
+		<action path="/LaboralesCobranzaReestructuraAction"
+				name="frmLaboralesCobranzaReestructura" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/cobranza/masivoCobranza/laboralesCobranzaReestructura.jsp" redirect="false" />
+				<forward name="FALLA" path="/cobranza/masivoCobranza/laboralesCobranzaReestructura.jsp" redirect="false" />
+		</action>	
+		
+		<action path="/LaboralesEditarAction"
+				name="frmLaboralesEditar" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/consultas/laboralesEditar.jsp" redirect="false" />
+				<forward name="FALLA" path="/consultas/laboralesEditar.jsp" redirect="false" />
+		</action>	
+
+		<action path="/LaboralesAvalEditarAction"
+				name="frmLaboralesEditar" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/consultas/laboralesAvalEditar.jsp" redirect="false" />
+				<forward name="FALLA" path="/consultas/laboralesAvalEditar.jsp" redirect="false" />
+		</action>	
+
+		<action path="/CobranzaAutorizacionAction"
+				name="frmCobranzaAutorizacion" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/cobranza/masivoCobranza/cobranzaAutorizacion.jsp" redirect="false" />
+				<forward name="FALLA" path="/cobranza/masivoCobranza/cobranzaAutorizacion.jsp" redirect="false" />
+		</action>	
+		
+		<action path="/reestructurasEliminaAction"
+				name="frmreestructurasElimina" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/cobranza/masivoCobranza/reestructurasElimina.jsp" redirect="false" />
+				<forward name="FALLA" path="/cobranza/masivoCobranza/reestructurasElimina.jsp" redirect="false" />
+		</action>	
+		
+		<action path="/PaseFallidoAction"
+				name="frmPaseFallidoAction" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/cobranza/masivoCobranza/paseFallido.jsp" redirect="false" />
+				<forward name="FALLA" path="/cobranza/masivoCobranza/paseFallido.jsp" redirect="false" />
+		</action>	
+		
+		<action path="/ReporteCobranzaPicosFinMesAction"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmReporteCobranzaPicosFinMes" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="cobranza.picos" />
+			<forward name="FALLA" path="cobranza.picos" />
+		</action>	
+		<action path="/ReporteCondonacionMoratoriosAction"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmReporteCondonacionMoratorios" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="cobranza.condonacion" />
+			<forward name="FALLA" path="cobranza.condonacion" />
+		</action>	
+		<action path="/MasivoAsignaCondonaMoratoriosAction"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmMasivoAsignaCondonaMoratorios" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="cobranza.masivocondonaasigna" />
+			<forward name="FALLA" path="cobranza.masivocondonaasigna" />
+		</action>	
+		
+		
+	</action-mappings>
+</struts-config>

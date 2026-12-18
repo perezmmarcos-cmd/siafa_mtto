@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:dwr="http://www.directwebremoting.org/schema/spring-dwr"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd
+        http://www.directwebremoting.org/schema/spring-dwr 
+		http://www.directwebremoting.org/schema/spring-dwr-2.0.xsd">
+	<dwr:configuration>
+	    <dwr:convert type="bean" class="finanmadrid.comun.dominio.NombreValor"/>
+	    <dwr:convert type="bean" class="finanmadrid.beans.amortizador.PagoBean"/>
+	    <dwr:convert type="bean" class="finanmadrid.comun.dominio.ClaveDescripcion"/>
+	    <dwr:convert type="bean" class="finanmadrid.beans.menu.OpcionesMenuBean"/>  
+	    <dwr:convert type="bean" class="finanmadrid.persistencia.pojo.SqlMenus"/>
+	    <dwr:convert type="bean" class="finanmadrid.beans.solicitud.MultiCotizacionBean"/>
+	    <dwr:convert type="bean" class="finanmadrid.beans.solicitud.TablaCotizacionesBean"/>
+    </dwr:configuration>
+    
+    
+    <bean id="dwrImpresion" class="hildebrando.framework.util.remote.RImpresionBean" >
+    	<property name="impresionManejador" ref="impresionManejador" />
+  		<dwr:remote javascript="impresion">
+  			<dwr:include method="validarRangoFechaFirmaImpresion"/>
+  			<dwr:include method="validarEstatus"/>
+  			<dwr:include method="validarRangoFechaFirma"/>
+  		</dwr:remote>
+	</bean>
+    
+    <bean id="dwrProcesosActivos" class="hildebrando.framework.util.remote.RProcesosActivosBean" >
+    	<property name="procesosActivosManejador" ref="procesosActivosManejador" />
+  		<dwr:remote javascript="procesosActivos">
+  			<dwr:include method="validarProcesoActivo"/>
+  			<dwr:include method="validarDescargaArchivos"/>
+  			<dwr:include method="validarAplicacionCobrosLote"/>
+  		</dwr:remote>
+	</bean>
+	
+	
+    
+	<bean id="dwrCobranza" class="hildebrando.framework.util.remote.RCobranzaBean" >
+		<property name="segCobraManejador" ref="segCobraManejador" />
+		<property name="carteraManejador" ref="carteraManejador" />
+		<property name="catalogosService" ref="catalogosService" />
+		<property name="catalogosCobranza" ref="catalogosCobranza" />
+  		<dwr:remote javascript="cobranza">
+  			<dwr:include method="getValidaCartaSeguroVida"/>
+  		    <dwr:include method="getValidaFormaPago"/>
+  		    <dwr:include method="getLaboralReestructura"/>
+  		    <dwr:include method="getValidaDomicilioReestructura"/>
+  		    <dwr:include method="getTipoReestructura"/>
+  		    <dwr:include method="getPerfilXusuario"/>
+  		    <dwr:include method="getBotonRecursos"/>
+  		    <dwr:include method="getBotonPeps"/>
+  		    <dwr:include method="getAccion1"/>
+  		    <dwr:include method="getAccion2"/>
+  		    <dwr:include method="getAccion3"/>
+  		    <dwr:include method="getAccion4"/>
+  		    <dwr:include method="getFormatoMoral"/>
+  		    <dwr:include method="getFisicoMoral"/>
+  		  	<dwr:include method="getConsultarTipoSolicitud"/>
+  		  	<dwr:include method="getGuardarControlExpediente"/>
+  		  	<dwr:include method="getConsultarUsuario"/>
+  		  	<dwr:include method="getValidaFechaDosMeses"/>
+  		  	<dwr:include method="getPolizaPagada"/>
+  		  	<dwr:include method="getValidaCuentas"/>
+  			<dwr:include method="getobtenerCodigoPostal"/>
+  			<dwr:include method="getobtenerCodigoVerificador"/>
+  			<dwr:include method="getobtenerIdPerfil"/>
+  			<dwr:include method="getParticularFiscalActualDomici"/>
+  			<dwr:include method="getIdBroker"/>
+  			<dwr:include method="getSeguroGratisValida"/>
+  		    
+  		    <dwr:include method="getCaratulaPolizaAuto"/>
+  		    <dwr:include method="getCaratulaPolizaVida"/>
+  		    <dwr:include method="getIdTipoBroker"/>
+  		    <dwr:include method="getEstatusValidoImpresion"/>
+  		    <dwr:include method="getValidaFechaGenerica"/>
+  		    <dwr:include method="getNumeroSesiones"/>
+  			<dwr:include method="getNombreClienteXcontrato"/>
+  			<dwr:include method="getNombreClienteXsolicitud"/>
+  			<dwr:include method="getInusualPreocupante"/>
+  			<dwr:include method="getControlPantallaContrasenia"/>
+  			<dwr:include method="getDeterminarTipoPantalla"/>
+  			<dwr:include method="getFechaVencimientoPoliza"/>
+  			<dwr:include method="getVigenciaPoliza"/>
+  			<dwr:include method="getEdad"/>
+  			<dwr:include method="getSeguroAutoExterno"/>
+  			<dwr:include method="getPerfilUpExpediente"/>
+  			<dwr:include method="getPerfilControlExpediente"/>
+  			<dwr:include method="getPerfilAnalista"/>
+  			<dwr:include method="getPerfilValidoElimina"/>
+  			<dwr:include method="getValidaCalendarioHoy"/>
+  			<dwr:include method="getValidaDias"/>
+  			<dwr:include method="getValidaFecha"/>
+  			<dwr:include method="getIdPeriodoSci"/>
+  			<dwr:include method="getValidaPeriodo"/>
+  			<dwr:include method="getRfc"/>
+  			<dwr:include method="getExisteBuro"/>
+  			<dwr:include method="getUsuarioRfc"/>
+  			<dwr:include method="getFisico"/>
+  		    <dwr:include method="getTipoPersona"/>
+  		  	<dwr:include method="getidProsOper"/>
+  			<dwr:include method="getidOper"/>
+  			<dwr:include method="getContratoValido"/>
+  			<dwr:include method="getOperacion"/>
+  			<dwr:include method="getGarantia"/>
+  			<dwr:include method="getDefinitivo"/>
+  			<dwr:include method="getDefinitivaGarantia"/>
+  			<dwr:include method="getUpFechaInicio"/>
+  			<dwr:include method="getUpFechaFin"/>
+    		<dwr:include method="getFechaServidor"/>
+    		<dwr:include method="getFechaCierre"/>
+    		<dwr:include method="operaCobranza"/>
+    		<dwr:include method="getCobraEmp"/>
+    		<dwr:include method="getEmpsCarte"/>
+    		<dwr:include method="getCobraEmpPerfil"/>
+    		<dwr:include method="getEmpsCartePerfil"/>
+    		<dwr:include method="getRespAcc"/>
+    		<dwr:include method="validDate"/>
+    		<dwr:include method="getPerfUser"/>
+    		<dwr:include method="getZonasDisponibles"/>
+    		<dwr:include method="getZonasAsignadas"/>
+    		<dwr:include method="getTipoCartera"/>
+    		<dwr:include method="getSubzonasDisponibles"/>
+    		<dwr:include method="getSubzonasAsignadas"/>
+    		<dwr:include method="getPerfilValidoRevisado"/>
+  		</dwr:remote>
+	</bean>
+	<bean id="dwrBancos" class="hildebrando.framework.util.remote.RBancoBean" >
+  		<dwr:remote javascript="bancos">
+  			<dwr:include method="prexBank"/>
+  		</dwr:remote>
+	</bean>
+    <bean id="dwrApertura" class="hildebrando.framework.util.remote.RAperturaBean" >
+    	<property name="solicitudesManejador" ref="solicitudesManejador" />
+    	<property name="solicitudValidacionesManejador" ref="solicitudValidacionesManejador" />
+  		<property name="cotizacionesManejador" ref="cotizacionesManejador" />
+  		
+  		<dwr:remote javascript="apertura">
+  			<dwr:include method="getValidaIdColonia"/>
+  			<dwr:include method="validarCambioCodigoPostalEnSolicitudConSeguroDanos"/>
+  			<dwr:include method="validarCambioTipoCarteraEnSolicitudConCotizacion"/>
+    		<dwr:include method="existeEnLaMismaOperacion"/>
+    		<dwr:include method="existeEnOtraOperacion"/>
+    		<dwr:include method="estanALimiteLasReferenciasComerciales"/>
+    		<dwr:include method="isCodigoPostal"/>
+    		<dwr:include method="tieneCorreo"/>
+    		<dwr:include method="isFacturado"/>
+    		<dwr:include method="comparaIva"/>
+    		<dwr:include method="getValidaTaarifaNivelada"/>
+    		<dwr:include method="getValidaTaarifaNiveladaSolicitud"/>
+    	</dwr:remote>
+	</bean>
+	<bean id="dwrDomicilios" class="hildebrando.framework.util.remote.RDomiciliosBean" >
+		<property name="domiciliosManejador" ref="domiciliosManejador" />
+  		<dwr:remote javascript="domicilios">
+    		<dwr:include method="isCodigoPostal"/>
+    		<dwr:include method="consultarCiudades"/>
+    		<dwr:include method="consultarColonias"/>
+    		<dwr:include method="consultarEstados"/>
+ 
+  		</dwr:remote>
+	</bean>
+	<bean id="dwrNiveles" class="hildebrando.framework.util.remote.RNivelesBean">
+		<property name="estructuraVentasManejador" ref="estructuraVentasManejador" />
+  		<dwr:remote javascript="niveles">
+  		<dwr:include method="getCatalogoNivel"/>
+    		<dwr:include method="getNv1"/>
+    		<dwr:include method="getNv2"/>
+    		<dwr:include method="getNv3"/>
+    		<dwr:include method="getNv4"/>
+    		<dwr:include method="getNv5"/>
+    		<dwr:include method="getNv6"/>
+  		</dwr:remote>
+	</bean>
+    <bean id="dwrCatalogos" class="hildebrando.framework.util.remote.RCatalogoBean">  
+    	<property name="catalogosService" ref="catalogosService" />
+    	<property name="siafaManejador" ref="siafaManejador" />
+  		<dwr:remote javascript="catalogos">
+  			<dwr:include method="mkCd2"/>
+    		<dwr:include method="mkCol2"/>
+    		<dwr:include method="mkEdo2"/>
+    		<dwr:include method="getReportesCNBV"/>
+    		<dwr:include method="calcCurp"/>
+    		<dwr:include method="mkCiudad"/>
+    		<dwr:include method="mkCd"/>
+    		<dwr:include method="mkCol"/>
+    		<dwr:include method="mkEdo"/>
+    		<dwr:include method="mkNacio"/>
+    		<dwr:include method="calcRFC"/>
+    		<dwr:include method="mkAgeByDate"/>
+    		<dwr:include method="causasCancelacion"/>
+    		<dwr:include method="causasRechazo"/>
+    		<dwr:include method="tiposComisionista"/>
+    		<dwr:include method="getTransacciones"/>
+  		</dwr:remote>
+	</bean>
+	<bean id="dwrCredito" class="hildebrando.framework.util.remote.RCreditoBean">  
+    	<property name="siafaManejador" ref="siafaManejador" />
+  		<dwr:remote javascript="credito">
+  			<dwr:include method="existeEprcEnPeriodo"/>
+  			<dwr:include method="existeEprcEnPeriodoActivo"/>
+    		<dwr:include method="existeCobranzaEnPeriodo"/>
+    		<dwr:include method="existeCalificacionEnPeriodo"/>
+    		<dwr:include method="existeInfoCarteraComercialEnPeriodo"/>
+    		<dwr:include method="existeInfoCarteraConsumoEnPeriodo"/>
+    		<dwr:include method="existeCobranzaEnPeriodoNvo"/>
+   	</dwr:remote>
+	</bean>
+    <bean id="dwrVehiculos" class="hildebrando.framework.util.remote.RVehiculoBean">
+    	<property name="catalogosService" ref="catalogosService" />
+    	<property name="vehiculosManejador" ref="vehiculosManejador" />
+  		<dwr:remote javascript="vehiculos">
+    		<dwr:include method="mkYears"/>
+    		<dwr:include method="mkMarcas"/>
+    		<dwr:include method="mkMarcasAP"/>
+    		<dwr:include method="mkModels"/>
+    		<dwr:include method="mkCboTpVehiculo"/>
+    		<dwr:include method="mkCboUsoVehiculo"/>
+<!--     		<dwr:include method="mkRange"/> -->
+    		<dwr:include method="mkRangeS"/>
+    		<dwr:include method="mkUso"/>
+    		<dwr:include method="mkUsoTarifa"/>
+    		<dwr:include method="mkValidaMarca"/>
+  		</dwr:remote>
+	</bean>
+    <bean id="dwrCalculos" class="hildebrando.framework.util.remote.RDatosBean" >
+    	<property name="siafaManejador" ref="siafaManejador" />
+    	<property name="filterService" ref="filterService" />
+  		<dwr:remote javascript="calculos">
+    		<dwr:include method="calcAge"/>
+    		<dwr:include method="getValidacionRangoFechas"/>
+    		<dwr:include method="validarPeriodoHistoricoCAT"/>
+    		<dwr:include method="validarCalculoCATCierre"/>
+    		<dwr:include method="validarDiaHistoricoCAT"/>
+  		</dwr:remote>
+	</bean>
+    <bean id="dwrObjetos" class="hildebrando.framework.util.remote.RObjetosBean" >
+  		<dwr:remote javascript="objetos">
+    		<dwr:include method="getModulos"/>
+    		<dwr:include method="getPantallas"/>
+    		<dwr:include method="getObjetos"/>
+  		</dwr:remote>
+	</bean>
+    <bean id="dwrCotiza" class="hildebrando.framework.util.remote.RCotizaBean" >
+    	<property name="siafaManejador" ref="siafaManejador" />
+    	<property name="vehiculosManejador" ref="vehiculosManejador" />
+    	<property name="tarifaManejador" ref="tarifaManejador" />
+    	<property name="multiCotizadorWsManejador" ref="multiCotizadorWsManejador" />
+    	<property name="multiCotizadorWsMurguiaManejador" ref="multiCotizadorWsMurguiaManejador" />
+    	<property name="consultasTarifasManejador" ref="consultasTarifasManejador" />
+    	<property name="impuestosManejador" ref="impuestosManejador" />
+    	<property name="accesoriosFinanManejador" ref="accesoriosFinanManejador" />
+    	<property name="segurosManejador" ref="segurosManejador" />
+    	<property name="simuladorManejador" ref="simuladorManejador" />
+    	
+    	<dwr:remote javascript="cotiza">
+    		<dwr:include method="validaDigitoVerificador"/>
+    		<dwr:include method="obtenerLeyendaSubprime"/>
+    		<dwr:include method="mkSCotizaMurguia"/>
+    	    <dwr:include method="mkCotizaMurguia"/>
+    		<dwr:include method="mkComAper"/>
+    		<dwr:include method="mkExtras"/>
+    		<dwr:include method="mkRangeS"/>
+    		<dwr:include method="imkMensual"/>
+    		<dwr:include method="mkMensual"/>
+    		<dwr:include method="mkMensualExt"/>
+    		<dwr:include method="mkPgProv"/>
+    		<dwr:include method="mkSCotiza"/>
+    		<dwr:include method="mkCotizaLorantExterno"/>
+    		<dwr:include method="mkCotizaLorant"/>
+    		<dwr:include method="mkCotiza"/>
+    		<dwr:include method="mkVCotiza"/>
+    		<dwr:include method="mkVSCotiza"/>
+    		<dwr:include method="mkSolve"/>
+    		<dwr:include method="vEnga"/>
+    		<dwr:include method="vperEnga"/>
+    		<dwr:include method="vcashEnga"/>
+    		<dwr:include method="mkTarifas"/>
+    		<dwr:include method="mkTarifasUso"/>
+    		<dwr:include method="consultaMontosBeneficia"/>
+    		<dwr:include method="consultaMontosGarantiaEst"/>
+    		<dwr:include method="consultarMontoSeguroVida"/>
+    		<dwr:include method="consultamontoPlusKey"/>
+    		<dwr:include method="consultaMontosCeroDeducible"/>
+    		<dwr:include method="consultarLocalizador"/>
+    		<dwr:include method="buscarCostoLlanta"/>
+    		<dwr:include method="buscarCostoFunerario"/>
+    		<dwr:include method="buscarCostoCarCover"/>
+  		</dwr:remote>
+	</bean>
+    <bean id="dwrDomicilia" class="hildebrando.framework.util.remote.RDomBean" >
+  		<dwr:remote javascript="domicilia">
+    		<dwr:include method="genDom"/>
+  		</dwr:remote>
+	</bean>
+    <bean id="dwrSeguimiento" class="hildebrando.framework.util.remote.RSegCobraBean" >
+  		<dwr:remote javascript="seguimiento">
+    		<dwr:include method="datosRefCobra"/>
+    		<dwr:include method="datosDomRefCobra"/>
+    		<dwr:include method="datosTelRefCobra"/>
+  		</dwr:remote>
+	</bean>
+    <bean id="dwrUtilstarifas" class="hildebrando.framework.util.remote.RUtilsTarifasBean" >
+  		<dwr:remote javascript="utilstarifas">
+    		<dwr:include method="getNumCondiciones"/>
+  		</dwr:remote>
+	</bean>
+    <bean id="dwrPoliza" class="hildebrando.framework.util.remote.RPoliza">
+  		<dwr:remote javascript="poliza">
+    		<dwr:include method="existePolizaSegurosVida"/>
+  		</dwr:remote>
+	</bean>
+	<bean id="dwrMenus" class="hildebrando.framework.util.remote.RMenusBean">
+		<property name="menusManejador" ref="menusManejador" />
+  		<dwr:remote javascript="menus">
+    		<dwr:include method="getSubMenu"/>
+  		</dwr:remote>
+	</bean>
+    <bean id="dwrSeguros" class="hildebrando.framework.util.remote.RSegurosBean">
+    	<property name="catalogosService" ref="catalogosService" />
+    	<property name="campaniasManejador" ref="campaniasManejador" />
+    	
+  		<dwr:remote javascript="seguros">
+    		<dwr:include method="consultarCatContactado"/>
+    		<dwr:include method="consultarCatTipoContacto"/>
+    		<dwr:include method="consultarCatEstatus"/>
+    		<dwr:include method="consultarCatMotivos"/>    		
+  		</dwr:remote>
+	</bean>
+	<bean id="dwrScoring" class="hildebrando.framework.util.remote.RScoringBean" >
+    	<property name="siafaManejador" ref="siafaManejador" />
+    	<property name="filterService" ref="filterService" />
+    	<property name="nvoScoringManejador" ref="nvoScoringManejador"/>
+    	
+  		<dwr:remote javascript="scoring">
+    		<dwr:include method="guardaMontoMinimo"/>
+    		<dwr:include method="guardaScore"/>
+  		</dwr:remote>
+	</bean>	
+
+</beans>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.ReporteMultivaPagos" mutable="false">
+       
+		<composite-id name="id" class="finanmadrid.persistencia.pojo.reportes.SqlRptMultivaId">
+			<key-property name="contrato" type="java.lang.Long">
+				<column name="contrato" precision="12" scale="0" />
+			</key-property>
+			<key-property name="fechaCobro" type="java.util.Date" >
+				<column name="fecha_cobro" length="7" />
+			</key-property>
+        </composite-id>
+
+		<property name="contrato" type="java.lang.Long" update="false" insert="false">
+			<column name="contrato" precision="12" scale="0" />
+		</property>
+		<property name="fechaCobro" type="java.util.Date" update="false" insert="false">
+			<column name="fecha_cobro" length="7" />
+		</property>		
+
+		<property name="estatus" type="java.lang.String" >
+			<column name="estatus" length="30" />
+		</property>		
+		
+
+		<property name="pagos" type="java.lang.Double">
+			<column name="pagos" precision="14" scale="2" />
+		</property>
+
+		<property name="adelantados" type="java.lang.Double">
+			<column name="adelantados" precision="14" scale="2" />
+		</property>
+
+		<property name="anticipados" type="java.lang.Double">
+			<column name="anticipados" precision="14" scale="2" />
+		</property>
+
+		<property name="liquidacionesTotales" type="java.lang.Double">
+			<column name="liquidaciones_totales" precision="14" scale="2" />
+		</property>
+
+		<property name="liquidacionesAdelantadas" type="java.lang.Double">
+			<column name="liquidaciones_adelantadas" precision="14" scale="2" />
+		</property>
+
+		<property name="liquidacionesAnticipadas" type="java.lang.Double">
+			<column name="liquidaciones_anticipadas" precision="14" scale="2" />
+		</property>
+		
+		<property name="incrementos" type="java.lang.Double">
+			<column name="incrementos" precision="14" scale="2" />
+		</property>
+
+		<property name="cuota" type="java.lang.Double">
+			<column name="cuota" precision="14" scale="2" />
+		</property>
+		
+	</class>
+</hibernate-mapping>

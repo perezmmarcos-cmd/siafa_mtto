@@ -1,0 +1,438 @@
+@charset "utf-8";
+/* CSS Document */
+
+
+body {		
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: black;
+	font-weight: bold;
+	background-repeat: repeat;
+	background-image: url(images/fondomenu.jpg);
+	s-face-color: #C72723;
+	scrollbar-face-color: #dfdfdf;
+	scrollbar-highlight-color: #FFFFFF;
+	scrollbar-shadow-color: /*#9CAAA8*/#C72723;
+	scrollbar-3dlight-color:   #dfdfdf/*#D1D7DC*/;
+	scrollbar-arrow-color: #C72723;
+	scrollbar-track-color: #ffffff;
+	scrollbar-darkshadow-color: #e1e1e1e1;
+	padding-top: 0;
+	margin-top: 0;
+}
+	
+
+/* Class for mainContainer  */
+.thrColLiqHdr #container {
+	width: 100%;  /* this will create a container 80% of the browser width */
+	background: #FFFFFF;
+	margin: 0 90px; /* the auto margins (in conjunction with a width) center the page */
+	border: 0;
+	text-align: left; /* this overrides the text-align: center on the body element. */
+}
+.thrColLiqHdr #header {
+	background: #DDDDDD; 
+	padding: 0 10px;  /* this padding matches the left alignment of the elements in the divs that appear beneath it. If an image is used in the #header instead of text, you may want to remove the padding. */
+}
+.thrColLiqHdr #header h1 {
+	margin: 0; /* zeroing the margin of the last element in the #header div will avoid margin collapse - an unexplainable space between divs. If the div has a border around it, this is not necessary as that also avoids the margin collapse */
+	padding: 10px 0; /* using padding instead of margin will allow you to keep the element away from the edges of the div */
+}
+.thrColLiqHdr #mainContent {
+	/* 0 24% 0 23.5%;    0 20px;*/
+	padding: 0 16% 0 15%; /* remember that padding is the space inside the div box and margin is the space outside the div box */
+	background: #FFFFFF;
+}
+.thrColLiqHdr #footer { 
+	padding: 0 10px; /* this padding matches the left alignment of the elements in the divs that appear above it. */
+	height: 20px;
+} 
+.thrColLiqHdr #footer p {
+	margin: 0; /* zeroing the margins of the first element in the footer will avoid the possibility of margin collapse - a space between divs */
+	padding: 10px 0; /* padding on this element will create space, just as the the margin would have, without the margin collapse issue */
+}
+
+
+/*Adding Sidebars for centerin the mainContainer DIV */
+/* Tips for sidebars:
+1. Since we are working in percentages, it's best not to use side padding on the sidebars. It will be added to the width for standards compliant browsers creating an unknown actual width. 
+2. Space between the side of the div and the elements within it can be created by placing a left and right margin on those elements as seen in the ".thrColLiqHdr #sidebar1 p" rule.
+3. Since Explorer calculates widths after the parent element is rendered, you may occasionally run into unexplained bugs with percentage-based columns. If you need more predictable results, you may choose to change to pixel sized columns.
+*/
+.thrColLiqHdr #sidebar1 {
+	float: left; /* this element must precede in the source order any element you would like it be positioned next to */
+	width: 15%; /* since this element is floated, a width must be given */
+	/*background: #EBEBEB;  the background color will be displayed for the length of the content in the column, but no further */
+	padding: 15px 0; /* top and bottom padding create visual space within this div  */
+}
+.thrColLiqHdr #sidebar2 {
+	float: right; /* this element must precede in the source order any element you would like it be positioned next to */
+	width: 16%; /* since this element is floated, a width must be given */
+	/* background: #EBEBEB;  the background color will be displayed for the length of the content in the column, but no further */
+	padding: 15px 0; /* top and bottom padding create visual space within this div */
+}
+.thrColLiqHdr #sidebar1 p, .thrColLiqHdr #sidebar1 h3, .thrColLiqHdr #sidebar2 p, .thrColLiqHdr #sidebar2 h3 {
+	margin-left: 10px; /* the left and right margin should be given to every element that will be placed in the side columns */
+	margin-right: 10px;
+}
+
+
+/* Miscellaneous classes for reuse */
+.fltrt { /* this class can be used to float an element right in your page. The floated element must precede the element it should be next to on the page. */
+	float: right;
+	margin-left: 8px;
+}
+.fltlft { /* this class can be used to float an element left in your page The floated element must precede the element it should be next to on the page. */
+	float: left;
+	margin-right: 8px;
+}
+.clearfloat { /* this class should be placed on a div or break element and should be the final element before the close of a container that should fully contain its child floats */
+	clear:both;
+    height:0;
+    font-size: 1px;
+    line-height: 0px;
+}
+
+
+/* CSS Styles various */
+img {
+	border:none;
+}
+.rightalign {
+	text-align:right;
+	float:right;
+}
+.contain {
+	position:fixed;
+	left:0px;
+	top:0px;
+	right:0px;
+	z-index:1;
+}
+.bottomlayer {
+	position:absolute;
+	left:0px;
+	bottom:100px;
+	width:760px;
+	background-image:url(gfx/bottom.jpg);
+	z-index:1;
+}
+.logolayer {
+	position:absolute; 
+	right:0px;
+	z-index:2; 
+	left: 0px; 
+	top: 0px; 
+	height: 70px;
+	width:102%;
+	background-image:url(gfx/logo_back.jpg);
+}
+.leftlayer {
+	position:absolute;
+	width:130px;
+	z-index:3;
+	left: 10px;
+	top: 90px;
+}
+.main {
+	position:absolute;
+	width:430px;
+	height:115px;
+	z-index:4;
+	top: 96px;
+	left: 166px;
+	border-left:1px dotted #000000;
+	padding-left:15px;
+	padding-right:10px;
+}
+.code {
+	width:400px;
+	padding:5px;
+	background-color:#f3ebcf;
+	border:1px solid #99A189;
+}
+.right {
+	position:absolute;
+	width:150px;
+	height:100%;
+	z-index:5;
+	top: 0px;
+	left: 620px;
+	background-color:#f3ebcf;
+	background-image:url(gfx/right_back.jpg);
+	background-repeat:no-repeat;
+	padding-bottom:3px;
+	padding-top:96px;
+	border-left:1px solid #000000;
+	border-right:1px solid #000000;
+}
+.rightcontact {
+	position:absolute;
+	width:150px;
+	height:100%;
+	z-index:5;
+	top: 0px;
+	left: 610px;
+	background-color:#f3ebcf;
+	background-image:url(gfx/right_back_kontakt.jpg);
+	background-repeat:no-repeat;
+	padding-bottom:3px;
+	padding-top:96px;
+	border-left:1px solid #000000;
+	border-right:1px solid #000000;
+}
+.rightsports {
+	position:absolute;
+	width:150px;
+	height:100%;
+	z-index:5;
+	top: 0px;
+	left: 610px;
+	background-color:#f3ebcf;
+	background-image:url(gfx/right_back_sports.jpg);
+	background-repeat:no-repeat;
+	padding-bottom:3px;
+	padding-top:96px;
+	border-left:1px solid #000000;
+	border-right:1px solid #000000;
+}
+.rightbridge {
+	position:absolute;
+	width:150px;
+	height:100%;
+	z-index:5;
+	top: 0px;
+	left: 610px;
+	background-color:#f3ebcf;
+	background-image:url(gfx/right_back_bridge.jpg);
+	background-repeat:no-repeat;
+	padding-bottom:3px;
+	padding-top:96px;
+	border-left:1px solid #000000;
+	border-right:1px solid #000000;
+}
+.rightwebdesign {
+	position:absolute;
+	width:150px;
+	height:100%;
+	z-index:5;
+	top: 0px;
+	left: 610px;
+	background-color:#f3ebcf;
+	background-image:url(gfx/right_back_webdesign.jpg);
+	background-repeat:no-repeat;
+	padding-bottom:3px;
+	padding-top:96px;
+	border-left:1px solid #000000;
+	border-right:1px solid #000000;
+}
+.rightchess {
+	position:absolute;
+	width:150px;
+	height:100%;
+	z-index:5;
+	top: 0px;
+	left: 610px;
+	background-color:#f3ebcf;
+	background-image:url(gfx/right_back_chess.jpg);
+	background-repeat:no-repeat;
+	padding-bottom:3px;
+	padding-top:96px;
+	border-left:1px solid #000000;
+	border-right:1px solid #000000;
+}
+.rightcontent {
+	float:right; 
+	width:144px; 
+	z-index:6; 
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:11px;
+	color:#000000;
+	letter-spacing:1px;
+}
+.label {
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:10px;
+	color:#000000;
+	font-weight:bold;
+	width: 120px;
+	float:left;
+	text-align:right;					
+}
+.object {
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:10px;
+	color:#000000;
+	font-weight:bold;
+	float:left;
+	width: 300px;					
+}
+.separator {
+	font-size:12px;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-weight:bold;
+	color:#000000;
+	background-image: url(images/fondotab.gif);
+}	
+.fieldset {
+	border: 1px dashed #FCCCCC;
+	padding: 0px;
+	margin: 0px;				
+}
+.p {
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:12px;
+	color:#333333;
+	letter-spacing:1px;
+}
+.h1 {
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:18px;
+	color:#99A189;
+	font-weight:bold;
+	letter-spacing:1px;
+}
+.h2 {
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:15px;
+	color:#dbd094;
+	font-weight:bold;
+	letter-spacing:1px;
+	margin-bottom:-6px;
+	text-decoration:overline;
+}
+.h3 {
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:11px;
+	color:#333333;
+	font-weight:normal;
+	letter-spacing:1px;
+}
+.li {
+	list-style-type:none;
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:12px;
+	color:#333333;
+	letter-spacing:1px;
+}
+a {
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:12px;
+	color:#333333;
+	letter-spacing:1px;
+	text-decoration:underline;
+}
+a:visited {
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:12px;
+	color:#333333;
+	letter-spacing:1px;
+	text-decoration:underline;
+}
+a:hover {
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:12px;
+	color:#333333;
+	letter-spacing:1px;
+	background-color:#f3ebcf;
+	text-decoration:none;
+}
+a.rightlink {
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:11px;
+	color:#333333;
+	letter-spacing:1px;
+	text-decoration:underline;
+}
+a.rightlink:visited {
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:11px;
+	color:#333333;
+	letter-spacing:1px;
+	text-decoration:underline;
+}
+a.rightlink:hover {
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:11px;
+	color:#333333;
+	letter-spacing:1px;
+	background-color:#99A189;
+	text-decoration:none;
+}
+a.menu {
+	display:block;
+	width:100%;
+	height:24px;
+	background-color:#99A189;
+	border:1px solid #000000;
+	text-decoration:none;
+}
+a.menu:visited {
+	display:block;
+	width:100%;
+	height:24px;
+	background-color:#99A189;
+	border:1px solid #000000;
+	text-decoration:none;
+}
+a.menu:hover {
+	display:block;
+	width:100%;
+	height:24px;
+	background-color:#f3ebcf;
+	border:1px solid #000000;
+	text-decoration:none;
+}
+.formdiv {
+	width: 400px; 
+	padding: 5px;
+	margin: 0px auto;
+}
+.spacer {
+  clear: both;
+  height: 10px;
+}
+.row {
+	clear: both;
+	padding-top: 10px;
+}
+.row-separator {
+	clear: both;
+	padding-bottom: 3px;
+	padding-top: 3px;
+	background-image:url(images/fondotab.gif);
+	border: 1px dashed #FCCCCC;
+	margin-left: 0px; 
+}
+.formlabel
+{
+	float: left;
+	width: 80px;
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:12px;
+	color:#333333;
+	letter-spacing:1px;
+	text-align: right;
+}
+.formboxes {
+	float: right;
+	width: 300px;
+	text-align: left;
+} 
+.input {
+	background-color:#f3ebcf;
+	border: 1px groove #99A189;
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:11px;
+	color:#333333;
+	font-weight:normal;
+}
+.submit {
+	background-color:#99A189;
+	border: 1px groove #f3ebcf;
+	font-family:tahoma, arial, verdana, sans-serif;
+	font-size:11px;
+	color:#ffffff;
+	font-weight:normal;
+}
+-->

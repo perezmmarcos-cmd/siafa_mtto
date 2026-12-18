@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlResumeDetalle">
+        <composite-id name="id" class="finanmadrid.persistencia.pojo.SqlResumeDetalleId">
+            <key-property name="idDetCobro" type="java.lang.Long">
+            	<column name="ID_DET_COBRO" precision="16" scale="0" />
+			</key-property>
+			<key-property name="idOper" type="java.lang.Long">
+            	<column name="ID_OPER" precision="6" scale="0" />
+			</key-property>
+			<key-property name="numeroRecibo" type="java.lang.Long">
+            	<column name="NUMERO_RECIBO" precision="3" scale="0" />
+			</key-property>
+        </composite-id>
+		<many-to-one name="cobrosAmortizacion" class="finanmadrid.persistencia.pojo.CobrosAmortizacion" lazy="false" update="false" insert="false">
+	        <column name="ID_DET_COBRO" precision="16" scale="0" />
+	        <column name="NUMERO_RECIBO" precision="3" scale="0" />
+	        <column name="ID_OPER" precision="6" scale="0" />
+	    </many-to-one>
+		<many-to-one name="cobrosPenalizacion" class="finanmadrid.persistencia.pojo.CobrosPenalizacion" lazy="false">
+	        <column name="PID_DET_COBRO" precision="16" scale="0" />
+	        <column name="ID_PENALIZACION" precision="16" scale="0" />
+	    </many-to-one>
+    </class>
+</hibernate-mapping>

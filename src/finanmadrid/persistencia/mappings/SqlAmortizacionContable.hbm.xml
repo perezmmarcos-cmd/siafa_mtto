@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlAmortizacionContable">
+        <composite-id name="id" class="finanmadrid.persistencia.pojo.AmortizacionesId">
+            <key-property name="numeroRecibo" type="java.lang.Long">
+                <column name="NUMERO_RECIBO" precision="3" scale="0" />
+            </key-property>
+            <key-many-to-one name="operaciones" class="finanmadrid.persistencia.pojo.Operaciones" lazy="false">
+                <column name="ID_OPER" precision="6" scale="0" />
+            </key-many-to-one>
+        </composite-id>
+        <property name="insoluto" type="java.lang.Double">
+            <column name="INSOLUTO" precision="14" />
+        </property>
+        <property name="amortizacion" type="java.lang.Double">
+            <column name="AMORTIZACION" precision="14" />
+        </property>
+        <property name="iva" type="java.lang.Double">
+            <column name="IVA" precision="14" />
+        </property>
+        <property name="interes" type="java.lang.Double">
+            <column name="INTERES" precision="14" not-null="true" />
+        </property>
+        <property name="cCapital" type="java.lang.Double">
+            <column name="C_CAPITAL" precision="14" not-null="true" />
+        </property>
+        <property name="cInteres" type="java.lang.Double">
+            <column name="C_INTERES" precision="14" not-null="true" />
+        </property>
+        <property name="cIva" type="java.lang.Double">
+            <column name="C_IVA" precision="14" not-null="true" />
+        </property>
+        <property name="siProvisionInteres" type="java.lang.Double">
+            <column name="SI_PROVISION_INTERES" length="1" />
+        </property>
+        <property name="siProvisionIva" type="java.lang.Double">
+            <column name="SI_PROVISION_IVA" precision="14" />
+        </property>
+    </class>
+</hibernate-mapping>

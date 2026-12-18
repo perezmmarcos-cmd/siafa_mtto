@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.FmatfTCatTiposDomicilios" table="fmatf_t_cat_Tipos_Domicilios" schema="DFM_FINANALPHA">
+        <id name="idTiposDomicilios" type="java.lang.Long">
+            <column name="id_tipos_domicilios" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <property name="descripcion" type="java.lang.String">
+            <column name="DESCRIPCION" length="50" />
+        </property>
+
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop 
+			http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx 
+           	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+	<bean name="datosUsuarioComercialManejador" parent="siafaManejador" class="finanmadrid.dominio.usuarios.DatosUsuarioComercialManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />
+		<property name="tarifaManejador" ref="tarifaManejador" />
+		<property name="vehiculosManejador" ref="vehiculosManejador" />
+	</bean>
+	
+	<bean name="adminUsrManejador" parent="siafaManejador" class="finanmadrid.dominio.AdminUsrManejador" >
+	</bean>
+	
+	<bean name="usuarioManejador" class="finanmadrid.dominio.login.UsuarioManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService" />
+		<property name="controlDesbloqueoUsuariosManejador" ref="controlDesbloqueoUsuariosManejador"/>
+		<property name="controlSesionesManejador" ref="controlSesionesManejador"/>
+		<property name="loginManejador" ref="loginManejador"/>
+	</bean>
+	
+	<bean name="facultadesManejador" parent="siafaManejador" class="finanmadrid.dominio.tarifas.FacultadesManejador" >
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="controlDesbloqueoUsuariosManejador" parent="siafaManejador" class="finanmadrid.dominio.catalogos.ControlDesbloqueoUsuariosManejador" >
+		<property name="filterService" ref="filterService" />
+	</bean>
+
+	<bean name="loginManejador" parent="siafaManejador" class="finanmadrid.dominio.login.LoginManejador">
+		<property name="controlSesionesManejador" ref="controlSesionesManejador"/>
+		<property name="filterService" ref="filterService" />
+		<!-- 
+		<property name="aperturaConsultaManejador" ref="aperturaConsultaManejador" />
+		 -->
+	</bean>	
+	
+</beans>

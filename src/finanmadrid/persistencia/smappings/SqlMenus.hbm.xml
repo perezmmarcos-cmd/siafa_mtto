@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlMenus" schema="DFM_FINANALPHA"
+		mutable="false">
+		<id name="cveObjeto" type="java.lang.Long">
+			<column name="cve_objeto" length="22" />
+		</id>
+		<property name="cvePantalla" type="java.lang.Long">
+			<column name="cve_pantalla" length="22" />
+		</property>
+		<property name="descripcion" type="java.lang.String">
+			<column name="descripcion" length="500" />
+		</property>
+
+		<property name="link" type="java.lang.String">
+			<column name="link" length="100" />
+		</property>
+		
+		<property name="target" type="java.lang.String">
+			<column name="target" length="100" />
+		</property>
+		
+		<property name="image" type="java.lang.String">
+			<column name="image" length="100" />
+		</property>
+
+		<property name="pantallaAnt" type="java.lang.Long">
+			<column name="pantalla_ant" length="22" />
+		</property>
+
+	</class>
+</hibernate-mapping>

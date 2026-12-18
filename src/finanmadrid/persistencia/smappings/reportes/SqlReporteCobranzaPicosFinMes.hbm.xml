@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SqlReporteCobranzaPicosFinMes" mutable="false">
+        <id name="identificador" type="java.lang.Long">
+            <column name="identificador" precision="10" scale="0" />
+            <generator class="assigned" />
+        </id>
+  	    <property name="idOper" type="java.lang.Long">
+			<column name="id_oper" precision="10" scale="0" />
+		</property>
+		<property name="numeroContrato" type="java.lang.String">
+			<column name="numero_contrato" length="200" />
+		</property>
+		<property name="nombreCompleto" type="java.lang.String">
+			<column name="nombre_completo" length="200" />
+		</property>
+		<property name="banco" type="java.lang.String" >
+			<column name="banco" length="200" />
+		</property>
+		<property name="tipoAplicacion" type="java.lang.String" >
+			<column name="tipo_aplicacion" length="200" />
+		</property>
+		<property name="pendienteTotal" type="java.lang.Double">
+			<column name="pendiente_total" precision="14" scale="2" />
+		</property>
+		<property name="bucket" type="java.lang.String">
+			<column name="BUCKET" length="200" />
+		</property>
+		<property name="propietario" type="java.lang.String">
+			<column name="propietario" length="200" />
+		</property>
+		<property name="fecha" type="java.lang.String">
+			<column name="fecha" length="200" />
+		</property>
+	
+		
+	</class>
+</hibernate-mapping>

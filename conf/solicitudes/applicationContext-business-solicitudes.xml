@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+	
+	<bean name="solicitudConsultasManejador" parent="siafaManejador" class="finanmadrid.dominio.solicitud.SolicitudConsultasManejador">
+	</bean>
+	<bean name="solicitudValidacionesManejador" parent="siafaManejador" class="finanmadrid.dominio.solicitud.SolicitudValidacionesManejador">
+		<property name="solicitudConsultasManejador" ref="solicitudConsultasManejador"/>
+	</bean>	
+	
+	<bean name="solicitudesManejador" parent="siafaManejador" class="finanmadrid.dominio.solicitud.SolicitudesManejador">
+		<property name="filterService" ref="filterService" />
+		<property name="bitacoraSolicitudesManejador" ref="bitacoraSolicitudesManejador"/>
+		<property name="solicitantePFManejador" ref="solicitantePFManejador"/>
+		<property name="solicitudValidacionesManejador" ref="solicitudValidacionesManejador"/>
+		<property name="cotizacionesManejador" ref="cotizacionesManejador"/>
+	</bean>
+
+	
+	
+	<bean name="accesorioManejador" parent="siafaManejador" class="finanmadrid.dominio.solicitud.AccesorioManejador">
+		<property name="filterManejador" ref="filterService"/>
+	</bean>
+	
+	<bean name="solicitudesEstadisticasManejador" parent="siafaManejador" class="finanmadrid.dominio.solicitud.estadisticas.SolicitudesEstadisticasManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="datosUnidadManejador" class="finanmadrid.dominio.solicitud.DatosUnidadManejador" parent="siafaManejador">
+	</bean>
+	
+	<bean name="solicitantePFManejador" class="finanmadrid.dominio.solicitud.solicitante.fisico.SolicitantePFManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="refPersonalesManejador" ref="refPersonalesManejador" />
+		<property name="prospectoManejador" ref="prospectoManejador" />
+		<property name="clientesManejador" ref="clientesManejador" />
+		<property name="domiciliosManejador" ref="domiciliosManejador" />
+		<property name="telefonosManejador" ref="telefonosManejador" />
+		<property name="accesorioManejador" ref="accesorioManejador" />
+	</bean>
+	
+    <bean id="refPersonalesManejador" class="finanmadrid.dominio.solicitud.solicitante.fisico.RefPersonalesManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="prospectoManejador" class="finanmadrid.dominio.solicitud.ProspectoManejador" parent="siafaManejador">
+		<property name="prospectoDAO" ref="prospectoDAO" />
+	</bean>
+	
+	<bean name="informacionEconomicaManejador" class="finanmadrid.dominio.solicitud.solicitante.fisico.InformacionEconomicaManejador"
+		parent="siafaManejador">
+		<property name="prospectoManejador" ref="prospectoManejador" />
+	</bean>
+	
+	<bean name="datosLaboralesManejador" class="finanmadrid.dominio.solicitud.solicitante.fisico.DatosLaboralesManejador"
+		parent="siafaManejador">
+		<property name="prospectoManejador" ref="prospectoManejador" />
+		<property name="domicilioManejador" ref="domiciliosManejador" />
+		<property name="telefonosManejador" ref="telefonosManejador" />
+	</bean>
+	
+	<bean name="datosConyugeManejador" class="finanmadrid.dominio.solicitud.solicitante.fisico.DatosConyugeManejador"
+		parent="siafaManejador">
+		<property name="informacionEconomicaManejador" ref="informacionEconomicaManejador" />
+		<property name="solicitantePFManejador" ref="solicitantePFManejador" />
+		<property name="datosLaboralesManejador" ref="datosLaboralesManejador" />
+	</bean>
+	<bean name="cancelacionSolicitudesManejador" parent="siafaManejador" class="finanmadrid.dominio.solicitud.CancelacionSolicitudesManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />
+	</bean>		
+</beans>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.ReporteCobranzaSem" mutable="false">
+		<composite-id name="id" class="finanmadrid.persistencia.pojo.reportes.RptCobranzaSemId">
+			<key-property name="contrato" type="java.lang.Long">
+				<column name="contrato" precision="6" scale="0" />
+			</key-property>
+			<key-property  name="nombre" type="java.lang.String">
+	            <column name="nombre_cliente" precision="6" scale="0" />
+	        </key-property>
+	        <key-property  name="descripcion" type="java.lang.String">
+	            <column name="estatus" precision="6" scale="0" />
+	        </key-property>
+	        <key-property name="propietario" type="java.lang.Long">
+				<column name="id_propietario" precision="6" scale="0" />
+			</key-property>
+        </composite-id>
+		<property name="exigible" type="java.lang.Double">
+			<column name="exigible" precision="6" scale="0"></column>
+		</property>
+		<property name="cobros" type="java.lang.Double">
+			<column name="cobros" precision="6" scale="0" />
+		</property>
+	</class>
+</hibernate-mapping>

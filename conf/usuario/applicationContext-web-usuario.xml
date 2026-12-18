@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+        http://www.springframework.org/schema/tx 
+        http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	<bean name="/seguridad/consultaUsuarios" parent="/menuSiafaAction" class="finanmadrid.actions.usuarios.ConsultaUsuariosAction">
+		<property name="usuarioManejador" ref="usuarioManejador" />
+	</bean>
+	
+	<bean name="/usuarios/consUsuCom" parent="/siafaAction" class="finanmadrid.actions.usuarios.ConsUsuarioComercialAction" lazy-init="true" scope="request">
+		<property name="usuarioManejador" ref="usuarioManejador" />
+	</bean>
+	
+	<bean name="/comercial/datosUsuCom" parent="/siafaAction" class="finanmadrid.actions.comercial.DatosUsuarioComercialAction" lazy-init="true" scope="request">
+		<property name="datosUsuarioComercialManejador" ref="datosUsuarioComercialManejador" />
+	</bean>
+	
+	<bean name="/instalaLocalizador" parent="/siafaAction" class="finanmadrid.actions.comercial.localizadores.EnvioInstalaLocalizaAction">
+		<property name="localizaManejador" ref="localizaService" />
+	</bean>
+	
+	<bean name="/catalogos/consultaLocalizadores" class="finanmadrid.actions.catalogos.ConsultaLocalizadoresAction" parent="/siafaBaseAction">
+		<property name="localizaManejador" ref="localizaService" />
+		<property name="domiciliosManejador" ref="domiciliosManejador" />
+		<property name="catalogosService" ref="catalogosService" />
+		<property name="archivosManejador" ref="archivosManejador" />
+	</bean>
+	
+	<bean name="localizaService" parent="siafaManejador" class="finanmadrid.dominio.usuarios.LocalizaManejador" >
+		<property name="filterService" ref="filterService"/>	
+		<property name="lectorExcelLocalizadores"   ref="lectorExcel" />
+		<property name="archivosManejador" ref="archivosManejador" />
+	</bean>
+	
+	<bean id="enviaMailLocalizadoresCron" class="finanmadrid.crones.EnviaMailLocalizadoresCron">
+		<property name="localizaManejador" ref="localizaService" />
+		<property name="generadorExcel" ref="generadorExcel" />
+	</bean>
+
+</beans>

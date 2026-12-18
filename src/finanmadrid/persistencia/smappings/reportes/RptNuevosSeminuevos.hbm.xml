@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.RptNuevosSeminuevos" mutable="false">
+       
+		<id name="contrato" type="java.lang.Long">
+			<column name="contrato" precision="12" scale="0" />
+		</id>
+		
+		<property name="fechaActivacion" type="java.util.Date">
+			<column name="fecha_activacion" length="7" />
+		</property>		
+		
+		<property name="cartera" type="java.lang.String">
+			<column name="cartera" length="50" />
+		</property>
+
+		<property name="modelo" type="java.lang.String">
+			<column name="modelo" length="50" />
+		</property>
+		
+	</class>
+</hibernate-mapping>

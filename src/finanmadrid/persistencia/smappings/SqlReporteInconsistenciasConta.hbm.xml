@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.ReporteInconsistenciasConta" mutable="false">
+		<composite-id name="id" class="finanmadrid.persistencia.pojo.reportes.RptInconsistenciasContaId">
+			<key-property name="idOper" type="java.lang.Long">
+				<column name="id_oper" precision="6" scale="0" />
+			</key-property>
+			<key-property  name="numeroRecibo" type="java.lang.Long">
+	            <column name="numero_recibo" precision="6" scale="0" />
+	        </key-property>
+        </composite-id>
+		<property name="propietario" type="java.lang.Long">
+			<column name="id_propietario" precision="6" scale="0" />
+		</property>
+		<property name="estatus" type="java.lang.String">
+			<column name="estatus" precision="6" scale="0"></column>
+		</property>
+		<property name="contrato" type="java.lang.String">
+			<column name="contrato" precision="6" scale="0" />
+		</property>
+		<property name="fechaExigibilidad" type="java.lang.String">
+			<column name="fecha_Exigibilidad" precision="6" scale="0" />
+		</property>
+		<property name="interes" type="java.lang.Double">
+			<column name="interes" precision="6" scale="0" />
+		</property>
+		<property name="iva" type="java.lang.Double">
+			<column name="iva" precision="6" scale="0" />
+		</property>
+		<property name="provIntereses" type="java.lang.Double">
+			<column name="prov_interes" precision="6" scale="0" />
+		</property>
+		<property name="provIva" type="java.lang.Double">
+			<column name="prov_iva" precision="6" scale="0" />
+		</property>
+		<property name="cobroInteres" type="java.lang.Double">
+			<column name="cobro_interes" precision="6" scale="0" />
+		</property>
+		<property name="cobroIva" type="java.lang.Double">
+			<column name="cobro_Iva" precision="6" scale="0" />
+		</property>
+	</class>
+</hibernate-mapping>

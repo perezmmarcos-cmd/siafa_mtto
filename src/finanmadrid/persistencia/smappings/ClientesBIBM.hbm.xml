@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportesCIBanco.ClientesBIBM">
+		<id name="folio" type="java.lang.String">
+			<column name="folio" precision="10" scale="0" />
+		</id>
+		<property  name="folioBuro" type="java.lang.String">
+            <column name="folio_buro" precision="6" scale="0" />
+        </property>
+		<property name="folioCirculo" type="java.lang.String">
+			<column name="folio_circulo" precision="6" scale="0" />
+		</property>
+		<property name="personalidad" type="java.lang.String">
+			<column name="personalidad" precision="6" scale="0" />
+		</property>
+		<property name="nombre" type="java.lang.String">
+			<column name="nombre" precision="6" scale="0" />
+		</property>
+		<property  name="apellido" type="java.lang.String">
+            <column name="apellido" precision="6" scale="0" />
+        </property>
+		<property name="nacionalidad" type="java.lang.String">
+			<column name="nacionalidad" precision="6" scale="0" />
+		</property>
+		<property name="fechaNacimiento" type="java.lang.String">
+			<column name="fecha_nacimiento" precision="6" scale="0" />
+		</property>
+		<property name="sectorEconomico" type="java.lang.String">
+			<column name="sector_economico" precision="6" scale="0" />
+		</property>		
+		<property name="rfc" type="java.lang.String">
+			<column name="rfc" precision="6" scale="0" />
+		</property>
+		<property  name="curp" type="java.lang.String">
+            <column name="curp" precision="6" scale="0" />
+        </property>
+		<property name="genero" type="java.lang.String">
+			<column name="genero" precision="6" scale="0" />
+		</property>
+		<property name="estadoCivil" type="java.lang.String">
+			<column name="estado_civil" precision="6" scale="0" />
+		</property>
+		<property name="sectorLaboral" type="java.lang.String">
+			<column name="sector_laboral" precision="6" scale="0" />
+		</property>
+		<property name="ingreso" type="java.lang.String">
+			<column name="ingreso" precision="6" scale="0" />
+		</property>
+		<property  name="cp" type="java.lang.String">
+            <column name="cp" precision="6" scale="0" />
+        </property>
+		<property name="pais" type="java.lang.String">
+			<column name="pais" precision="6" scale="0" />
+		</property>
+		<property name="estado" type="java.lang.String">
+			<column name="estado" precision="6" scale="0" />
+		</property>
+		<property name="delegacion" type="java.lang.String">
+			<column name="delegacion" precision="6" scale="0" />
+		</property>		
+		<property name="localidad" type="java.lang.String">
+			<column name="localidad" precision="6" scale="0" />
+		</property>
+		<property name="actividadEconomica" type="java.lang.String">
+			<column name="actividad_economica" precision="6" scale="0" />
+		</property>
+		<property name="numeroEmpleados" type="java.lang.String">
+			<column name="numero_empleados" precision="6" scale="0" />
+		</property>	
+		
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">	
+	
+	<!-- OBJETOS CAPA WEB (ACTIONS) -->	
+	
+	<bean name="/procesos/procesoCierre" class="finanmadrid.actions.procesos.cierre.ProcesoCierreAction" parent="/siafaBaseAction" lazy-init="true" scope="request">
+		<property name="cierreManejador" ref="procesoCierreManejador" />
+		<property name="asientosTxtManejador" ref="asientosTxtManejador" />
+	</bean>
+	
+	
+	<bean name="/consultas/ActualizarDomicilio" class="finanmadrid.actions.consulta.ActualizarDomicilioAction" parent="/siafaBaseAction" lazy-init="true" scope="request">	
+		<property name="actualizarDomicilioManejador"   ref="actualizarDomicilioManejador" />	
+		<property name="filterService" ref="filterService"/>
+		<property name="pucBucWsManejador" ref="pucBucWsManejador" />
+		<property name="serverClientLocator" ref="serverClientLocator" />
+		<property name="aperturaConsultaManejador" ref="aperturaConsultaManejador" />
+	</bean>	
+	
+	<bean name="/consultas/ActualizacionRfcCurpCartera" class="finanmadrid.actions.consulta.ActualizacionRfcCurpCarteraAction" parent="/siafaBaseAction" lazy-init="true" scope="request">	
+		<property name="actualizarRfcCurpManejador"     ref="actualizarRfcCurpManejador" /> 
+		<property name="actualizarTipoCarteraManejador" ref="actualizarTipoCarteraManejador" /> 
+		 
+		<property name="filterService" ref="filterService"/>
+		<property name="pucBucWsManejador" ref="pucBucWsManejador" />
+		<property name="serverClientLocator" ref="serverClientLocator" />
+		
+	</bean>	
+
+	<bean name="/mdoProcesos/estadoCuenta/generaEstadoCuenta" class="finanmadrid.actions.procesos.estadoCuenta.GeneracionEstadoCuentaTxtAction" parent="/menuSiafaAction" lazy-init="true" scope="request">
+		<property name="estadoCuentaTxtManejador" ref="estadoCuentaTxtManejador" />
+		<property name="calculoCatManejador" ref="calculoManejador" />
+	</bean>
+	
+	<bean name="/consultas/ConsultaDocum" class="finanmadrid.actions.consulta.ConsultaDocumAction" parent="/siafaBaseAction">
+		<property name="pldManejador" ref="pldService" />
+		<property name="expedientesManejador" ref="expedientesManejador" />
+		<property name="validacionExpedienteManejador" ref="validacionExpedienteManejador" />
+		<property name="procesosActivosManejador" ref="procesosActivosManejador" />
+		<property name="filterService" ref="filterService"/>
+		 
+		<property name="pucBucWsManejador" ref="pucBucWsManejador" />
+		<property name="serverClientLocator" ref="serverClientLocator" />
+		
+	</bean>
+
+	<bean name="/ConsultaExpedientesPucBucAction" class="finanmadrid.actions.consulta.ConsultaExpedientesPucBucAction" parent="/siafaBaseAction">
+		<property name="pldManejador" ref="pldService" />
+		<property name="expedientesManejador" ref="expedientesManejador" />
+		<property name="validacionExpedienteManejador" ref="validacionExpedienteManejador" />
+		<property name="procesosActivosManejador" ref="procesosActivosManejador" />
+		<property name="filterService" ref="filterService"/>
+		<property name="pucBucWsManejador" ref="pucBucWsManejador" />
+		<property name="serverClientLocator" ref="serverClientLocator" />
+		
+	</bean>
+
+
+	<bean name="/consultas/ConsultaExped" class="finanmadrid.actions.consulta.ConsultaExpedAction" parent="/siafaBaseAction">
+		<property name="siafaManejador" ref="siafaManejador"/>
+		<property name="filterService" ref="filterService"/>
+		<property name="pldManejador" ref="pldService" />
+		<property name="expedientesManejador" ref="expedientesManejador" />
+		<property name="seguimientoOperaManejador" ref="seguimientoOperaManejador"/>
+	</bean>
+	<bean name="/consultas/Tabla" class="finanmadrid.actions.consulta.TablaAmortizacionAction" parent="/siafaBaseAction">
+	</bean>
+	
+	<bean name="/RenovacionesSeguros" class="finanmadrid.actions.procesos.renovacionSeguros.RenovacionesSegurosAction" parent="/siafaBaseAction" lazy-init="true" scope="request">
+		<property name="batchRenovacionesSegurosManejador" ref="batchRenovacionesSegurosManejador"/>
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="activacionManejador" ref="activacionManejador" />
+	</bean>
+	
+	<bean name="/AvisoRenovacionesSeguros" class="finanmadrid.actions.procesos.renovacionSeguros.AvisoRenovacionesSegurosAction" parent="/siafaBaseAction" lazy-init="true" scope="request">
+		<property name="batchRenovacionesSegurosManejador" ref="batchRenovacionesSegurosManejador"/>
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="activacionManejador" ref="activacionManejador" />
+	</bean>	
+	
+	<bean name="/ReversosDetalleAmortizacion" class="finanmadrid.actions.procesos.cobros.ReversoDetalleAmortizacionAction" parent="/menuSiafaAction">
+		<property name="reversoDetalleManejador" ref="reversoDetalleManejador"/>
+		<property name="archivosManejador" ref="archivosManejador"/>
+	</bean>
+
+	<bean name="/ReferenciaPagosSTP" class="finanmadrid.actions.procesos.cobros.ReferenciaPagosSTPAction" parent="/menuSiafaAction">
+		<property name="referenciaPagosSTPManejador" ref="referenciaPagosSTPManejador"/>
+	</bean>
+	
+	<bean name="/ReamortizacionDetalle" class="finanmadrid.actions.procesos.cobros.ReamortizacionDetalleAction" parent="/menuSiafaAction">
+		<property name="reamortizacionDetalleManejador" ref="reamortizacionDetalleManejador"/>
+		<property name="batchRenovacionesSegurosManejador" ref="batchRenovacionesSegurosManejador"/>
+	</bean>
+	
+	<bean name="/RenovacionSegurosNiveladaAction" class="finanmadrid.actions.procesos.renovacionSeguros.RenovacionSegurosNiveladaAction" parent="/siafaBaseAction" lazy-init="true" scope="request">
+		<property name="renovacionesSegurosManejador" ref="renovacionesSegurosManejador"/>
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean id="renovadorSegurosCron" class="finanmadrid.crones.RenovadorSegurosCron">
+		<property name="filterService" ref="filterService" />
+		<property name="renovacionesSegurosManejador" ref="renovacionesSegurosManejador"/>
+	</bean>	
+	
+</beans>

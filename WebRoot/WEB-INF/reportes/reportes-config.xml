@@ -1,0 +1,1029 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>
+		<!-- AUDITORIA -->
+			<form-bean name="rptAccionistasForm" type="finanmadrid.forms.reportes.auditoria.RptAccionistasForm"/>
+
+		<!-- COBRANZA -->
+			<form-bean name="frmRptCobranzaSem" type="finanmadrid.forms.reportes.contabilidad.ReporteCobranzaSemForm"/>
+	
+		<!-- COMERCIALES -->
+			<form-bean name="frmOperacionComerciales" type="finanmadrid.forms.reportes.comerciales.OperacionComercialesForm"/>
+			<form-bean name="rptCarteraSegurosForm" type="finanmadrid.forms.reportes.seguros.RptCarteraSegurosForm"/>
+			<form-bean name="rptConciliacionForm" type="finanmadrid.forms.reportes.seguros.RptConciliacionForm"/>
+			<form-bean name="rptSolicitudesComercialForm" type="finanmadrid.forms.reportes.comerciales.RptSolicitudesComercialForm"/>		
+			<form-bean name="rptPagoComisionesForm" type="finanmadrid.forms.reportes.comerciales.RptPagoComisionesForm"/>
+			<form-bean name="rptHistoriaSolicitudesForm" type="finanmadrid.forms.reportes.comerciales.RptHistoriaSolicitudesForm"/>
+			<form-bean name="frmReporteSeguros" type="finanmadrid.forms.reportes.comerciales.ReporteSegurosForm"/>
+			<form-bean name="frmRptVenta" type="finanmadrid.forms.reportes.comerciales.RptVentaForm"/>
+			<form-bean name="frmReportesJatoSiafa" type="finanmadrid.forms.reportes.comerciales.ReportesJatoForm"/>
+			<form-bean name="frmReportesDiario" type="finanmadrid.forms.reportes.comerciales.ReportesDiarioForm"/>
+		
+		<!-- CONTABILIDAD -->
+			<form-bean name="frmReporteCifConta" type="finanmadrid.forms.reportes.contabilidad.ReporteCifrasContaForm"/>
+			<form-bean name="frmProvisiones" type="finanmadrid.forms.reportes.contabilidad.ProvisionesForm" />
+		
+		<!-- CREDITO -->
+		
+		<form-bean name="frmLiquidados" type="finanmadrid.forms.reportes.credito.ReporteLiquidadosForm" />
+		
+		<form-bean name="frmReporteSerieVehiculoCredito" type="finanmadrid.forms.reportes.credito.ReporteSerieVehiculoCreditoForm" />
+		<form-bean name="frmRptCiScore" type="finanmadrid.forms.reportes.credito.RptCiScoreForm" />
+		<form-bean name="frmRptAnalisisCartera" type="finanmadrid.forms.reportes.credito.RptAnalisisCarteraForm" />
+		<form-bean name="frmReportesComisionSiafa" type="finanmadrid.forms.procesos.reportes.ReportesComisionForm"/>
+		<form-bean name="reportesSiafaForm" type="finanmadrid.forms.reportes.ReportesSiafaForm"/>
+		<form-bean name="frmReporteEstudioSocioeconomico" type="finanmadrid.forms.reportes.credito.ReporteEstudioSocioeconomicoForm" />
+		<form-bean name="frmReportesBuroSiafa" type="finanmadrid.forms.procesos.reportes.ReportesBuroForm"/>	
+		<form-bean name="reporteBaseEPRCForm" type="finanmadrid.forms.reportes.regulatorios.ReporteBaseEPRCForm"/>
+		<form-bean name="frmReportesCartera" type="finanmadrid.forms.reportes.credito.ReportesCarteraForm"/>
+		
+		<form-bean name="reporte442Form" type="finanmadrid.forms.reportes.regulatorios.Reporte442Form"/>
+		<form-bean name="frmReporteCreditosNR" type="finanmadrid.forms.procesos.reportes.ReporteCreditosNRForm"/>
+		<form-bean name="frmReporteDetConta" type="finanmadrid.forms.reportes.contabilidad.ReporteDetalleContaForm"/>
+		<form-bean name="frmReporteInConta" type="finanmadrid.forms.reportes.contabilidad.ReporteInconsistenciasContaForm"/>
+		
+		
+		<form-bean name="frmCalculaCat" type="finanmadrid.forms.consulta.MuestraCalculoCatForm"/>
+		<form-bean name="frmRptCobranza" type="finanmadrid.forms.reportes.contabilidad.ReporteCobranzaForm"/>
+		<form-bean name="frmReporteValorFact" type="finanmadrid.forms.procesos.reportes.ReporteValorFacturaForm"></form-bean>
+		<form-bean name="frmRptFinanzas" type="finanmadrid.forms.reportes.finanzas.RptGravadosExentosForm"/>
+		<form-bean name="frmReporteMapfreRen" type="finanmadrid.forms.reportes.mapfre.ReporteMapfreRenovacionForm"/>
+		<form-bean name="frmReporteMultivaPagos" type="finanmadrid.forms.reportes.multiva.ReporteMultivaPagosForm"/>
+		<form-bean name="frmRptMovimientosDiarios" type="finanmadrid.forms.reportes.multiva.RptMovimientosDiariosForm"/>
+		<form-bean name="frmRptMultivaVencidos" type="finanmadrid.forms.reportes.multiva.RptMultivaVencidosForm"/>
+		<form-bean name="frmCalificacionCarteraBase" type="finanmadrid.forms.reportes.regulatorios.CalificacionCarteraBaseForm"/>
+		<form-bean name="rptDispercionCobranzaForm" type="finanmadrid.forms.reportes.credito.RptDispersionCobranzaForm"/>
+		<form-bean name="rptSaldosCarteraForm" type="finanmadrid.forms.reportes.credito.RptSaldosCarteraForm"/>
+		
+		<form-bean name="frmBajaware" type="finanmadrid.forms.reportes.credito.BajawareForm"/>
+		<form-bean name="rptCarteraXOficinaForm" type="finanmadrid.forms.reportes.credito.RptCarteraXOficinaForm"/>
+		
+		<form-bean name="rptTiemposRevisionForm" type="finanmadrid.forms.reportes.formatopago.RptTiemposRevisionForm"/>
+		<form-bean name="rptRechazosForm" type="finanmadrid.forms.reportes.formatopago.RptRechazosForm"/>
+		<form-bean name="rptCierreOperacionesForm" type="finanmadrid.forms.reportes.formatopago.RptCierreOperacionesForm"/>
+		<form-bean name="rptDiasDeAtrasoForm" type="finanmadrid.forms.reportes.riesgos.RptDiasDeAtrasoForm"/>
+		<form-bean name="rptAvalesForm" type="finanmadrid.forms.reportes.credito.RptAvalesForm"/>
+		<form-bean name="rptProductividadForm" type="finanmadrid.forms.reportes.cobranza.RptProductividadForm"/>
+		<form-bean name="rptProductividadIndicadoresForm" type="finanmadrid.forms.reportes.cobranza.RptProductividadIndicadoresForm"/>
+		
+		<form-bean name="rptNuevosSemiForm" type="finanmadrid.forms.reportes.credito.RptNuevosSeminuevosForm"/>
+		<form-bean name="rptCnbvForm" type="finanmadrid.forms.reportes.regulatorios.ReporteCnbvForm"/>
+		
+		<form-bean name="reporteLocalizadoresForm" type="finanmadrid.forms.reportes.mapfre.ReporteLocalizadoresForm"/>
+		<form-bean name="reporteServicioAsistenciaForm" type="finanmadrid.forms.reportes.seguros.RptServicioAsistenciaForm"/>
+		
+		<form-bean name="frmRepuve" 					type="finanmadrid.forms.regulatorios.repuve.RepuveForm"/>
+		<form-bean name="frmRptCatFinanciero" type="finanmadrid.forms.reportes.finanzas.RptCatFinancieroForm"/>
+		<form-bean name="frmRptFeeCibanco" type="finanmadrid.forms.reportes.finanzas.RptFeeCIBancoForm"/>		
+		<form-bean name="frmCuentasVencidoImpagado" type="finanmadrid.forms.reportes.finanzas.CuentasVencidoImpagadoForm"/>
+		<form-bean name="frmMoratorios" type="finanmadrid.forms.reportes.finanzas.MoratoriosForm"/>
+		
+		<form-bean name="frmCapacidadPredictivaScore" type="finanmadrid.forms.reportes.credito.ReporteCapacidadPredictivaScoreForm"/>
+		<form-bean name="frmFah" type="finanmadrid.forms.reportes.finanzas.FahForm"/>
+		<form-bean name="frmCatalogoUnicoProductos" type="finanmadrid.forms.reportes.credito.ReporteCatalogoUnicoProductosForm"/>
+		
+		<form-bean name="rptScreeningForm" type="finanmadrid.forms.reportes.pld.RptScreeningForm"/>
+		<form-bean name="frmReporteExcepciones" type="finanmadrid.forms.reportes.credito.ReporteExcepcionesForm"/>
+		<form-bean name="frmSaldosAfavor" type="finanmadrid.forms.reportes.credito.SaldosAfavorForm"/>
+		<form-bean name="frmReporteOpRiesgoAction" type="finanmadrid.forms.reportes.credito.ReporteOpRiesgoActionForm"/>
+		<form-bean name="frmRptProductividadCredito" type="finanmadrid.forms.reportes.credito.RptProductividadCreditoForm"/>
+		<form-bean name="rfmRptInteresesDiferidos" type="finanmadrid.forms.reportes.finanzas.RptInteresesDiferidosForm"/>
+		<form-bean name="frmReporteEvaluacionCiScore" type="finanmadrid.forms.reportes.credito.ReporteEvaluacionCiScoreForm"/>
+		<form-bean name="frmReporteListasNegras" type="finanmadrid.forms.reportes.riesgos.ReporteListasNegrasForm"/>
+	
+	</form-beans>
+	<action-mappings>
+
+		<action path="/reportesSiafa"
+			name="reportesSiafaForm" attribute="siafaForm"
+			scope="request" parameter="op" validate="false"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="EXITO" path="home"/>
+			<forward name="FALLA" path="home"/>
+	    </action>
+
+		<!-- AUDITORIA -->
+		
+			    <action path="/reportes/auditoria/ReporteAccionistas"
+					name="rptAccionistasForm" attribute="siafaForm"
+					scope="request" parameter="op"
+					type="org.springframework.web.struts.DelegatingActionProxy"
+					validate="false">
+						<forward name="EXITO" path="reportes.accionistas" redirect="false" />
+						<forward name="FALLA" path="reportes.accionistas" redirect="false" />
+				</action>
+
+		<!-- COBRANZA -->
+		<action
+			name="frmRptCobranzaSem" attribute="siafaForm" 
+			path="/ReporteCobranzaSem"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="reportes.conta.CobranzaSem" 	redirect="false" />
+			<forward name="FALLA" 	path="reportes.conta.CobranzaSem" 	redirect="false" />
+		</action>
+				
+		<!-- COMERCIALES -->
+		
+			<action path="/OperacionComercialesAction"
+				name="frmOperacionComerciales" attribute="siafaForm"
+				scope="request" parameter="op"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+					<forward name="EXITO" path="rpt.comercial.operacionComercial" redirect="false" />
+					<forward name="FALLA" path="rpt.comercial.operacionComercial" redirect="false" />
+			</action>
+			
+			<action path="/reportes/seguros/ReporteCarteraSeguros"
+				name="rptCarteraSegurosForm" attribute="siafaForm"
+				scope="request" parameter="op"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+					<forward name="EXITO" path="reportes.carteraSeguros" redirect="false" />
+					<forward name="FALLA" path="reportes.carteraSeguros" redirect="false" />
+			</action>
+	
+			<action path="/reportes/seguros/ReporteConciliacionSeguros"
+				name="rptConciliacionForm" attribute="siafaForm"
+				scope="request" parameter="op"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+					<forward name="EXITO" path="reportes.conciliacionSeguros" redirect="false" />
+					<forward name="FALLA" path="reportes.conciliacionSeguros" redirect="false" />
+			</action>
+			
+			<action path="/RptSolicitudesComercialAction"
+				name="rptSolicitudesComercialForm" attribute="siafaForm"
+				scope="request" parameter="op"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+					<forward name="EXITO" path="reportes.rptSolicitudesComercial" redirect="false" />
+					<forward name="FALLA" path="reportes.rptSolicitudesComercial" redirect="false" />
+			</action>
+
+			<action path="/rptHistoriaSolicitudes" 
+				name="rptHistoriaSolicitudesForm" attribute="siafaForm"
+				scope="request" parameter="op"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+					<forward name="EXITO" path="rpt.historiaSolicitudes" redirect="false" />
+					<forward name="FALLA" path="rpt.historiaSolicitudes" redirect="false" />
+			</action>
+
+			<action path="/rptPagoComisiones" 
+				name="rptPagoComisionesForm" attribute="siafaForm"
+				scope="request" parameter="op"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+					<forward name="EXITO" path="rpt.pagoComisiones" redirect="false" />
+					<forward name="FALLA" path="rpt.pagoComisiones" redirect="false" />
+			</action>
+			
+			<action path="/ReporteSeguros"
+				name="frmReporteSeguros" attribute="siafaForm"
+				scope="request" parameter="op"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+					<forward name="EXITO" path="rpt.comercial.seguros" redirect="false" />
+					<forward name="FALLA" path="rpt.comercial.seguros" redirect="false" />
+			</action>
+
+			<action 
+				path="/rptSiafa/comercial/reporteVentas" 
+				name="frmRptVenta" attribute="siafaForm"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				parameter="op" scope="request" 
+				validate="false">		
+					<forward name="EXITO" path="rpt.comercial.ventas" redirect="false" />
+					<forward name="FALLA" path="rpt.comercial.ventas" redirect="false" />
+			</action>
+
+		    <action 
+				path="/rptSiafa/comercial/ReportesJato" 
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				name="frmReportesJatoSiafa" attribute="siafaForm"
+				parameter="op" scope="request" 
+				validate="false">
+					<forward name="XLS" path="/reportesSiafa/ReportesJatoXLS.do" redirect="false" />
+					<forward name="EXITO" path="rpt.comercial.jato" redirect="false" />
+					<forward name="FALLA" path="rpt.comercial.jato" redirect="false" />
+			</action>
+			
+			<action path="/ReportesDiario"
+				name="frmReportesDiario" attribute="siafaForm"
+				scope="request" parameter="op"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+					<forward name="EXITO" path="rpt.comercial.diario" redirect="false" />
+					<forward name="FALLA" path="rpt.comercial.diario" redirect="false" />
+			</action>
+	
+
+		<!-- CONTABILIDAD -->
+
+			<action path="/ReporteCifrasConta"
+				name="frmReporteCifConta" attribute="siafaForm"
+				scope="request" parameter="op"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" 	path="reportes.conta.CifrasConta" 	redirect="false" />
+				<forward name="FALLA" 	path="reportes.conta.CifrasConta" 	redirect="false" />
+			</action>	
+
+	
+		<action 
+			path="/procesos/ReportesSIAFA/ReportesComision" 
+			type="finanmadrid.actions.procesos.reportes.ReportesComisionAction"
+			name="frmReportesComisionSiafa" attribute="frmReportesComisionSiafa"
+			input="/mdoProcesos/reportes/ReportesComision.jsp"
+			parameter="request"
+			scope="request" 
+			validate="false">		
+				<forward name="EXITO" path="/mdoProcesos/reportes/ReportesComision.jsp" 	redirect="false" />
+				<forward name="FALLA" path="/mdoProcesos/reportes/ReportesComision.jsp" 	redirect="false" />
+		</action>
+
+		<action
+			attribute="frmBase"
+			path="/CarteraXLS"
+			scope="request"
+			name="frmBase"
+			parameter="op"	
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			
+			validate="false">
+	    </action>
+	    
+		
+		
+		
+			
+		<!-- Configuracion Reportes de Cartera -->
+	    <action 
+		 	path="/rptSiafa/credito/reportesCartera"
+			name="frmReportesCartera" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.credito.carteras" redirect="false" />
+				<forward name="FALLA" path="reportes.credito.carteras" redirect="false" />
+		</action>
+		
+		<action 
+		 	path="/rptSaldosCartera"
+			name="rptSaldosCarteraForm" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="rpt.credito.saldosCartera" redirect="false" />
+				<forward name="FALLA" path="rpt.credito.saldosCartera" redirect="false" />
+		</action>
+		
+		<action 
+		 	path="/rptCarteraXOficina"
+			name="rptCarteraXOficinaForm" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="rpt.credito.carteraXOficina" redirect="false" />
+				<forward name="FALLA" path="rpt.credito.carteraXOficina" redirect="false" />
+		</action>
+		
+		
+		
+		
+		<!-- RADT Dic/2013 -->
+		<action 
+		 	path="/rptSiafa/credito/reporteCarteradeDatos"
+			name="frmReportesCartera" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.credito.carteradedatos" redirect="false" />
+				<forward name="FALLA" path="reportes.credito.carteradedatos" redirect="false" />
+		</action>
+		
+		 <action
+			path="/rptSiafa/credito/reporteLiquidados"
+			name="frmLiquidados" attribute="siafaForm"			
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy" 
+			validate="false">		
+			<forward name="EXITO" path="reportes.credito.liquidados" redirect="false" />
+			<forward name="FALLA" path="reportes.credito.liquidados" redirect="false" />
+	    </action>
+	    
+	    <action
+			path="/rptSiafa/credito/ReporteSerieVehiculoCredito"
+			name="frmReporteSerieVehiculoCredito" attribute="siafaForm"			
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy" 
+			validate="false">		
+			<forward name="EXITO" path="reportes.credito.serievehiculos" redirect="false" />
+			<forward name="FALLA" path="reportes.credito.serievehiculos" redirect="false" />
+	    </action>
+	    
+	    <action
+			path="/rptSiafa/credito/RptCiScoreAction"
+			name="frmRptCiScore" attribute="siafaForm"			
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy" 
+			validate="false">		
+			<forward name="EXITO" path="reportes.credito.rptciscore" redirect="false" />
+			<forward name="FALLA" path="reportes.credito.rptciscore" redirect="false" />
+	    </action>
+	    
+	    <action
+			path="/reporteEstudioSocioeconomicoAction"
+			name="frmReporteEstudioSocioeconomico" attribute="siafaForm"			
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy" 
+			validate="false">		
+			<forward name="EXITO" path="reportes.credito.rptsocioeconomico" redirect="false" />
+			<forward name="FALLA" path="reportes.credito.rptsocioeconomico" redirect="false" />
+	    </action>
+	    
+	    
+	    
+	    <action
+			path="/evaluacionCiScoreAction"
+			name="frmReporteEvaluacionCiScore" attribute="siafaForm"			
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy" 
+			validate="false">		
+			<forward name="EXITO" path="reportes.credito.rptevaluacionciscore" redirect="false" />
+			<forward name="FALLA" path="reportes.credito.rptevaluacionciscore" redirect="false" />
+	    </action>
+	    
+	    <action
+			path="/rptSiafa/credito/RptAnalisisCarteraAction"
+			name="frmRptAnalisisCartera" attribute="siafaForm"			
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy" 
+			validate="false">		
+			<forward name="EXITO" path="reportes.credito.rptanalisiscartera" redirect="false" />
+			<forward name="FALLA" path="reportes.credito.rptanalisiscartera" redirect="false" />
+	    </action>
+	    
+	    <action
+			path="/rptSiafa/credito/bajaware"
+			name="frmBajaware" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="reportes.credito.bajaware" redirect="false" />
+			<forward name="FALLA" path="reportes.credito.bajaware" redirect="false" />
+	    </action>	    
+	    	    
+	    	    
+	    	    
+	    <action path="/rptSiafa/credito/InsolvenciaXLS"
+			attribute="siafaForm" name="reportesSiafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="home"/>
+			<forward name="FALLA" path="home"/>
+	    </action>
+	    
+	    <action path="/rptSiafa/credito/ReporteImpagadosXLS"
+			attribute="siafaForm" name="reportesSiafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="home"/>
+			<forward name="FALLA" path="home"/>
+	    </action>
+	    
+	    <action path="/rptSiafa/credito/NuevosSeminuevos"
+			name="rptNuevosSemiForm" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="rpt.credito.nuevosSemi"/>
+			<forward name="FALLA" path="rpt.credito.nuevosSemi"/>
+	    </action>
+	    
+	    
+	    <action path="/procesos/RptProvisiones"
+			name="frmProvisiones" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="reportes.conta.provision"/>
+			<forward name="FALLA" path="reportes.conta.provision"/>
+	    </action>
+	
+	    <action path="/ReporteCIBanco"
+			name="reporteBaseEPRCForm" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.reg.baseEPRC" redirect="false" />
+				<forward name="FALLA" path="reportes.reg.baseEPRC" redirect="false" />
+		</action>
+		
+		<action 
+			path="/rptSiafa/buro/ReportesBuroDiario" 
+			name="frmReportesBuroSiafa" attribute="siafaForm"			
+			parameter="op" scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">		
+				<forward name="EXITO" path="reportes.buro.buroCreditoDiario" redirect="false" />
+				<forward name="FALLA" path="reportes.buro.buroCreditoDiario" redirect="false" />
+		</action>
+		
+		<action 
+			path="/rptSiafa/buro/ReportesBuroMensual" 
+			name="frmReportesBuroSiafa" attribute="siafaForm"			
+			parameter="op" scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">		
+				<forward name="EXITO" path="reportes.buro.buroCreditoMensual" redirect="false" />
+				<forward name="FALLA" path="reportes.buro.buroCreditoMensual" redirect="false" />
+		</action>
+		
+		<!-- Configuracion Repore Cnbv -->
+	    <action path="/reportes/regulatorios/ReporteCnbv"
+			name="rptCnbvForm" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.reg.cnbv" redirect="false" />
+				<forward name="FALLA" path="reportes.reg.cnbv" redirect="false" />
+		</action>
+		
+		<!-- Rep CNR -->
+		<action
+			name="frmReporteCreditosNR" attribute="siafaForm" 
+			path="/ReporteCreditosNR"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO"  path="reportes.reg.creditosNR" 	redirect="false" />
+			<forward name="FALLA"  path="reportes.reg.creditosNR" 	redirect="false" />
+		</action>
+		
+		<!-- Rep CNR -->
+		<action
+			name="frmReporteValorFact" attribute="siafaForm" 
+			path="/ReporteValorFactura"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO"  path="reportes.reg.valorFact" 	redirect="false" />
+			<forward name="FALLA"  path="reportes.reg.valorFact" 	redirect="false" />
+		</action>
+		
+		
+		<!-- Rep DetalleConta -->
+		<action
+			name="frmReporteDetConta" attribute="siafaForm" 
+			path="/ReporteDetalleConta"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO"  path="reportes.conta.detalleConta" 	redirect="false" />
+			<forward name="FALLA" path="reportes.conta.detalleConta" redirect="false" />
+		</action>
+		
+		<!-- Rep InconsistenciasConta -->
+		<action
+			name="frmReporteInConta" attribute="siafaForm" 
+			path="/ReporteInconsistenciasConta"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="reportes.conta.inconsistConta" 	redirect="false" />
+			<forward name="FALLA" 	path="reportes.conta.inconsistConta" 	redirect="false" />
+		</action>
+
+		
+		
+		<!-- Reporte Mapfre Renovaciones -->
+		<action
+			name="frmReporteMapfreRen" attribute="siafaForm" 
+			path="/ReporteMapfreRenovacion"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="/mdoProcesos/reportes/ReporteMapfreRenovaciones.jsp" 	redirect="false" />
+			<forward name="FALLA" 	path="/mdoProcesos/reportes/ReporteMapfreRenovaciones.jsp" 	redirect="false" />
+		</action>
+		
+		<!-- Reporte Multiva Pagos -->
+		<action
+			name="frmReporteMultivaPagos" attribute="siafaForm" 
+			path="/ReporteMultivaPagos"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="reportes.multiva.Pagos" 	redirect="false" />
+			<forward name="FALLA" 	path="reportes.multiva.Pagos" 	redirect="false" />
+		</action>
+ 	    <action 
+ 			path="/ReportePerfilesAction" 
+ 			scope="request" 
+ 			name="reportesSiafaForm" attribute="siafaForm" 
+ 			type="org.springframework.web.struts.DelegatingActionProxy" 
+ 			parameter="op" 
+ 			validate="false"> 
+ 			<forward name="EXITO" path="/catalogos/CatPerfiles.jsp" />
+			<forward name="FALLA" path="/catalogos/CatPerfiles.jsp" />
+ 	    </action>		 
+		
+		<!-- Reporte Multiva Reduccion al Capital -->
+		<action
+			name="frmRptMovimientosDiarios" attribute="siafaForm" 
+			path="/rptMovimientosDiarios"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="rpt.multiva.movimientosDiarios" 	redirect="false" />
+			<forward name="FALLA" 	path="rpt.multiva.movimientosDiarios" 	redirect="false" />
+		</action>
+		
+		<!-- Reporte Multiva Liquidaciones Anticipadas -->
+		<action
+			name="frmRptMultivaVencidos" attribute="siafaForm" 
+			path="/rptMultivaVencidos"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="rpt.multiva.vencidos" 	redirect="false" />
+			<forward name="FALLA" 	path="rpt.multiva.vencidos" 	redirect="false" />
+		</action>
+		
+		
+		
+		
+		<!-- Rep Cobranza -->
+		<action
+			name="frmRptCobranza" attribute="siafaForm" 
+			path="/ReporteCobranza"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="reportes.conta.Cobranza" 	redirect="false" />
+			<forward name="FALLA" 	path="reportes.conta.Cobranza" 	redirect="false" />
+		</action>
+		
+		<!-- Rep Dispercion Cobranza -->
+		<action
+			name="rptDispercionCobranzaForm" attribute="siafaForm" 
+			path="/rptDispersionCobranza"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="reportes.dispercionCobranza" 	redirect="false" />
+			<forward name="FALLA" 	path="reportes.dispercionCobranza" 	redirect="false" />
+		</action>
+		
+		
+		
+		<action			
+			path="/RptAccCobraXLS"
+			scope="request"
+			parameter="op"	
+			name="frmCobranzaReporte"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="exito" path="/cobranza/reportes/reporteAccionesCobranza.jsp"/>
+		</action>
+	    
+	    <action
+			name="frmProcesosContables"
+			path="/GeneraContablesXLS"
+			scope="request"
+		
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>
+		
+		<action
+			attribute="frmBase"	
+			path="/EstadoCuenta"
+			scope="request"
+			name="frmBase"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>
+	   
+	    <action
+			attribute="frmBase"
+			path="/StatCobranzaDataXLS"
+			scope="request"
+			name="frmBase"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+					
+	    </action>
+	      <action			
+			path="/CobranzaDataXLS"
+			scope="request"
+			parameter="op"	
+			name="frmCobranzaReporte"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="exito" path="/cobranza/reportes/reporteCartera.jsp"  />
+	    </action>
+	    <action
+			attribute="frmBase"
+			path="/StatCobranzaXLS"
+			scope="request"
+			name="frmBase"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		</action>	    
+	    <action
+			attribute="frmBase"
+			path="/CobranzaXLS"
+			scope="request"
+			name="frmBase"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+		</action>
+		
+		<action
+			path="/MuestraCalculoCat"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmCalculaCat"
+			attribute="frmCalculaCat"
+			input="/normatividad/muestraCalculaCAT.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+			<forward name="EXITO"  path="/normatividad/muestraCalculaCAT.jsp" />
+			<forward name="REPORTE" path="/normatividad/muestraCalculaCAT.jsp"  />
+	    </action>
+
+		<action 
+			name="frmRptFinanzas" attribute="siafaForm"
+			path="/finanzas/rptGravadosExentos"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false" >
+			<forward name="EXITO" path ="rpt.gravadosExentos" redirect="false"/>
+			<forward name="FALLA" path ="rpt.gravadosExentos" redirect="false"/>			
+		</action>
+		
+		<action 
+			name="frmRptCatFinanciero" 
+			attribute="siafaForm"
+			path="/RptCatFinancieroAction"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false" >
+			<forward name="EXITO" path ="rpt.catFinanciado" redirect="false"/>
+			<forward name="FALLA" path ="rpt.catFinanciado" redirect="false"/>			
+		</action>
+		
+		<action 
+			name="frmRptFinanzas" attribute="siafaForm"
+			path="/finanzas/rptFee"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false" >
+			<forward name="EXITO" path ="rpt.fee" redirect="false"/>
+			<forward name="FALLA" path ="rpt.fee" redirect="false"/>			
+		</action>
+		
+		<!-- Calificacion de Cartera Base  -->
+	    <action path="/CalificacionCarteraBase"
+			name="frmCalificacionCarteraBase" 
+			attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="rpt.califCartera" redirect="false" />
+				<forward name="FALLA" path="rpt.califCartera" redirect="false" />
+		</action>
+		
+		
+				
+	    <!-- Configuracion Reportes Formato Pago -->
+	    <action path="/reportes/formatopago/ReporteTiemposRevision"
+			name="rptTiemposRevisionForm" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.tiempos.revision" redirect="false" />
+				<forward name="FALLA" path="reportes.tiempos.revision" redirect="false" />
+		</action>
+
+	    <action path="/reportes/formatopago/ReporteRechazos"
+			name="rptRechazosForm" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.rechazos" redirect="false" />
+				<forward name="FALLA" path="reportes.rechazos" redirect="false" />
+		</action>
+		
+	    <action path="/reportes/formatopago/ReporteCierreOperaciones"
+			name="rptCierreOperacionesForm" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="/reportes/formatopago/reporteCierreOperaciones.jsp" redirect="false" />
+				<forward name="FALLA" path="/reportes/formatopago/reporteCierreOperaciones.jsp" redirect="false" />
+		</action>
+		
+		<action path="/reportes/riesgos/ReporteListasNegrasAction"
+			name="frmReporteListasNegras" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.listasNegras" redirect="false" />
+				<forward name="FALLA" path="reportes.listasNegras" redirect="false" />
+		</action>
+		
+		<!-- Reporte Días de Atraso -->
+	    <action path="/reportes/riesgos/ReporteDiasDeAtraso"
+			name="rptDiasDeAtrasoForm" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.diasAtraso" redirect="false" />
+				<forward name="FALLA" path="reportes.diasAtraso" redirect="false" />
+		</action>
+		
+		<!-- Reporte Avales -->
+	    <action path="/reportes/credito/ReporteAvales"
+			name="rptAvalesForm" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.avales" redirect="false" />
+				<forward name="FALLA" path="reportes.avales" redirect="false" />
+		</action>		
+
+	    <action path="/reportes/cobranza/ReporteProductividad"
+			name="rptProductividadForm" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="/reportes/cobranza/reporteProductividad.jsp" redirect="false" />
+				<forward name="FALLA" path="/reportes/cobranza/reporteProductividad.jsp" redirect="false" />
+		</action>
+
+	    <action path="/reportes/cobranza/ReporteProductividadIndicadores"
+			name="rptProductividadIndicadoresForm" attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="/reportes/cobranza/reporteProductividadIndicadores.jsp" redirect="false" />
+				<forward name="FALLA" path="/reportes/cobranza/reporteProductividadIndicadores.jsp" redirect="false" />
+		</action>
+
+	   
+		
+		
+	
+		
+		<action
+			name="reporteLocalizadoresForm" attribute="siafaForm" 
+			path="/ReporteLocalizadores"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="/mdoProcesos/reportes/ReporteLocalizadores.jsp" 	redirect="false" />
+			<forward name="FALLA" 	path="/mdoProcesos/reportes/ReporteLocalizadores.jsp" 	redirect="false" />
+		</action>
+		
+		<action
+			name="reporteServicioAsistenciaForm" attribute="siafaForm" 
+			path="/ReporteServicioAsistencia"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="/mdoProcesos/reportes/rptServicioAsistencia.jsp" 	redirect="false" />
+			<forward name="FALLA" 	path="/mdoProcesos/reportes/rptServicioAsistencia.jsp" 	redirect="false" />
+		</action>		
+		
+		<action
+			name="frmRepuve" attribute="siafaForm" 
+			path="/regulatorios/repuve"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" 	path="/regulatorios/repuve/reporteRepuve.jsp" 	redirect="false" />
+		</action>
+		
+		
+		<action 
+			name="frmRptFeeCibanco" attribute="siafaForm"
+			path="/finanzas/rptFeeCibanco"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false" >
+			<forward name="EXITO" path ="rpt.feeCibanco" redirect="false"/>
+			<forward name="FALLA" path ="rpt.feeCibanco" redirect="false"/>			
+		</action>	 	  
+		
+		<action 
+			name="rfmRptInteresesDiferidos" attribute="siafaForm"
+			path="/RptInteresesDiferidosAction"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false" >
+			<forward name="EXITO" path ="/reportes/finanzas/rptInteresesDiferidos.jsp" redirect="false"/>
+			<forward name="FALLA" path ="/reportes/finanzas/rptInteresesDiferidos.jsp" redirect="false"/>			
+		</action>	 	
+		
+		<action 
+			name="frmCuentasVencidoImpagado" attribute="siafaForm"
+			path="/finanzas/rptCuentasVencidoImp"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false" >
+			<forward name="EXITO" path ="rpt.cuentasVencido" redirect="false"/>
+			<forward name="FALLA" path ="rpt.cuentasVencido" redirect="false"/>			
+		</action>	
+
+		<action 
+			name="frmMoratorios" attribute="siafaForm"
+			path="/finanzas/rptMoratorios"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false" >
+			<forward name="EXITO" path ="rpt.moratorios" redirect="false"/>
+			<forward name="FALLA" path ="rpt.moratorios" redirect="false"/>			
+		</action>
+		
+		<action 
+			name="frmFah" attribute="siafaForm"
+			path="/finanzas/fah"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false" >
+			<forward name="EXITO" path ="rpt.fah" redirect="false"/>
+			<forward name="FALLA" path ="rpt.fah" redirect="false"/>			
+		</action>
+
+		
+		<action 
+			name="frmCapacidadPredictivaScore" attribute="siafaForm"
+			path="/ReporteCapacidadPredictivaScore"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false" >
+			<forward name="EXITO" path ="rpt.capacidadPredictivaScore" redirect="false"/>
+			<forward name="FALLA" path ="rpt.capacidadPredictivaScore" redirect="false"/>			
+		</action>
+
+		<action 
+			name="frmCatalogoUnicoProductos" attribute="siafaForm"
+			path="/ReporteCatalogoUnicoProductos"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false" >
+			<forward name="EXITO" path ="rpt.catalogoUnicoProductos" redirect="false"/>
+			<forward name="FALLA" path ="rpt.catalogoUnicoProductos" redirect="false"/>			
+		</action>
+
+		<!-- Reporte Screening -->
+	    <action path="/reportes/pld/ReporteScreening"
+			name="rptScreeningForm" 
+			attribute="siafaForm"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.screening" redirect="false" />
+				<forward name="FALLA" path="reportes.screening" redirect="false" />
+		</action>
+		<action 
+		 	path="/rptSiafa/credito/ReporteExcepciones"
+			name="frmReporteExcepciones" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.credito.excepciones" redirect="false" />
+				<forward name="FALLA" path="reportes.credito.excepciones" redirect="false" />
+		</action>
+
+
+		<!-- Rep DetalleConta -->
+		<action
+			name="frmSaldosAfavor" 
+			attribute="siafaForm" 
+			path="/saldosAfavorObservacionAction"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO"  path="/mdoProcesos/reportes/saldosAfavorComentario.jsp" 	redirect="false" />
+			<forward name="FALLA" path="/mdoProcesos/reportes/saldosAfavorComentario.jsp" redirect="false" />
+		</action>
+
+		<action
+			name="frmSaldosAfavor" 
+			attribute="siafaForm" 
+			path="/saldosAfavorAction"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO"  path="reportes.conta.saldosAfavor" 	redirect="false" />
+			<forward name="FALLA" path="reportes.conta.saldosAfavor" redirect="false" />
+		</action>
+
+		<action
+			name="frmSaldosAfavor" 
+			attribute="siafaForm" 
+			path="/saldosAfavorCatalogoAction"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO"  path="/mdoProcesos/reportes/saldosAfavorCatalogo.jsp" 	redirect="false" />
+			<forward name="FALLA" path="/mdoProcesos/reportes/saldosAfavorCatalogo.jsp" redirect="false" />
+		</action>
+
+		<action 
+		 	path="/ReporteOpRiesgoAction"
+			name="frmReporteOpRiesgoAction" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="reportes.credito.riesgos" redirect="false" />
+				<forward name="FALLA" path="reportes.credito.riesgos" redirect="false" />
+		</action>
+
+		<action 
+		 	path="/RptProductividadCredito"
+			name="frmRptProductividadCredito" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="/reportes/credito/RptProductividadCredito.jsp" redirect="false" />
+				<forward name="FALLA" path="/reportes/credito/RptProductividadCredito.jsp" redirect="false" />
+		</action>
+
+
+		<action 
+		 	path="/RptContratosSubPrime"
+			name="frmRptProductividadCredito" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="/reportes/credito/RptContratosSubPrime.jsp" redirect="false" />
+				<forward name="FALLA" path="/reportes/credito/RptContratosSubPrime.jsp" redirect="false" />
+		</action>
+		
+		<action 
+		 	path="/RptSolicitudesSubPrime"
+			name="frmRptProductividadCredito" attribute="siafaForm"
+			scope="request" parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+				<forward name="EXITO" path="/reportes/credito/RptSolicitudesSubPrime.jsp" redirect="false" />
+				<forward name="FALLA" path="/reportes/credito/RptSolicitudesSubPrime.jsp" redirect="false" />
+		</action>
+
+
+	   	</action-mappings>	
+
+	<plug-in  className="org.apache.struts.validator.ValidatorPlugIn">
+		<set-property property="pathnames" value="/WEB-INF/validator-rules.xml,/WEB-INF/validation.xml" />
+	</plug-in>
+</struts-config>

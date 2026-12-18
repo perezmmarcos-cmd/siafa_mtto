@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+<tiles-definitions>
+	
+	
+	
+	<definition  name="prs.cambioEstatus" extends="submenuTemplate">
+		<put name="titulo" value="Cambio Estatus"/>
+		<put name="body" value="/procesos/cambioEstatus.jsp"/>
+	</definition>
+	
+	
+			
+</tiles-definitions>

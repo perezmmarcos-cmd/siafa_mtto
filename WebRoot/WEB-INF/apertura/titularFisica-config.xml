@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" 
+	"http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+<struts-config>
+  <data-sources />
+  
+  <form-beans >
+  
+    <form-bean name="frmDatosGrales" type="finanmadrid.forms.apertura.pfisicas.DatosGeneralesTitularForm" />
+    <form-bean name="frmDatosGralesCliente" type="finanmadrid.forms.apertura.pfisicas.DatosGeneralesClienteForm" />
+    <form-bean name="frmInfLaboral" type="finanmadrid.forms.apertura.pfisicas.InfLaboralForm" />
+    <form-bean name="frmInfEconomica" type="finanmadrid.forms.apertura.pfisicas.InfEconomicaForm" />
+    <form-bean name="frmRefPersonales" type="finanmadrid.forms.apertura.pfisicas.RefPersonalesForm" />
+    <form-bean name="frmDatosConyuge" type="finanmadrid.forms.apertura.pfisicas.DatosConyugeForm" />
+    <form-bean name="frmDocumentos" type="finanmadrid.forms.apertura.documentos.DocumentosForm" />
+    <form-bean name="frmSeguroVida" type="finanmadrid.forms.apertura.pfisicas.SeguroVidaForm" />
+    <form-bean name="frmCuestionarioBuro" type="finanmadrid.forms.apertura.pfisicas.CuestionarioBuroForm" />
+    <form-bean name="frmRefPersonalesEdicion" type="finanmadrid.forms.apertura.pfisicas.RefPersonalesEdicionForm" />
+    <form-bean name="frmSeguroVidaEdicion" type="finanmadrid.forms.apertura.pfisicas.SeguroVidaEdicionForm" />
+    <form-bean name="frmDocumentosEditar" type="finanmadrid.forms.apertura.documentos.DocumentosEditarForm" />
+  </form-beans>  
+  
+  <action-mappings >
+  
+    <action
+      attribute="siafaForm"
+      name="frmDatosGralesCliente" path="/DatosGenerales"
+      scope="request" type="org.springframework.web.struts.DelegatingActionProxy"
+      validate="false">
+      <forward name="EXITO" path="datosGrales.TitFisico" />
+      <forward name="FALLA" path="datosGrales.TitFisico" />
+    </action>
+    
+    <action
+      attribute="frmInfLaboral" name="frmInfLaboral"
+      input="/apertura/PFisicas/infLaboral.jsp"
+      path="/InfLaboral"
+      scope="request" type="org.springframework.web.struts.DelegatingActionProxy"
+      validate="false">
+      <forward name="EXITO" path="/apertura/PFisicas/infLaboral.jsp" />
+      <forward name="FALLA" path="/apertura/PFisicas/infLaboral.jsp" />
+    </action>
+    
+    <action
+      attribute="frmInfEconomica" name="frmInfEconomica"
+      input="/apertura/PFisicas/infEconomica.jsp"
+       path="/InfEconomica"
+      scope="request" type="org.springframework.web.struts.DelegatingActionProxy"
+      validate="false">
+      <forward name="EXITO" path="/apertura/PFisicas/infEconomica.jsp" />
+      <forward name="FALLA" path="/apertura/PFisicas/infEconomica.jsp" />
+    </action>
+    
+    <action
+      attribute="frmRefPersonales" 
+      path="/RefPersonales"
+      input="/apertura/PFisicas/refPersonales.jsp"
+      name="frmRefPersonales"
+      scope="request"
+      type="org.springframework.web.struts.DelegatingActionProxy"
+      validate="false">
+      <forward name="EXITO" path="/apertura/PFisicas/refPersonales.jsp" />
+      <forward name="FALLA" path="/apertura/PFisicas/refPersonales.jsp" />
+    </action>
+    <action
+      attribute="frmRefPersonalesEdicion" 
+      path="/RefPersonalesEdicion"
+      input="/apertura/PFisicas/refPersonalesEdicion.jsp"
+      name="frmRefPersonalesEdicion"
+      scope="request"
+      type="org.springframework.web.struts.DelegatingActionProxy"
+      validate="false">
+      <forward name="EXITO" path="/apertura/PFisicas/refPersonalesEdicion.jsp" />
+      <forward name="FALLA" path="/apertura/PFisicas/refPersonalesEdicion.jsp" />
+    </action>
+    <action
+      attribute="frmDatosConyuge" path="/DatosConyuge"
+      input="/apertura/PFisicas/datosConyuge.jsp" name="frmDatosConyuge"
+      scope="request"
+      type="org.springframework.web.struts.DelegatingActionProxy"
+      validate="false">
+      <forward name="EXITO" path="/apertura/PFisicas/datosConyuge.jsp" />
+      <forward name="FALLA" path="/apertura/PFisicas/datosConyuge.jsp" />
+    </action>    
+
+    <action
+      attribute="frmDocumentos" name="frmDocumentos"
+      input="/apertura/documentos.jsp" path="/Documentos"
+      scope="request"
+      type="org.springframework.web.struts.DelegatingActionProxy"
+      validate="false">
+      <forward name="EXITO" path="/apertura/documentos.jsp" />
+      <forward name="FALLA" path="/apertura/documentos.jsp" />
+    </action>    
+
+    <action
+      attribute="frmDocumentosEditar" 
+      name="frmDocumentosEditar"
+      input="/apertura/documentosEditar.jsp" 
+      path="/DocumentosEditarAction"
+      scope="request"
+      type="org.springframework.web.struts.DelegatingActionProxy"
+      validate="false">
+      <forward name="EXITO" path="/apertura/documentosEditar.jsp" />
+      <forward name="FALLA" path="/apertura/documentosEditar.jsp" />
+    </action>  
+    
+    <action
+      attribute="frmSeguroVida" name="frmSeguroVida"
+      input="/apertura/PFisicas/seguroVida.jsp"
+      path="/SeguroVida"
+      scope="request"
+      type="finanmadrid.actions.apertura.pfisicas.SeguroVidaAction"
+      validate="false">
+      <forward name="EXITO" path="/apertura/PFisicas/seguroVida.jsp" />
+      <forward name="FALLA" path="/apertura/PFisicas/seguroVida.jsp" />
+    </action>
+    <action
+      attribute="frmSeguroVidaEdicion" name="frmSeguroVidaEdicion"
+      input="/apertura/PFisicas/seguroVidaEdicion.jsp"
+      path="/SeguroVidaEdicionAction"
+      scope="request"
+      type="org.springframework.web.struts.DelegatingActionProxy"
+      validate="false">
+      <forward name="EXITO" path="/apertura/PFisicas/seguroVidaEdicion.jsp" />
+      <forward name="FALLA" path="/apertura/PFisicas/seguroVidaEdicion.jsp" />
+    </action>
+    <action
+      attribute="frmCuestionarioBuro" name="frmCuestionarioBuro"
+      input="/apertura/PFisicas/cuestionarioBuro.jsp"
+      path="/CuestionarioBuro"
+      scope="request"
+      type="finanmadrid.actions.apertura.pfisicas.CuestionarioBuroAction"
+      validate="false">
+      <forward name="EXITO" path="/apertura/PFisicas/cuestionarioBuro.jsp" />
+      <forward name="FALLA" path="/apertura/PFisicas/cuestionarioBuro.jsp" />
+      <forward name="AUTENTICA" path="/AutenticaBuro.do" />
+      <forward name="DOCUMENTO" path="/SolicitudBuroFisicaPDF" />
+    </action>
+    
+    <action
+      path="/SolicitudBuroFax"
+      scope="request"
+      type="finanmadrid.actions.apertura.pdf.SolicitudBuroFaxAction"
+      validate="false">
+      <forward name="EXITO" path="/SolicitudBuroFaxPDF" />
+    </action>
+    <action
+      path="/SolicitudBuroFisica"
+      scope="request"
+      type="finanmadrid.actions.apertura.pdf.SolicitudBuroFaxAction"
+      validate="false">
+      <forward name="EXITO" path="/SolicitudBuroFisicaPDF" />
+    </action>    
+  </action-mappings>
+</struts-config>
+

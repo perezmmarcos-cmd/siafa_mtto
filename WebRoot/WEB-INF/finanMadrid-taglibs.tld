@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!DOCTYPE taglib PUBLIC "-//Sun Microsystems, Inc.//DTD JSP Tag Library 1.2//EN"
+	"http://java.sun.com/j2ee/dtds/web-jsptaglibrary_1_2.dtd">
+
+<taglib>
+	<tlib-version>1.0</tlib-version>
+	<jsp-version>1.0</jsp-version>
+	<short-name>FINANMADRID Taglib</short-name>
+	<uri>finanmadrid-taglib</uri>
+	<description>Taglib del Sistema FINAN MADRID</description>
+
+
+    <tag>
+		<name>formateaFechaMoneda</name>
+		<tag-class>hildebrando.framework.ui.tags.FormatTag</tag-class>
+		<body-content>JSP</body-content>
+		<description> Este tag se emplea para asignar formato
+                   a una cadena de texto convirtiendola en una fecha valida,
+                   un valor decimal o un valor monetario. El atributo de formato
+                   se define para conseguir un formato especifico mientras el
+                   cuerpo de la etiqueta se formatea de acuerdo a el
+		</description>
+		<attribute>
+			<name>format</name>
+			<required>yes</required>
+		</attribute>
+	</tag>
+</taglib>
+

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.CobradorNombre">
+
+		<id name="idCobrador" type="java.lang.Long">
+			<column name="ID_COBRADOR" precision="8" scale="0" />
+		</id>
+
+		<property name="nombreCompleto" type="java.lang.String">
+			<column name="NOMBRE" length="150" />
+		</property>
+	</class>
+
+</hibernate-mapping>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Pictures>
+	<Parameters>
+		<tilt>-60</tilt> 
+		<radius>280</radius> 
+		<startx1>400</startx1> 
+		<starty>200</starty>
+		<perspective>9000</perspective> 
+		<picturesalpha>100</picturesalpha> 
+		<picturescale>60</picturescale> 
+		<picturesborder>0x325087</picturesborder> 
+		<background>media/images/ImgHome.jpg</background> 
+		<backgroundscale>true</backgroundscale> 
+		<backgroundalpha>10</backgroundalpha> 
+		<backgroundcolor>0xFFFFFF</backgroundcolor> 
+		<descriptionfont>Arial</descriptionfont>
+		<descriptionfontsize>15</descriptionfontsize>
+		<descriptionfontbold>False</descriptionfontbold>
+		<descriptionfontcolor>0x000000</descriptionfontcolor>
+		<descriptionvoffset>320</descriptionvoffset> 
+	</Parameters>		
+		<pictureNode>
+			<jpegURL>/FondoVacioRojo.jpg</jpegURL>
+			<linkURL>http://www.finanmadrid.com.mx</linkURL>
+			<windowtarget>_top</windowtarget>
+			<description>CATALOGOS huy huy huy</description>
+			<texto>Text</texto>
+		</pictureNode>  
+</Pictures>

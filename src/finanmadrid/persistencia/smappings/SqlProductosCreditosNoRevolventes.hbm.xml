@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlProductosCreditosNoRevolventes" table="fmatf_t_productos_cnr" schema="DFM_FINANALPHA">
+
+		<id name="idProdCnr" column="id_prod_cnr" type="java.lang.Integer"/>	
+		
+		<property name="fechaInicioOferta" column="fecha_inicio_oferta" type="java.lang.String"/>
+		<property name="cveInstitucion" column="cve_institucion" type="java.lang.String"/>
+		<property name="idProducto" column="id_producto" type="java.lang.String"/>
+		<property name="idSubProducto" column="id_sub_producto" type="java.lang.String"/>
+		<property name="productoAccesorio" column="producto_accesorio" type="java.lang.Integer"/>
+		<property name="destino" column="destino" type="java.lang.Integer"/>
+		<property name="numeroReca" column="numero_reca" type="java.lang.String"/>
+		<property name="compraCartera" column="compra_cartera" type="java.lang.Integer"/>
+		<property name="arrendamiento" column="arrendamiento" type="java.lang.Integer"/>
+		<property name="redisponibilidad" column="redisponibilidad" type="java.lang.Integer"/>
+		<property name="garantia" column="garantia" type="java.lang.Integer"/>
+		<property name="mediosDisposicion" column="medios_disposicion" type="java.lang.Integer"/>
+		<property name="fiscal" column="fiscal" type="java.lang.Integer"/>
+		<property name="tipoBien" column="tipo_bien" type="java.lang.Integer"/>
+		<property name="antiguedadBien" column="antiguedad_bien" type="java.lang.Integer"/>
+		<property name="fechaCat" column="fecha_cat" type="java.lang.String"/>
+		<property name="cat" column="cat" type="java.lang.Double"/>
+		<property name="tipoTasa" column="tipo_tasa" type="java.lang.Integer"/>
+		<property name="referenciaTasa" column="referencia_tasa" type="java.lang.Integer"/>
+		<property name="formaAplicar" column="forma_aplicar" type="java.lang.Integer"/>
+		<property name="clasificacion" column="clasificacion" type="java.lang.Integer"/>
+
+	</class>
+</hibernate-mapping>		

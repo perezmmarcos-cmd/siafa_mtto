@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.ReporteCifrasConta" mutable="false">
+		<composite-id name="id" class="finanmadrid.persistencia.pojo.reportes.RptCifrasContaId">
+			<key-property name="numeroContrato" type="java.lang.Long">
+				<column name="contrato" precision="6" scale="0" />
+			</key-property>
+			<key-property  name="fechaActivacion" type="java.lang.String">
+	            <column name="fecha_activacion" precision="6" scale="0" />
+	        </key-property>
+	        <key-property name="descripcion" type="java.lang.String">
+				<column name="descripcion" precision="6" scale="0" />
+			</key-property>
+        </composite-id>
+		<property name="provInteres" type="java.lang.Double">
+			<column name="prov_interes" precision="6" scale="0" />
+		</property>
+		<property name="capital" type="java.lang.String">
+			<column name="capital" precision="6" scale="0"></column>
+		</property>
+		<property name="interes" type="java.lang.Double">
+			<column name="interes" precision="6" scale="0" />
+		</property>
+		<property name="iva" type="java.lang.Double">
+			<column name="iva" precision="6" scale="0" />
+		</property>
+		<property name="c24030806" type="java.lang.Double">
+			<column name="c_24030806" precision="6" scale="0" />
+		</property>
+		<property name="c51420000" type="java.lang.Double">
+			<column name="c_51420000" precision="6" scale="0" />
+		</property>
+	</class>
+</hibernate-mapping>

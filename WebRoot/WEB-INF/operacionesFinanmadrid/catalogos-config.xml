@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>	
+		<form-bean name="frmCatUnidadesForm" 
+			type="finanmadrid.forms.catalogos.CatUnidadesForm"/>
+		<form-bean name="frmCatMarcasForm" 
+			type="finanmadrid.forms.catalogos.CatMarcasForm"/>
+    </form-beans>
+	    
+	<action-mappings>
+		<action attribute="frmCatMarcasForm"
+			name="frmCatMarcasForm"
+			scope="request" path="/catalogos/catMarcas"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/catalogos/CatMarcas.jsp" />
+			<forward name="INICIO" path="/catalogos/catMarcas.do?op=Inicio" />
+			<forward name="FALLA" path="/catalogos/CatMarcas.jsp" />
+		</action>				
+		<action attribute="frmCatUnidadesForm"
+			name="frmCatUnidadesForm"
+			scope="request" path="/catalogos/catUnidades"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/catalogos/CatUnidades.jsp" />
+			<forward name="FALLA" path="/catalogos/CatUnidades.jsp" />
+		</action>
+		
+
+	</action-mappings>
+</struts-config>

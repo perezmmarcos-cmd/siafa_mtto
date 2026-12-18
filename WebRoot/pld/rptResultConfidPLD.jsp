@@ -1,0 +1,251 @@
+<%@ taglib uri="/WEB-INF/struts-html.tld" prefix="html"%>
+<%@ taglib uri="/WEB-INF/struts-bean.tld" prefix="bean"%>
+<%@ taglib uri="/WEB-INF/struts-logic.tld" prefix="logic"%>
+<%@ taglib uri="http://displaytag.sf.net" prefix="display"%>
+<%@ taglib uri="/WEB-INF/struts-nested.tld" prefix="nested"%>
+<%@ taglib uri="/WEB-INF/struts-tiles.tld" prefix="tiles"%>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ page import="finanmadrid.comun.dominio.Mensajes"%>
+<%@ page contentType="text/html; charset=iso-8859-1" language="java"%>
+<%@ taglib uri="/WEB-INF/boton.tld" prefix="botonTag"%>
+
+<script type='text/javascript' src='<%=request.getContextPath()%>/dwr/interface/cobranza.js'></script>
+<script type='text/javascript' src='<%=request.getContextPath()%>/dwr/engine.js'></script>
+<script type='text/javascript' src='<%=request.getContextPath()%>/dwr/util.js'></script>
+
+<%
+	response.setHeader("Cache-Control","no-cache");
+	response.setHeader("Cache-Control","no-store");
+	response.setHeader("Pragma","no-cache"); 
+	response.setDateHeader ("Expires", 0);
+%>
+<html:html>
+<head>
+<title><bean:message key="general.titulo"/></title>
+
+<link href="<%=request.getContextPath()%>/media/css/EstiloFM.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="<%=request.getContextPath()%>/ext-3.2.1/adapter/ext/ext-base.js"></script>
+<link rel="stylesheet" type="text/css" href="<%=request.getContextPath()%>/ext-3.2.1/resources/css/ext-all.css" /> 
+<script type="text/javascript" src="<%=request.getContextPath()%>/ext-3.2.1/ext-all.js"></script>
+<script type="text/javascript" src="<%=request.getContextPath()%>/ext-3.2.1/ext-all-debug.js"></script>
+<script type="text/javascript" src="<%=request.getContextPath()%>/ext-3.2.1/ux/grid.js"></script>
+<script type="text/javascript" src="<%=request.getContextPath()%>/ext-3.2.1/ux/RowEditor.js"></script>
+<script type="text/javascript" src="<%=request.getContextPath()%>/ext-3.2.1/ux/PagingStore.js"></script>
+<script type="text/javascript" src="<%=request.getContextPath()%>/ext-3.2.1/ux/utilerias.js"></script>
+<script type="text/javascript" src="<%=request.getContextPath()%>/ext-3.2.1/src/util/Format.js"></script>
+<script type="text/javascript" src="<%=request.getContextPath()%>/ext-3.2.1/src/util/Date.js"></script>
+<script language="javascript" src="<%=request.getContextPath()%>/scripts/util.js"></script>
+</head>
+<script type="text/javascript">
+
+	function jsVerificarF5(){
+		var tecla=window.event.keyCode;
+		if (tecla==116) {
+			event.keyCode=0;
+			event.returnValue=false;
+		}
+	}
+
+	function jsGuardarDictamen(){
+		if(frmRptResultConfid.comboEstatus.options[0].selected){
+			alert("Elejir Dictamen");
+			return false;
+		}else{
+			document.getElementById("idBitacoraConf").value;
+			document.getElementById("comboEstatus").value;
+			document.getElementById("op").value="guardarDictamen";
+			mostrarMascara();
+			document.forms[0].submit();
+		}
+	}
+	
+	
+</script>
+<body onLoad="iniciaMascara();" onKeyDown="javascript:jsVerificarF5()">
+	<botonTag:maskDiv/>
+	<div id="divBody">
+<html:form method="POST" action="/RptResultConfid">
+	  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+	    <tr>
+	      <td>
+	        <table width="100%" height="30" border="0" cellspacing="0" cellpadding="0">
+			<logic:messagesPresent>
+				<html:messages id="error"><tr><td class="Estilo3"><bean:write name="error" /></td></tr></html:messages>
+			</logic:messagesPresent>
+			<html:messages id="msg" message="true">
+				<tr class="datos"><td><bean:write name="msg"/></td></tr>
+			</html:messages>
+	        </table>
+	      </td>
+	    </tr>
+	   </table>
+
+
+	<table align="center" width="80%" cellspacing="0" cellpadding="0" >
+		<tr>
+			<td align="center" class="SubTit" colspan="2">
+				Reporte Anónimo de Operaciónes Inusuales y/o Preocupantes
+			</td>
+		</tr>
+		
+		<tr class="pestana" align="center">
+			<td>
+				<table width="90%">
+					<tr>
+						<td align="left">
+							<table width="90%" >
+								<tr>
+										</br>
+								<td>
+										<table align="left" >
+											<tr>
+													<td class="datos" align="left" width="">
+														Tipo de Reporte :       
+														<span class="Estilo3">*</span>
+													</td>
+													<td align="left" width="">
+													<nested:text name="frmRptResultConfid" property="tipoReporteTxt" styleId="tipoReporteTxt" styleClass="input-upper" size="30" maxlength="30" onkeypress="return keyPressStr2(0)" />
+													</td>
+													<td align="left" width="">
+														<nested:text name="frmRptResultConfid" property="inusualPreocupante" styleId="inusualPreocupante" styleClass="input-upper" size="70" maxlength="70" onkeypress="return keyPressStr2(0)" />
+													</td>
+											</tr>
+										</table>
+								</td>
+								</tr>
+								
+								
+								<tr>
+								<td>
+										<table align="left" >
+											<tr>
+													<td class="datos" align="left" width="">
+														Num. de Contrato :
+													</td>
+													<td align="left" width="">
+	          												<nested:text name="frmRptResultConfid" property="numeroContrato" 
+	          												styleId="numeroContrato" 
+	          												styleClass="input-upper" size="15" maxlength="15" 
+	          												onkeypress="return KeyPressNum(0,0,this)"
+	          												onblur="jsObtenerNombreContrato();trimEspacios(this);"/>
+													</td>
+													<td class="datos" align="left" width="">
+														Solicitud :
+													</td>
+													<td align="left" width="">
+	          												<nested:text name="frmRptResultConfid" property="idProsOper" styleId="idProsOper" 
+	          												styleClass="input-upper" size="6" maxlength="6" 
+	          												onkeypress="return KeyPressNum(0,0,this)"
+	          												onblur="jsObtenerNombreSolicitud();trimTextBox(this);eliminarDobleEspacio(this);"  />
+													</td>
+													
+											</tr>
+										</table>
+								</td>
+								</tr>
+								<tr>
+								<td>
+										<table align="left" >
+											<tr>
+													<td class="datos" align="left" width="">
+														Nombre de titular :
+													</td>
+													<td align="left" width="">
+	          												<nested:text name="frmRptResultConfid" property="nombreTitular" styleId="nombreTitular" styleClass="input-upper" size="50" maxlength="50" onkeypress="return keyPressStr2(0)" onblur="trimTextBox(this);eliminarDobleEspacio(this);" />
+													</td>
+											</tr>
+										</table>
+								</td>
+								</tr>
+
+								<tr>
+								<td>
+										<table align="left" >
+											<tr>
+													<td class="datos" align="left" width="">
+														Inusualidad Principal Detectada :
+														<span class="Estilo3">*</span>
+													</td>
+													<td align="left" width="">
+														<nested:text name="frmRptResultConfid" property="inusualidadPrincipalTxt" styleId="inusualidadPrincipalTxt" styleClass="input-upper" size="50" maxlength="50" onkeypress="return keyPressStr2(0)" />
+													</td>
+										</table>
+								</td>
+								</tr>
+								
+								<tr>
+								<td> 
+										<table align="left" width="">
+											<tr>
+													<td class="datos" align="left" >
+														Descripción :
+														<span class="Estilo3">*</span>
+													</td>
+													
+													<td align="left" width="">
+	          												<nested:textarea name="frmRptResultConfid" property="descripcion"  styleId="descripcion"  cols="100" rows="8" styleClass="datosTxtEntrada" onkeypress="keyPressStr2(1);"/>
+													</td>
+													
+											</tr>	
+										</table>
+								</td>
+								</tr>
+								
+								<tr>
+									<td align="center" class="SubTit" colspan="2">
+										Dictamen
+									</td>
+								</tr>
+														
+								
+								
+								<tr>
+								<td>
+										<table align="left" >
+											<tr>
+													<td class="datos" align="left" width="">
+														Dictamen :       
+													</td>
+													<td class="datos" align="left" width="">
+														<nested:textarea name="frmRptResultConfid" property="dictamenResultTxt"  styleId="dictamenResultTxt"  cols="50" rows="7"/>
+													</td>
+													<td class="datos" align="left" width="">
+														Estatus :       
+													</td>
+													<td align="left" width="">
+													<html:select property="comboEstatus" > 
+													<html:option value="---- Selecionar ----"></html:option>
+														<html:optionsCollection property="estatusList" label="descripcion" value="clave"  />
+													</html:select>
+													</td>
+											
+													<td align="left" width="10%">
+	          											<html:button property="guardar" value="Guardar" styleClass="boton"  onclick="jsGuardarDictamen();"/>
+													</td>
+
+											</tr>
+											<tr>
+											   <td class="LabelRed">
+													<bean:write name="frmRptResultConfid" property="mensajeReporte"/>
+											   </td>  
+											</tr>
+										</table>
+								</td>
+								</tr>
+								
+								
+							</table>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+	
+	<nested:hidden name="frmRptResultConfid" property="op" styleId="op" />
+	<nested:hidden name="frmRptResultConfid" property="idBitacoraConf" styleId="idBitacoraConf" />
+	
+</html:form>
+</div>
+</body>
+</html:html>

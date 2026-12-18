@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop 
+			http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx 
+           	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+    <!-- OBJETOS CAPA BUSINESS (MANEJADORES) -->	
+	<bean name="consultaDetalleOperacionManejador" parent="siafaManejador" class="finanmadrid.dominio.consultas.ConsultaDetalleOperacionManejador">
+		<property name="filterService" ref="filterService"/>	
+		<property name="lectorExcelPanelSolar"   ref="lectorExcel" />
+		<property name="archivosManejador" ref="archivosManejador" />
+		<property name="aperturaConsultaManejador" ref="aperturaConsultaManejador" />
+		<property name="lectorExcelPanelSolarMorales"   ref="lectorExcel" />
+		<property name="lectorExcelLdAutoMorales"   ref="lectorExcel" />
+		<property name="lectorExcelLdAutoFisicas"   ref="lectorExcel" />
+		<property name="lectorExcelLdCpersoFisicas"   ref="lectorExcel" />
+	</bean>
+	
+	<bean name="consultaRenovacionesSegurosManejador" parent="siafaManejador" class="finanmadrid.dominio.consultas.ConsultaRenovacionesSegurosManejador" lazy-init="true">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="campaniasManejador" parent="siafaManejador" class="finanmadrid.dominio.seguros.CampaniasManejador" lazy-init="true"> 
+		<property name="filterService" ref="filterService"/>
+		<property name="catalogosService" ref="catalogosService" />	
+	</bean>	
+
+	<bean name="expedientesManejador" parent="siafaManejador" class="finanmadrid.dominio.expedientes.ExpedientesManejador">
+		<property name="serverClientLocator" ref="serverClientLocator"/>	
+		<property name="documentosWsManejador" ref="documentosWsManejador"/>	
+	</bean>
+
+	<bean id="eliminaExpedientesCron" parent="siafaManejador" class="finanmadrid.crones.EliminaExpedientesCron">
+		<property name="expedientesManejador" ref="expedientesManejador"/>
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="validacionExpedienteManejador" parent="siafaManejador" class="finanmadrid.dominio.expedientes.ValidacionExpedienteManejador">
+		<property name="filterService" ref="filterService"/>	
+		<property name="expedientesManejador" ref="expedientesManejador"/>
+	</bean>
+	
+	<bean name="expedientesBitActividadManejador" class="finanmadrid.dominio.expedientes.ExpedientesBitActividadManejador" parent="siafaManejador">
+	</bean>	
+	
+	<bean name="seguimientoOperaManejador" parent="siafaManejador" class="finanmadrid.dominio.catalogos.SeguimientoOperaManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="lectorExcel" ref="lectorExcel" />
+		<property name="archivosManejador" ref="archivosManejador"/>	
+	</bean>
+	
+		
+	<bean name="reversoDetalleManejador" parent="siafaManejador" class="finanmadrid.dominio.consultas.ReversoDetalleManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="bitacoraAmortizacionesManejador" ref="bitacoraAmortizacionesManejador" />
+		<property name="accesoriosFinanManejador" ref="accesoriosFinanManejador" />
+		<property name="impuestosManejador" ref="impuestosManejador" />
+		<property name="cotizacionesManejador" ref="cotizacionesManejador" />
+		<property name="consultasAmortizacionesManejador" ref="consultasAmortizacionesManejador" />
+		<property name="amortizacionManejador" ref="amortizacionManejador" />
+		<property name="amortizacionDetalleManejador" ref="amortizacionDetalleManejador" />
+	    <property name="amortizacionProporcionesManejador" ref="amortizacionProporcionesManejador" />
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+		<property name="lectorExcel" ref="lectorExcel" />
+		<property name="archivosManejador" ref="archivosManejador"></property>
+		<property name="mensualidadManejador" ref="mensualidadManejador" />
+	</bean>
+	
+	<bean name="referenciaPagosSTPManejador" parent="siafaManejador" class="finanmadrid.dominio.consultas.ReferenciaPagosSTPManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="reamortizacionDetalleManejador" parent="siafaManejador" class="finanmadrid.dominio.consultas.ReamortizacionDetalleManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="bitacoraAmortizacionesManejador" ref="bitacoraAmortizacionesManejador" />
+		<property name="accesoriosFinanManejador" ref="accesoriosFinanManejador" />
+		<property name="impuestosManejador" ref="impuestosManejador" />
+		<property name="cotizacionesManejador" ref="cotizacionesManejador" />
+		<property name="consultasAmortizacionesManejador" ref="consultasAmortizacionesManejador" />
+		<property name="amortizacionManejador" ref="amortizacionManejador" />
+		<property name="amortizacionDetalleManejador" ref="amortizacionDetalleManejador" />
+	    <property name="amortizacionProporcionesManejador" ref="amortizacionProporcionesManejador" />
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+	</bean>
+	
+	
+	
+</beans>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.reportesCIBanco.SqlBajaware_112_BuroComer" mutable="false">
+
+        <id name="idCli" type="java.lang.String">
+            <column name="IdCli" length="50"/>
+        </id>
+	    
+		<property name="buroFch" type="java.lang.String">
+			<column name="BuroFch" length="50" />
+		</property>
+		
+		<property name="consulta" type="java.lang.String">
+			<column name="Consulta" length="50" />
+		</property>
+		
+		<property name="hit" type="java.lang.String">
+			<column name="Hit" length="50" />
+		</property>
+		
+		<property name="bk12NumCred" type="java.lang.Integer">
+			<column name="BK12_NUM_CRED" length="50" />
+		</property>
+		
+		<property name="bk12Clean" type="java.lang.Integer">
+			<column name="BK12_CLEAN" length="50" />
+		</property>
+		
+		<property name="bk12NumTcAct" type="java.lang.Integer">
+			<column name="BK12_NUM_TC_ACT" length="50" />
+		</property>
+		
+		<property name="nbk12NumCred" type="java.lang.Integer">
+			<column name="NBK12_NUM_CRED" length="50" />
+		</property>
+		
+		<property name="bk12NumExpPaidontime" type="java.lang.Integer">
+			<column name="BK12_NUM_EXP_PAIDONTIME" length="50" />
+		</property>
+		
+		<property name="bk12PctPromt" type="java.lang.Double">
+			<column name="BK12_PCT_PROMT" length="50" />
+		</property>
+		
+		<property name="nbk12PctPromt" type="java.lang.Double">
+			<column name="NBK12_PCT_PROMT" length="50" />
+		</property>
+		
+		<property name="bk12PctSat" type="java.lang.Double">
+			<column name="BK12_PCT_SAT" length="50" />
+		</property>
+		
+		<property name="nbk12PctSat" type="java.lang.Double">
+			<column name="NBK12_PCT_SAT" length="50" />
+		</property>
+		
+		<property name="bk24Pct60PLUS" type="java.lang.Double">
+			<column name="BK24_PCT_60PLUS" length="50" />
+		</property>
+		
+		<property name="nbk24Pct60PLUS" type="java.lang.Double">
+			<column name="NBK24_PCT_60PLUS" length="50" />
+		</property>
+		
+		<property name="nbk12CommPctPlus" type="java.lang.Double">
+			<column name="NBK12_COMM_PCT_PLUS" length="50" />
+		</property>
+		
+		<property name="bk12Pct90PLUS" type="java.lang.Double">
+			<column name="BK12_PCT_90PLUS" length="50" />
+		</property>
+		
+		<property name="bk12DpdProm" type="java.lang.Double">
+			<column name="BK12_DPD_PROM" length="50" />
+		</property>
+		
+		<property name="bk12IndQcra" type="java.lang.Double">
+			<column name="BK12_IND_QCRA" length="50" />
+		</property>
+		
+		<property name="bk12MaxCreditAmt" type="java.lang.Double">
+			<column name="BK12_MAX_CREDIT_AMT" length="50" />
+		</property>
+		
+		<property name="monthsOnFileBanking" type="java.lang.Integer">
+			<column name="MONTHS_ON_FILE_BANKING" length="50" />
+		</property>
+		
+		<property name="monthsSinceLastOpenBanking" type="java.lang.Integer">
+			<column name="MONTHS_SINCE_LAST_OPEN_BANKING" length="50" />
+		</property>
+		
+		<property name="bkIndPmor" type="java.lang.Integer">
+			<column name="BK_IND_PMOR" length="50" />
+		</property>
+		
+		<property name="bk24IndExp" type="java.lang.Integer">
+			<column name="BK24_IND_EXP" length="50" />
+		</property>
+		
+		<property name="_12Inst" type="java.lang.Integer">
+			<column name="BK12_INST" length="50" />
+		</property>
+		
+		<property name="bkDeudaTot" type="java.lang.Double">
+			<column name="BK_DEUDA_TOT" length="50" />
+		</property>
+		
+		<property name="bkDeudaCp" type="java.lang.Double">
+			<column name="BK_DEUDA_CP" length="50" />
+		</property>
+		
+		<property name="nbkDeudaTot" type="java.lang.Double">
+			<column name="NBK_DEUDA_TOT" length="50" />
+		</property>
+		
+		<property name="nbkDeudaCp" type="java.lang.Double">
+			<column name="NBK_DEUDA_CP" length="50" />
+		</property>
+		
+		<property name="deudaTot" type="java.lang.Double">
+			<column name="DEUDA_TOT" length="50" />
+		</property>
+		
+		<property name="deudaTotCp" type="java.lang.Double">
+			<column name="DEUDA_TOT_CP" length="50" />
+		</property>
+        
+    </class>
+</hibernate-mapping>

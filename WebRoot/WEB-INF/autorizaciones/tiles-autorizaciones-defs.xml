@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+<tiles-definitions>
+	
+	<definition  name="autorizacion.template" path="/autorizaciones/autorizacionesTemplate.jsp">
+		<put name="tituloAutorizaciones" value="/autorizaciones/tituloAutorizaciones.jsp"/>		
+		<put name="menuAutorizaciones"  value="/autorizaciones/menuAutorizaciones.jsp"/>
+	</definition>
+	
+	<definition  name="autorizaciones.home" path="/autorizaciones/autorizacionesHome.jsp">
+		<put name="tituloAutorizaciones" value="/autorizaciones/tituloAutorizaciones.jsp"/>		
+		<put name="menuAutorizaciones"  value="/autorizaciones/menuAutorizaciones.jsp"/>
+	</definition>
+	
+	<definition name="autorizaciones.solicitudes.reasignacionSolicitudes"  extends="autorizacion.template">
+		<put name="body" value="/autorizaciones/administracionSolicitudes/reasignacionSolicitudes.jsp"/>
+	</definition>
+	
+	<definition name="autorizaciones.analistas.catalogoOperadores" extends="autorizacion.template">
+		<put name="body" value="/autorizaciones/analistas/catalogosAnalistas.jsp"/>
+	</definition>
+	
+	<definition name="autorizaciones.analistas.edicionOperador" extends="autorizacion.template">
+		<put name="body" value="/autorizaciones/analistas/editaAnalista.jsp"/>
+	</definition>
+	
+	<definition name="autorizaciones.reportes.reporteConsultaBuro" extends="autorizacion.template">
+		<put name="body" value="/autorizaciones/reportes/reporteConsultaBuro.jsp"/>
+	</definition>
+	
+	<definition name="autorizaciones.autorizacionSolicitudesAsignadas" extends="autorizacion.template">
+		<put name="body" value="/autorizaciones/autorizaciones/autorizacionSolicitudesAsignadas.jsp"/>
+	</definition>
+	
+	<definition name="autorizaciones.consultas.consultaSolicitudesPorCriterio" extends="autorizacion.template">
+		<put name="body" value="/autorizaciones/consultas/consultaSolicitudesPorCriterio.jsp"/>
+	</definition>
+	
+	<definition name="autorizaciones.buro.passwordBuroDeCredito" extends="autorizacion.template">
+		<put name="body" value="/autorizaciones/buro/passwordBuroDeCredito.jsp"/>
+	</definition>
+	
+	<definition name="detalleSolicitud.template" extends="autorizacion.template" path="/autorizaciones/detalleSolicitud/detalleSolicitudTemplate.jsp">
+		<put name="encabezadoDetalle" value="/autorizaciones/detalleSolicitud/encabezadoDetalleSolicitud.jsp"/>
+		<put name="subMenuDetalleSolicitud"  value="/autorizaciones/detalleSolicitud/subMenuDetalleSolicitud.jsp"/>
+	</definition>
+	
+	<definition name="detalleSolicitantes.template" extends="detalleSolicitud.template" path="/autorizaciones/detalleSolicitud/detalleSolicitantesTemplate.jsp">
+		<put name="menuTablaSolicitantes"  value="/autorizaciones/detalleSolicitud/menuTablaSolicitantes.jsp"/>							
+	</definition>
+
+	<definition name="detalleSolicitud.Solicitantes" extends="detalleSolicitantes.template">
+		<put name="body" value="/autorizaciones/detalleSolicitud/solicitantes.jsp"/>
+	</definition>
+	
+	<definition name="detalleSolicitud.SolicitantesMora" extends="detalleSolicitantes.template" >	
+		<put name="body" value="/autorizaciones/detalleSolicitud/solicitantesMora.jsp"/>
+	</definition>
+
+	<definition name="detalleSolicitud.datosUnidad" extends="detalleSolicitud.template">
+		<put name="body"  value="/autorizaciones/detalleSolicitud/datosUnidad.jsp"/>
+	</definition>
+
+	<definition name="solAnteriores" extends="detalleSolicitantes.template">
+		<put name="body"  value="/autorizaciones/detalleSolicitud/datosUnidadVehiculo.jsp"/>
+	</definition>
+
+	<definition name="detalleSolicitud.detalleSolAnteriores" extends="autorizacion.template">
+		<put name="body" value="/autorizaciones/detalleSolicitud/detalleSolAnteriores.jsp"/>
+	</definition>
+	
+	<definition name="buroCreditoAutori" extends="detalleSolicitud.template">
+		<put name="body"  value="/autorizaciones/detalleSolicitud/solicitantesAutenticaciones.jsp"/>
+	</definition>
+	
+	<definition name="obsAutorizaciones" extends="detalleSolicitud.template" path="/autorizaciones/detalleSolicitud/templateObservaciones.jsp">
+		<put name="gridDetalle"  value="/autorizaciones/detalleSolicitud/gridObservaciones.jsp"/>
+		<put name="menuDetalleSolicitud"  value="/autorizaciones/detalleSolicitud/detalleObservaciones.jsp"/>
+	</definition>
+	
+<!-- 	<definition name="detalleSolicitud.calificar" extends="detalleSolicitantes.template" path="/autorizaciones/detalleSolicitud/calificarAutorizacion.jsp" >	 -->
+<!-- 		<put name="datosVehiculo" value="/autorizaciones/detalleSolicitud/calificarVehiculo.jsp"/> -->
+<!-- 	</definition> -->
+
+   	<definition name="detalleSolicitud.calificar" extends="detalleSolicitud.template" >	   
+   		<put name="body" value="/autorizaciones/detalleSolicitud/calificarAutorizacion.jsp" />  
+<!--    		<put name="datosVehiculo" value="/autorizaciones/detalleSolicitud/calificarVehiculo.jsp"/>    -->
+   	</definition>  
+ 	 
+	<definition name="detalleSolicitud.scoring" extends="detalleSolicitud.template">	
+		<put name="body"  value="/autorizaciones/detalleSolicitud/scoring.jsp"/>
+	</definition>
+	<definition name="detalleSolicitud.scoring.ctas" extends="detalleSolicitud.template">	
+		<put name="body"  value="/autorizaciones/detalleSolicitud/editarMontosCuentas.jsp"/>
+	</definition>	
+</tiles-definitions>

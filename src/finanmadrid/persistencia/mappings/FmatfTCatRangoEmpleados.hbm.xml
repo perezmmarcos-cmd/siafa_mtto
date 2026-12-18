@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.FmatfTCatRangoEmpleados" table="fmatf_t_cat_rango_empleados" schema="DFM_FINANALPHA">
+        <id name="idCatRangoEmpleados" type="java.lang.Long">
+            <column name="id_cat_rango_empleados" precision="6" scale="0"/>
+            <generator class="assigned" />
+        </id>
+        <property name="descripcionRango" type="java.lang.String">
+            <column name="descripcion_rango" length="30" />
+        </property>
+        <property name="identificadorRango" type="java.lang.String">
+            <column name="identificador_rango" length="6" />
+        </property>
+
+    </class>
+</hibernate-mapping>

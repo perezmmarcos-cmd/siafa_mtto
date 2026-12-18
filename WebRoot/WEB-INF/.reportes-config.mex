@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/cobranza/reportes/reporteAccionesCobranza.jsp" location="1550,1850" dimension="290,51" />
+  <StrutsActivity path="/cobranza/reportes/reporteCartera.jsp" location="50,1950" dimension="230,51" />
+  <StrutsActivity path="/mdoProcesos/cierre/RptProvisiones.jsp" location="650,1850" dimension="242,51" />
+  <StrutsActivity path="/mdoProcesos/reportes/ReportesLiquidados.jsp" location="950,1850" dimension="282,51" />
+  <StrutsActivity path="/apertura/menuAvales.jsp" location="950,250" dimension="155,49" />
+  <StrutsActivity path="NOSES;6" location="50,150" dimension="93,75" />
+  <StrutsActivity path="/logOut.jsp" location="50,350" dimension="83,49" />
+  <StrutsActivity path="/mdoProcesos/reportes/Reportes.jsp" location="50,1150" dimension="207,49" />
+  <StrutsTransition id="/CobranzaDataXLS.do,exito,/cobranza/reportes/reporteCartera.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1415,1146" />
+      <AbsolutePoint location="1415,1975" />
+      <AbsolutePoint location="280,1975" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/RptAccCobraXLS.do,exito,/cobranza/reportes/reporteAccionesCobranza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1881,498" />
+      <AbsolutePoint location="1956,498" />
+      <AbsolutePoint location="1956,1875" />
+      <AbsolutePoint location="1840,1875" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

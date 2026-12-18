@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlRptCiScore">
+        <id name="solicitud" type="java.lang.Long">
+            <column name="solicitud" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <property name="numero_contrato" type="java.lang.String">
+            <column name="numero_contrato" precision="6" length="100"/>
+        </property>
+        <property name="fecha_firma" type="java.lang.String">
+            <column name="fecha_firma" precision="6" length="100"/>
+        </property>
+	    <property name="fecha_activacion" type="java.lang.String">
+            <column name="fecha_activacion" precision="6" length="100"/>
+        </property>
+        
+	    <property name="monto_engache" type="java.lang.String">
+            <column name="monto_engache" length="100"/>
+        </property>
+	    <property name="porcentaje_enganche" type="java.lang.String">
+            <column name="porcentaje_enganche" length="100"/>
+        </property>
+	    <property name="arraigo_laboral_anios" type="java.lang.Long">
+            <column name="arraigo_laboral_anios" precision="6" scale="0"/>
+        </property>
+	    <property name="arraigo_laboreal_meses" type="java.lang.Long">
+            <column name="arraigo_laboreal_meses" precision="6" scale="0"/>
+        </property>
+	    <property name="CAPACIDAD_PAGO_OPERACION" type="java.lang.Double">
+            <column name="CAPACIDAD_PAGO_OPERACION" precision="6" scale="0"/>
+        </property>
+	    <property name="CAPACIDAD_PAGO_TITULAR" type="java.lang.Double">
+            <column name="CAPACIDAD_PAGO_TITULAR" precision="6" scale="0"/>
+        </property>
+	    <property name="CAPACIDAD_PAGO_AVAL" type="java.lang.Double">
+            <column name="CAPACIDAD_PAGO_AVAL" precision="6" scale="0"/>
+        </property>
+        <property name="BC_SCORE_TITULAR" type="java.lang.Double">
+            <column name="BC_SCORE_TITULAR" precision="6" scale="0"/>
+        </property>
+	    <property name="BC_SCORE_AVAL" type="java.lang.Double">
+            <column name="BC_SCORE_AVAL" precision="6" scale="0"/>
+        </property>
+	    <property name="estado" type="java.lang.String">
+            <column name="estado" precision="6" length="100"/>
+        </property>
+	    <property name="tipo_empleo" type="java.lang.String">
+            <column name="tipo_empleo" precision="6" length="100"/>
+        </property>
+	    <property name="AVALES" type="java.lang.String">
+            <column name="AVALES" precision="6" length="100"/>
+        </property>
+	    <property name="oficina" type="java.lang.String">
+            <column name="oficina" precision="6" length="100"/>
+        </property>
+	    <property name="BUCKET_ACTUAL" type="java.lang.String">
+            <column name="BUCKET_ACTUAL" precision="6" length="100"/>
+        </property>
+	    <property name="estatus" type="java.lang.String">
+            <column name="estatus" precision="6" length="100"/>
+        </property>
+	    <property name="asesor" type="java.lang.String">
+            <column name="asesor" precision="6" length="100"/>
+        </property>
+        
+	    <property name="malHistorialDeCredito" type="java.lang.String">
+            <column name="MAL_HISTORIAL_DE_CREDITO" precision="6" length="100"/>
+        </property>
+	    <property name="documentacionIncongruente" type="java.lang.String">
+            <column name="DOCUMENTACION_INCONGRUENTE" precision="6" length="100"/>
+        </property>
+	    <property name="estudioNegativo" type="java.lang.String">
+            <column name="ESTUDIO_NEGATIVO" precision="6" length="100"/>
+        </property>
+	    <property name="verificacionDeDatos" type="java.lang.String">
+            <column name="VERIFICACION_DE_DATOS_NEGATIVO" precision="6" length="100"/>
+        </property>
+	    <property name="sinCapacidad" type="java.lang.String">
+            <column name="SIN_CAPACIDAD_DE_PAGO" precision="6" length="100"/>
+        </property>
+	    <property name="usoDeVehiculo" type="java.lang.String">
+            <column name="USO_DE_VEHICULO" precision="6" length="100"/>
+        </property>
+	    <property name="arraigoMenor" type="java.lang.String">
+            <column name="ARRAIGO_MENOR_A_POLITICAS" precision="6" length="100"/>
+        </property>
+	    <property name="fueraDePoliticas" type="java.lang.String">
+            <column name="FUERA_DE_POLITICAS" precision="6" length="100"/>
+        </property>
+	    <property name="altoRiesgoExceso" type="java.lang.String">
+            <column name="ALTO_RIESGO_EXCESO_DE_CONSULTAS" precision="6" length="100"/>
+        </property>
+	    <property name="altoRiesgoAltoporcentaje" type="java.lang.String">
+            <column name="ALTO_RIESGO_ALTO_PORCENTAJE_DE_UTILIZAION_EN_CUENTAS_REVOLVENTES" precision="6" length="100"/>
+        </property>
+	    <property name="altoRiesgoDiferentesDomicilios" type="java.lang.String">
+            <column name="ALTO_RIESGO_DIFERENTES_DOMICILIOS_Y_ACTIVIDADES_EN_BC" precision="6" length="100"/>
+        </property>
+	    <property name="altoRiesgoMultiplesCuentas" type="java.lang.String">
+            <column name="ALTO_RIESGO_MULTIPLES_CUENTAS_DE_RECIENTE_APERTURA" precision="6" length="100"/>
+        </property>
+        
+        
+        
+     </class>
+</hibernate-mapping>

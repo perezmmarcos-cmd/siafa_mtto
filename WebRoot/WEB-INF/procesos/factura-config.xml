@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>
+		<form-bean name="frmFactura" type="finanmadrid.forms.procesos.factura.FacturaForm"/>
+		<form-bean name="frmPrevioFactura" type="finanmadrid.forms.procesos.factura.PrevioFacturacionForm"/>
+		<form-bean name="frmConteoFactura" type="finanmadrid.forms.procesos.factura.ConteoFacturasForm"/>
+		<form-bean name="frmConsultaEstadoCuenta" type="finanmadrid.forms.procesos.estadoCuenta.ConsultaEstadoCuentaForm" />				
+	</form-beans>
+	<action-mappings>
+		<action 
+			path="/factura" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmFactura" 						
+			parameter="op"	
+			scope="request" 
+			validate="false">
+			<forward name="exito"       path="/mdoProcesos/factura/factura.jsp"  />								
+		</action>
+		<action 
+			path="/PrevioFacturacion" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmPrevioFactura"
+			input="/mdoProcesos/factura/previoFacturacion.jsp" 						
+			parameter="op"	
+			scope="request" 
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/factura/previoFacturacion.jsp"  />
+			<forward name="SP" path="/PrevioFacturacion.do?op=init"  />
+			<forward name="REPORTE" path="/PrevioFacturacion.do?op=init"  />
+			<forward name="BORRAR" path="/PrevioFacturacion.do?op=init"  />
+			<forward name="OK" path="/PrevioFacturacion.do?op=init"  />
+			<forward name="CAT" path="/PrevioFacturacion.do?op=init"  />
+			<forward name="ASIGNAR" path="/PrevioFacturacion.do?op=init"  />
+			<forward name="PENDIENTES" path="/PrevioFacturacion.do?op=init"  />
+		</action>
+		
+		<action 
+			path="/ConteoFacturas" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmConteoFactura"
+			input="/mdoProcesos/factura/conteoFacturas.jsp" 						
+			parameter="op"	
+			scope="request" 
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/factura/conteoFacturas.jsp"  />
+		</action>
+		
+		<action path="/mdoProcesos/estadoCuenta/generaEstadoCuenta"
+			name="frmConsultaEstadoCuenta" attribute="siafaForm"
+			scope="request" type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op"
+			validate="false">
+			<forward name="EXITO" path="prs.edoCuenta" />
+			<forward name="FALLA" path="prs.edoCuenta" />
+		</action>
+	</action-mappings>		
+</struts-config>

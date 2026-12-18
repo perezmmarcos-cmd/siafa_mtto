@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlCarteraContable" mutable="false">
+
+		<id name="idOper" column="id_oper" type="java.lang.Long"/>	
+		
+		<property name="numeroContrato"	column="numero_contrato" type="java.lang.String"/>
+		<property name="cartera" column="cartera" type="java.lang.String"/>
+		
+		<property name="fechaFirma"	column="FECHA_FIRMA" type="java.util.Date"/>	
+		<property name="fechaActivacion" column="Fecha_Activacion" type="java.util.Date"/>
+		
+		<property name="tipoPersona" column="TIPO_PERSONA" type="java.lang.String"/>
+		<property name="estatus" column="estatus" type="java.lang.String"/>
+  		
+  		<property name="plazo" column="plazo" type="java.lang.Long"/>
+  		
+  		<property name="tasaAnual" type="java.lang.Double">
+            <column name="tasa_anual" precision="20" scale="2" />
+        </property>
+  		
+  		<property name="estatusRIA"	column="estatus_RIA" type="java.lang.String"/>
+  		
+  		<property name="capVigNoEx"	column="cap_vig_no_ex" type="java.math.BigDecimal"/>
+  		<property name="capVigEx"	column="cap_vig_ex" type="java.math.BigDecimal"/>
+  		<property name="capVenNoEx"	column="cap_ven_no_ex" type="java.math.BigDecimal"/>
+  		<property name="capVenEx"	column="cap_ven_ex" type="java.math.BigDecimal"/>
+  		
+  		<property name="intVigNoEx"	column="int_vig_no_ex" type="java.math.BigDecimal"/>
+  		<property name="intVigEx"	column="int_vig_ex" type="java.math.BigDecimal"/>
+  		<property name="intVenNoEx"	column="int_ven_no_ex" type="java.math.BigDecimal"/>
+  		<property name="intVenEx"	column="int_ven_ex" type="java.math.BigDecimal"/>
+  		
+  		<property name="ivaVigNoEx"	column="iva_vig_no_ex" type="java.math.BigDecimal"/>
+  		<property name="ivaVigEx"	column="iva_vig_ex" type="java.math.BigDecimal"/>  		
+  		<property name="ivaVenNoEx"	column="iva_ven_no_ex" type="java.math.BigDecimal"/>
+  		<property name="ivaVenEx"	column="iva_ven_ex" type="java.math.BigDecimal"/>
+  		 
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SqlRptHistoriaSolicitudes" mutable="false">
+       
+		<id name="idPeriodo" type="java.lang.Long">
+			<column name="id_periodo" precision="12" scale="0" />
+		</id>
+		
+		<property name="mes" type="java.lang.String">
+			<column name="mes" precision="12" scale="0" />
+		</property>
+		
+		<property name="noSolicitudesIngresadas" type="java.lang.Long">
+			<column name="no_solicitudes_ingresadas" precision="12" scale="0" />
+		</property>		
+		
+		<property name="vigentes" type="java.lang.Long">
+			<column name="vigentes" precision="12" scale="0" />
+		</property>
+
+		<property name="liquidados" type="java.lang.Long">
+			<column name="liquidados" precision="12" scale="0" />
+		</property>
+		
+		<property name="rechazados" type="java.lang.Long">
+			<column name="rechazados" precision="12" scale="0" />
+		</property>
+
+		<property name="cancelados" type="java.lang.Long">
+			<column name="cancelados" precision="12" scale="0" />
+		</property>
+
+		<property name="anulados" type="java.lang.Long">
+			<column name="anulados" precision="12" scale="0" />
+		</property>
+
+		<property name="reconsiderar" type="java.lang.Long">
+			<column name="reconsiderar" precision="12" scale="0" />
+		</property>
+
+		<property name="condicionada" type="java.lang.Long">
+			<column name="condicionada" precision="12" scale="0" />
+		</property>
+
+		<property name="ingresada" type="java.lang.Long">
+			<column name="ingresada" precision="12" scale="0" />
+		</property>
+
+		<property name="parcial" type="java.lang.Long">
+			<column name="parcial" precision="12" scale="0" />
+		</property>
+
+		<property name="aprobado" type="java.lang.Long">
+			<column name="aprobado" precision="12" scale="0" />
+		</property>
+
+		<property name="impreso" type="java.lang.Long">
+			<column name="impreso" precision="12" scale="0" />
+		</property>
+				
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SQLSolicitanteFisicoBuro"  schema="DFM_FINANALPHA">
+	    
+	    <composite-id class="finanmadrid.persistencia.pojo.SQLSolicitanteFisicoBuroId" name="id">
+	    	<key-many-to-one name="fisica" class="finanmadrid.persistencia.pojo.Fisicas">
+            	<column name="ID_PERSONA" precision="14" scale="0" />
+        	</key-many-to-one>
+	    	<key-many-to-one name="rol" class="finanmadrid.persistencia.pojo.CatRoles">
+            	<column name="ID_ROL" precision="14" scale="0" />
+        	</key-many-to-one>
+        	<key-many-to-one name="burosAutenticados" class="finanmadrid.persistencia.pojo.BurosAutenticados" >
+            	 <column name="ID_AUTENTICACION" precision="22" scale="0"/>
+        	</key-many-to-one>
+	    </composite-id>
+		<property name="statusActivo" type="java.lang.String">
+			<column name="STATUS_ACTIVO" precision="1"/>
+		</property>
+        <many-to-one name="prospectoOperacion" class="finanmadrid.persistencia.pojo.ProspectoOperaciones" insert="false" update="false">
+             <column name="ID_PROS_OPER" precision="8" scale="0" />
+        </many-to-one>
+
+	</class>
+</hibernate-mapping>

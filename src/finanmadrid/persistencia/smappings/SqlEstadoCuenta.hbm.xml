@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlEstadoCuenta">
+
+		<id name="idOper" type="java.lang.Long">
+            <column name="ID_OPER" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+        
+        <property name="hh" type="java.lang.String">
+            <column name="HH"/>
+        </property>
+        
+        <property name="ip" type="java.lang.String">
+            <column name="IP"/>
+        </property>
+
+        <property name="ddIva" type="java.lang.String">
+            <column name="DDIVA"/>
+        </property>
+        
+        <property name="ddIntMor" type="java.lang.String">
+            <column name="DDINTMOR"/>
+        </property>
+        
+        <property name="ddIvaInt" type="java.lang.String">
+            <column name="DDIVAINT"/>
+        </property>
+        
+        <property name="ddIntVen" type="java.lang.String">
+            <column name="DDINTVEN"/>
+        </property>
+
+        <property name="ddCapVenc" type="java.lang.String">
+            <column name="DDCAPVENC"/>
+        </property>
+        
+        <property name="ddComBen" type="java.lang.String">
+            <column name="DDCOMVENC"/>
+        </property> 
+        
+        <property name="ddIvaComBen" type="java.lang.String">
+            <column name="DDIVACOMVENC"/>
+        </property>
+        
+        <!-- ************** -->
+        <!-- Mod. rdiaz/OCT-13. Comentamos estas variables,  
+		     ya no se estan utilizando en el pojo. 
+		     
+	        <property name="ddIvaExg" type="java.lang.String">
+	            <column name="DDIVAEXG"/>
+	        </property>
+	
+	        <property name="ddInteresExg" type="java.lang.String">
+	            <column name="DDINTERESEXG"/>
+	        </property>
+	
+	        <property name="ddCapitalExg" type="java.lang.String">
+	            <column name="DDCAPITALEXG"/>
+	        </property>
+        -->
+        <!-- *************** -->
+        
+        <property name="fl" type="java.lang.String">
+            <column name="FL"/>
+        </property>
+
+        <property name="fp" type="java.lang.String">
+            <column name="FP"/>
+        </property>
+
+      <property name="tt" type="java.lang.String">
+            <column name="TT"/>
+        </property>
+
+      <property name="su" type="java.lang.String">
+            <column name="SU"/>
+        </property>
+        
+	</class>
+</hibernate-mapping>

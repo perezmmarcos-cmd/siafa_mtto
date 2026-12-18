@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.VwEdoCuenta">
+        <composite-id name="id" class="finanmadrid.persistencia.pojo.VwEdoCuentaId">
+            <key-property name="recibo" type="java.lang.Long">
+                <column name="recibo" precision="3" scale="0" />
+            </key-property>
+            <key-property name="ref" type="java.lang.Long">
+	  		<column name="ref" precision="16" scale="0" />
+            </key-property>
+            <key-many-to-one name="contabilidad" class="finanmadrid.persistencia.pojo.Contabilidad" lazy="false">
+	            <column name="ID_CONTABILIDAD" precision="14" scale="0" not-null="true" />
+            </key-many-to-one>
+        </composite-id>
+        <many-to-one name="operaciones" class="finanmadrid.persistencia.pojo.Operaciones" fetch="select" lazy="false">
+            <column name="ecID_OPER" precision="6" scale="0" not-null="true" />
+        </many-to-one>
+        <property name="reverso" type="java.lang.Long">
+            <column name="REVERSO" length="2" />
+        </property>
+		<many-to-one name="detCobros" class="finanmadrid.persistencia.pojo.DetCobros" lazy="false">
+	  		<column name="ID_DET_COBRO" precision="16" scale="0" />
+	    </many-to-one>
+		<many-to-one name="amortizaciones" class="finanmadrid.persistencia.pojo.Amortizaciones" lazy="false">
+			<column name="NUMERO_RECIBO" precision="3" scale="0" />
+            <column name="ID_OPER" precision="6" scale="0" />
+	    </many-to-one>
+		<property name="c13120100" type="java.lang.Double"><column name="c_13120100" precision="14" /></property>
+		<property name="c13120200" type="java.lang.Double"><column name="c_13120200" precision="14" /></property>
+		<property name="c13190500" type="java.lang.Double"><column name="c_13190500" precision="14" /></property>
+		<property name="c13190800" type="java.lang.Double"><column name="c_13190800" precision="14" /></property>
+		<property name="c13530300" type="java.lang.Double"><column name="c_13530300" precision="14" /></property>
+		<property name="c13720100" type="java.lang.Double"><column name="c_13720100" precision="14" /></property>
+		<property name="c14030002" type="java.lang.Double"><column name="c_14030002" precision="14" /></property>
+		<property name="c14030100" type="java.lang.Double"><column name="c_14030100" precision="14" /></property>
+		<property name="c51400000" type="java.lang.Double"><column name="c_51400000" precision="14" /></property>
+		<property name="c24030804" type="java.lang.Double"><column name="c_24030804" precision="14" /></property>
+    </class>
+</hibernate-mapping>

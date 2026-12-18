@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ <!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+       
+<tiles-definitions>
+	<definition  name="regulatorio.template" path="/regulatorios/regulatorioTemplate.jsp">
+	</definition>
+	
+	<definition  name="regulatorio.rug" extends="regulatorio.template">
+		<put name="titulo" value="Registro Unico de Garantias Inmobiliarias" type="string" />
+		<put name="body" value="/regulatorios/rug/generaRug.jsp"/>
+	</definition>
+	
+	<definition  name="regulatorio.eprc" extends="submenuTemplate">
+		<put name="body" value="/regulatorios/eprc.jsp"/>
+	</definition>
+	
+	<definition  name="regulatorio.eprc.carga" extends="siafaTemplate">	
+		<put name="titulo" value="Carga EPRC"/>
+		<put name="body" value="/regulatorios/eprcCarga.jsp"/>
+	</definition>
+	
+	<definition  name="info.cartera.comercial" extends="submenuTemplate">
+		<put name="body" value="/regulatorios/infoCarteraComercial.jsp"/>
+	</definition>
+
+	<definition  name="info.cartera.consumo" extends="submenuTemplate">
+		<put name="body" value="/regulatorios/infoCarteraConsumo.jsp"/>
+	</definition>
+
+	<definition  name="credito.separacionCobranza" extends="submenuTemplate">	
+		<put name="body" value="/credito/separacionCobranza.jsp"/>
+	</definition>
+
+	<definition  name="credito.separacionCobranza.carga" extends="siafaTemplate">
+		<put name="titulo" value="Carga Separacion Cobranza"/>	
+		<put name="body" value="/credito/separacionCobranzaCarga.jsp"/>
+	</definition>
+
+	<definition  name="info.cartera.comercial.carga" extends="siafaTemplate">
+		<put name="titulo" value="Carga Información Cartera Comercial"/>
+		<put name="body" value="/regulatorios/infoCarteraComercial/infoCarteraComercialCarga.jsp"/>
+	</definition>
+
+	<definition  name="info.cartera.consumo.carga" extends="siafaTemplate">
+		<put name="titulo" value="Carga Información Cartera Consumo"/>
+		<put name="body" value="/regulatorios/infoCarteraConsumo/infoCarteraConsumoCarga.jsp"/>
+	</definition>
+
+	<definition  name="carga.calificacion.cartera" extends="submenuTemplate">
+		<put name="body" value="/regulatorios/calificacionCartera.jsp"/>
+	</definition>
+	
+	<definition  name="calificacion.cartera.carga" extends="siafaTemplate">
+		<put name="titulo" value="Carga Calificacion Cartera"/>
+		<put name="body" value="/regulatorios/calificacionCarteraCarga.jsp"/>
+	</definition>
+
+</tiles-definitions>

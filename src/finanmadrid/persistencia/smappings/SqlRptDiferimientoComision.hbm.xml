@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlRptDiferimientoComision" >
+
+		<id name="idOper"								column="id_oper" type="java.lang.Long"/>	
+		
+		<property name="numero_contrato"				column="numero_contrato" type="java.lang.String"/>	
+  		<property name="cartera"						column="cartera" type="java.lang.String"/>	
+  		<property name="tipo_cartera"					column="tipo_cartera" type="java.lang.String"/>
+  		<property name="estatus"						column="estatus" type="java.lang.String"/>
+  		
+  		<property name="FECHA_ACTIVACION"				column="FECHA_ACTIVACION" type="java.lang.String"/>
+  		<property name="FECHA_VENCIMIENTO_ACT"			column="FECHA_VENCIMIENTO_ACT" type="java.lang.String"/>
+  		<property name="tiempo_de_gracia"				column="tiempo_de_gracia" type="java.lang.Long"/>
+  		<property name="CUANDO_ES_SU_PROXIMO_EXIGIBLE"	column="CUANDO_ES_SU_PROXIMO_EXIGIBLE" type="java.lang.String"/>
+  		
+  		<property name="INSOLUTO_1er_MES"		column="INSOLUTO_1er_MES" type="java.lang.Double"/>
+  		<property name="INSOLUTO_2do_MES"		column="INSOLUTO_2do_MES" type="java.lang.Double"/>
+  		<property name="INSOLUTO_3er_MES"		column="INSOLUTO_3er_MES" type="java.lang.Double"/>
+  		<property name="INSOLUTO_4to_MES"		column="INSOLUTO_4to_MES" type="java.lang.Double"/>
+  		
+  		<property name="INTERES_PRIMER"			column="INTERES_PRIMER" type="java.lang.Double"/>
+  		<property name="INTERES_SEGUNDO"		column="INTERES_SEGUNDO" type="java.lang.Double"/>
+  		
+  		<property name="INTERES_TERCER"			column="INTERES_TERCER" type="java.lang.Double"/>
+  		<property name="INTERES_CUARTO"			column="INTERES_CUARTO" type="java.lang.Double"/>
+  		<property name="IVA_INTERES_PRIMER"		column="IVA_INTERES_PRIMER" type="java.lang.Double"/>
+  		
+  		<property name="IVA_INTERES_SEGUNDO"	column="IVA_INTERES_SEGUNDO" type="java.lang.Double"/>  		
+  		<property name="IVA_INTERES_TERCER"		column="IVA_INTERES_TERCER" type="java.lang.Double"/>
+  		
+  		<property name="IVA_INTERES_CUARTO"		column="IVA_INTERES_CUARTO" type="java.lang.Double"/>
+  		<property name="interes"				column="interes" type="java.lang.Double"/>
+	
+		<property name="INTERES_DIFERIDO_COBRADO"			column="INTERES_DIFERIDO_COBRADO" type="java.lang.Double"/>
+		<property name="IVA_DIFERIDO_COBRADO"				column="IVA_DIFERIDO_COBRADO" type="java.lang.Double"/>
+		<property name="interes_vigente_no_exi"				column="interes_vigente_no_exi" type="java.lang.Double"/>
+		<property name="interes_vigente_exi"				column="interes_vigente_exi" type="java.lang.Double"/>
+		<property name="TRASPS_INTERES_EXIGIBLE_VIGENTE"	column="TRASPS_INTERES_EXIGIBLE_VIGENTE" type="java.lang.Double"/>
+		<property name="interes_vencido_no_exi"				column="interes_vencido_no_exi" type="java.lang.Double"/>
+		<property name="interes_vencido_exi"				column="interes_vencido_exi" type="java.lang.Double"/>
+		<property name="TRASPS_INTERES_EXIGIBLE_VENCIDO"	column="TRASPS_INTERES_EXIGIBLE_VENCIDO" type="java.lang.Double"/>
+		<property name="iva_vigente_no_exi"					column="iva_vigente_no_exi" type="java.lang.Double"/>
+
+		<property name="iva_vigente_exi"				column="iva_vigente_exi" type="java.lang.Double"/>
+		<property name="TRASPS_IVA_EXIGIBLE_VIGENTE"	column="TRASPS_IVA_EXIGIBLE_VIGENTE" type="java.lang.Double"/>
+		<property name="iva_vencido_no_exi"				column="iva_vencido_no_exi" type="java.lang.Double"/>
+		<property name="iva_vencido_exi"				column="iva_vencido_exi" type="java.lang.Double"/>
+		<property name="TRASPS_IVA_EXIGIBLE_VENCIDO"	column="TRASPS_IVA_EXIGIBLE_VENCIDO" type="java.lang.Double"/>
+	
+	
+	</class>
+</hibernate-mapping>

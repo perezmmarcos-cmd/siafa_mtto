@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	<!-- OBJETOS CAPA WEB (ACTIONS) -->	
+	
+	<bean name="/consultas/ConsultaD" class="finanmadrid.actions.consulta.ConsultaDetalleAction" parent="/siafaBaseAction" scope="request">
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>
+		<property name="catManejador" ref="catsManejador" />
+		<property name="segurosManejador" ref="segurosManejador" />
+		<property name="consultasOperacionesManejador" ref="consultasOperacionesManejador" />
+	</bean>
+	
+	<bean name="/ConsultaRenovacionesSeguros" class="finanmadrid.actions.consulta.ConsultaRenovacionesSegurosAction" parent="/siafaBaseAction" scope="request" lazy-init="true">
+		<property name="consultaRenovacionesSegurosManejador" ref="consultaRenovacionesSegurosManejador"/>
+	</bean>
+	
+	<bean name="/ResultadosCampaniaTelefonica" class="finanmadrid.actions.consulta.ResultadosCampaniaTelefonicaAction" parent="/siafaBaseAction" scope="request" lazy-init="true">
+		<property name="campaniasManejador" ref="campaniasManejador"/>
+	</bean>
+
+	<bean name="/ConsultaCampaniaSeguros" class="finanmadrid.actions.seguros.ConsultaCampaniaSeguroAction" parent="/siafaBaseAction" scope="request" lazy-init="true">
+		<property name="campaniasManejador" ref="campaniasManejador"/>
+	</bean>	
+	
+	<bean name="/ConsultarTrazasSegurosAction" class="finanmadrid.actions.seguros.ConsultarTrazasSegurosAction" parent="/siafaBaseAction" scope="request" lazy-init="true">
+	</bean>	
+	
+	
+	<bean name="/consultaErroresCargaArchivos" class="finanmadrid.actions.consulta.ConsultaErroresCargaArchivosAction" parent="/menuSiafaAction" scope="request" lazy-init="true">
+		<property name="archivosManejador" ref="archivosManejador"/>
+	</bean>
+	<!-- 
+	<bean id="eliminarExpedientesCron" parent="siafaManejador" class="finanmadrid.crones.EliminaExpedientesCron">
+		<property name="expedientesManejador" ref="expedientesManejador" />
+	</bean>
+	 -->
+	 <bean name="/seguimiento/seguimientoOperaciones" class="finanmadrid.actions.seguimiento.SeguimientoOperacionesAction" parent="/siafaBaseAction" scope="request">
+<!--			<property name="formatoPagoManejador" ref="formatoPagoManejador"/>-->
+			<property name="seguimientoOperaManejador" ref="seguimientoOperaManejador"/>
+	</bean>
+    <bean name="/LaboralesEditarAction" class="finanmadrid.actions.consulta.LaboralesEditarAction" parent="/siafaBaseAction" scope="request">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+    <bean name="/LaboralesAvalEditarAction" class="finanmadrid.actions.consulta.LaboralesAvalEditarAction" parent="/siafaBaseAction" scope="request">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+    <bean name="/AccionistasEditarAction" class="finanmadrid.actions.consulta.AccionistasEditarAction" parent="/siafaBaseAction" scope="request">
+		<property name="filterService" ref="filterService" />
+		<property name="accionistasManejador" ref="accionistasManejador" />
+	</bean>
+	
+</beans>

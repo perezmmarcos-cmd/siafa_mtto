@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>
+		<form-bean name="frmOperaciones" type="finanmadrid.forms.apertura.cotizador.CotizadorForm"/>
+		<form-bean name="frmDatosVeh" type="finanmadrid.forms.apertura.cotizador.DatosVehiculoForm"/>
+		<form-bean name="frmSimulaCotiza" type="finanmadrid.forms.apertura.cotizador.SimuladorForm"/>
+		<form-bean name="frmVariante" type="finanmadrid.forms.apertura.cotizador.VariantesForm"/>
+		<form-bean name="frmCorreoCotizador" type="finanmadrid.forms.apertura.cotizador.CorreoCotizadorForm"/>
+	</form-beans>	
+	<action-mappings>
+	    <action input="/apertura/cotizador/Operaciones.jsp"
+				name="frmOperaciones"
+				scope="request"
+				path="/Cotizador"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+			<forward name="EXITO" path="/apertura/cotizador/Operaciones.jsp" />
+			<forward name="FALLA" path="/apertura/cotizador/Operaciones.jsp" />
+			<forward name="EXITOSAL" path="/AperturaConsulta.do" />
+		</action>
+		
+	    <action input="/apertura/cotizador/variantesCotiza.jsp"
+				name="frmVariante"
+				scope="request"
+				path="/Variante"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+			<forward name="EXITO" path="/apertura/cotizador/variantesCotiza.jsp" />
+			<forward name="FALLA" path="/apertura/cotizador/variantesCotiza.jsp" />
+		</action>
+	    <action input="/apertura/cotizador/variantesCotiza.jsp"
+				name="frmVariante"
+				scope="request"
+				path="/VariantePagado"
+				type="finanmadrid.actions.apertura.cotizador.PagosExtraAction"
+				validate="false">
+			<forward name="EXITO" path="/apertura/cotizador/variantesCotiza.jsp" />
+			<forward name="FALLA" path="/apertura/cotizador/variantesCotiza.jsp" />
+		</action>
+		<action input="/apertura/cotizador/simulaCotizador.jsp"
+				name="frmSimulaCotiza"
+				scope="request"
+				path="/Simulador"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+			<forward name="EXITO" path="/apertura/cotizador/simulaCotizador.jsp" />
+			<forward name="FALLA" path="/apertura/cotizador/simulaCotizador.jsp" />
+		</action>
+		<action attribute="frmDatosVeh"
+      			input="/apertura/cotizado/DatosVehiculo.jsp"
+      			name="frmDatosVeh"
+      			path="/DatosVehiculo"
+      			scope="request"
+      			type="org.springframework.web.struts.DelegatingActionProxy"
+      			validate="false">
+      		<forward name="EXITO" path="/apertura/cotizador/DatosVehiculo.jsp" />
+      		<forward name="FALLA" path="/apertura/cotizador/DatosVehiculo.jsp" />
+    	</action>
+    	<action input="/apertura/cotizador/actualizaCotizacion.jsp"
+				name="frmOperaciones"
+				scope="request"
+				path="/actualizaCotizador"
+				type="finanmadrid.actions.apertura.cotizador.ActualizaCotizadorAction"
+				validate="false">
+			<forward name="EXITO" path="/apertura/cotizador/actualizaCotizacion.jsp" />
+			<forward name="FALLA" path="/apertura/cotizador/actualizaCotizacion.jsp" />
+		</action>
+		<action input="/apertura/cotizador/correoFacturaCotizacion.jsp"
+				name="frmCorreoCotizador"
+				scope="request"
+				path="/correoCotizador"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				parameter="op"
+				validate="false">
+			<forward name="EXITO" path="/apertura/cotizador/correoFacturaCotizacion.jsp" />
+			<forward name="FALLA" path="/apertura/cotizador/correoFacturaCotizacion.jsp" />
+		</action>
+		
+		<action
+			path="/MultiCotizador"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmOperaciones" 
+			input="/apertura/cotizador/multiCotizador.jsp"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/apertura/cotizador/multiCotizador.jsp" 	redirect="false" />
+		</action>
+		
+	</action-mappings>
+</struts-config>

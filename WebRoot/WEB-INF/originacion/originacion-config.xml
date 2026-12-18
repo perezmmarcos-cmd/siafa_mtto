@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	
+	<form-beans>
+		<form-bean name="frmPagoOperaciones" type="finanmadrid.forms.originacion.PagoOperacionesForm"/>
+		<form-bean name="frmActivaciones" type="finanmadrid.forms.originacion.ActivacionesForm"/>		
+		<form-bean name="frmRegresoOperacion" type="finanmadrid.forms.originacion.RegresoOperacionForm"/>
+		<form-bean name="frmCargaComprobante" type="finanmadrid.forms.originacion.CargaComprobanteForm"/>
+		<form-bean name="frmCargaComprobanteLote" type="finanmadrid.forms.originacion.CargaComprobanteLoteForm"/>
+	</form-beans>
+	
+	<action-mappings>
+		
+		<action path="/originacion/pagoOperaciones"
+				attribute="siafaForm" name="frmPagoOperaciones"
+				scope="request" 
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				parameter="op"
+				validate="false">
+			<forward name="EXITO" path="orig.pagoOperaciones" redirect="false" />
+			<forward name="FALLA" path="orig.pagoOperaciones" redirect="false" />
+		</action>
+		
+		<action path="/originacion/regresoOperacion"
+				attribute="siafaForm" name="frmRegresoOperacion"
+				scope="request" 
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				parameter="op" validate="false">
+			<forward name="EXITO" path="orig.regresoOperacion" redirect="false" />
+			<forward name="FALLA" path="orig.regresoOperacion" redirect="false" />
+		</action>
+		
+		<action path="/originacion/cargaComprobante"
+				attribute="siafaForm" name="frmCargaComprobante"
+				scope="request" 
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				parameter="op" validate="false">
+			<forward name="EXITO" path="orig.cargaComprobante" redirect="false" />
+			<forward name="FALLA" path="orig.cargaComprobante" redirect="false" />
+		</action>
+		
+		<action path="/originacion/cargaComprobanteLote"
+				attribute="siafaForm" name="frmCargaComprobanteLote"
+				scope="request" 
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				parameter="op" validate="false">
+			<forward name="EXITO" path="orig.cargaComprobanteLote" redirect="false" />
+			<forward name="FALLA" path="orig.cargaComprobanteLote" redirect="false" />
+		</action>
+		
+		<action path="/originacion/activaciones"
+				attribute="siafaForm" name="frmActivaciones"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				parameter="op"
+				validate="false">
+			<forward name="EXITO" path="orig.activaciones" redirect="false" />
+			<forward name="FALLA" path="orig.activaciones" redirect="false" />
+		</action>
+		
+	</action-mappings>		
+	
+</struts-config>

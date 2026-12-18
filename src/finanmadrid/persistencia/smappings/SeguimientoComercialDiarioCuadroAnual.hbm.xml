@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SeguimientoComercialDiarioCuadroAnual" mutable="false">
+	    <id name="mes" type="java.lang.String">
+            <column name="MES" />
+            <generator class="assigned" />
+        </id>
+		<property name="noCreditos" type="java.lang.Long" >
+			<column name="NO_CREDITOS" />
+		</property>
+		<property name="saldoMesualDeColocacion" type="java.lang.Double">
+			<column name="SALDO_MENSUAL_DE_COLOCACION" precision="14" scale="2" />
+		</property>
+		<property name="montoPromedioFinanciado" type="java.lang.Double">
+			<column name="MONTO_PROMEDIO_FINANCIADO" precision="14" scale="2" />
+		</property>
+		<property name="tasaPromedio" type="java.lang.Float" >
+			<column name="TASA_PROMEDIO" precision="14" scale="2" />
+		</property>
+		<property name="tasaPromedioPonderada" type="java.lang.Float"  >
+			<column name="TASA_PROMEDIO_PONDERADA" precision="14" scale="2" />
+		</property>
+		<property name="plazoPromedio" type="java.lang.String">
+			<column name="PLAZO_PROMEDIO" />
+		</property>
+		<property name="comisionCobradaPor" type="java.lang.Float" >
+			<column name="COMISION_COBRADA_POR" precision="14" scale="2" />
+		</property>
+		<property name="comisionCobrada" type="java.lang.Double">
+			<column name="COMISION_COBRADA" precision="14" scale="2" />
+		</property>
+		<property name="comisionPagadaPor" type="java.lang.Float" >
+			<column name="COMISION_PAGADA_POR" precision="14" scale="2" />
+		</property>
+		<property name="comisionPagada" type="java.lang.Double">
+			<column name="COMISION_PAGADA" precision="14" scale="2" />
+		</property>
+
+	</class>
+</hibernate-mapping>

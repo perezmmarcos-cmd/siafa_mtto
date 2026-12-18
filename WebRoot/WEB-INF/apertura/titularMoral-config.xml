@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" 
+	"http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<!--
+    Document   : titularMoral-config.xml
+    Created on : 14 de junio de 2007, 12:41 PM
+    Author     : rlezama
+    Description:
+        Configuración de Personas Morales y dependencias.
+-->
+
+<struts-config>
+    <form-beans>
+        <form-bean  
+            name="frmDatosGenerales" 
+            type="finanmadrid.forms.apertura.pmorales.DatosGeneralesTitularForm">
+        </form-bean>
+        <form-bean 
+            name="frmDatosGeneralesAccionista" 
+            type="finanmadrid.forms.apertura.pmorales.accionistas.DatosGeneralesAccionistaForm">
+        </form-bean>
+        <form-bean 
+            name="frmInfEconomicaM" 
+            type="finanmadrid.forms.apertura.pmorales.InfEconomicaMForm">
+        </form-bean>
+        <form-bean 
+            name="frmRefComerciales" 
+            type="finanmadrid.forms.apertura.pmorales.RefComercialesForm">
+        </form-bean>
+    </form-beans>
+    <action-mappings>
+        <action  
+            attribute="frmDatosGenerales"
+            input="/apertura/PMorales/datosGenerales.jsp"
+            name="frmDatosGenerales"             
+            path="/DatosGeneralesM"
+            scope="request"             
+            type="finanmadrid.actions.apertura.pmorales.DatosGeneralesMoralesAction"
+            validate="false">
+            	<forward name="success" path="/apertura/PMorales/datosGenerales.jsp" redirect="false" />
+            	<forward name="modify"  path="/apertura/PMorales/datosGenerales.jsp" redirect="false" />
+            	<forward name="new"     path="/apertura/PMorales/datosGenerales.jsp" redirect="false" />
+            	<forward name="failed"  path="/apertura/PMorales/datosGenerales.jsp" redirect="false" />
+        </action>
+        <action
+        	input="/apertura/PMorales/accionistas/datosGeneralesAccionista.jsp"
+            name="frmDatosGeneralesAccionista"             
+            path="/DatosGeneralesAccionista"
+            scope="request"             
+            type="finanmadrid.actions.apertura.pmorales.accionistas.DatosGeneralesAccionistaAction"
+            validate="false">
+            	<forward name="success" path="/apertura/PMorales/accionistas/datosGeneralesAccionista.jsp" redirect="false" />            	
+            	<forward name="failed"  path="/apertura/PMorales/accionistas/datosGeneralesAccionista.jsp" redirect="false" />
+        </action>
+        <action
+			path="/SolicitudBuroTMora"
+			name="frmDatosGeneralesAccionista"
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			    <forward name="EXITO" path="/SolicitudBuroMoralPDF" />
+	    </action>
+                
+        <action
+      		attribute="frmInfEconomicaM"
+      		input="/apertura/PMorales/infEconomicaM.jsp"
+      		name="frmInfEconomicaM"
+      		path="/InfEconomicaM"
+      		scope="request"
+      		type="org.springframework.web.struts.DelegatingActionProxy"
+      		validate="false">
+      		<forward name="EXITO" path="/apertura/PMorales/infEconomicaM.jsp" />
+      		<forward name="FALLA" path="/apertura/PMorales/infEconomicaM.jsp" />
+    	</action>
+    	
+    	<action
+      		attribute="frmRefComerciales"
+      		input="/apertura/PMorales/refComerciales.jsp"
+      		name="frmRefComerciales"
+      		path="/RefComerciales"
+      		scope="request"
+      		type="org.springframework.web.struts.DelegatingActionProxy"
+      		validate="false">
+      		<forward name="EXITO" path="/apertura/PMorales/refComerciales.jsp" />
+      		<forward name="FALLA" path="/apertura/PMorales/refComerciales.jsp" />
+    	</action>
+    </action-mappings>
+</struts-config>

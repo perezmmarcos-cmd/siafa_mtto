@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.BurosAutenticados" table="BUROs_AUTENTICAdos" schema="DFM_FINANALPHA">
+        <id name="idAutenticacion" type="java.lang.Long">
+            <column name="ID_AUTENTICACION" precision="22" scale="0"/>
+            <generator class="sequence">            	
+            	<param name="sequence">FMATF_S_BUROS_AUTENTICADOS</param>
+            </generator>
+        </id>
+        <many-to-one name="catFormaAutenticacion" class="finanmadrid.persistencia.pojo.CatFormaAutenticacion" fetch="select" 
+         lazy="false">
+            <column name="ID_FORMA_AUTENTICACION" precision="2" scale="0" />
+        </many-to-one>
+        <many-to-one name="catEstatusAutenticacion" class="finanmadrid.persistencia.pojo.CatEstatusAutenticacion" 
+         fetch="select" lazy="false">
+            <column name="ID_ESTATUS_AUTENTICACION" precision="2" scale="0" />
+        </many-to-one>
+        <property name="fechaAutenticacion" type="java.util.Date">
+            <column name="FECHA_AUTENTICACION" length="7" not-null="true" />
+        </property>
+        <property name="cadEnviada" type="text">
+            <column name="CAD_ENVIADA" />
+        </property>
+        <property name="cadRecibida" type="text">
+            <column name="CAD_RECIBIDA" />
+        </property>
+        <property name="usuario" type="java.lang.String">
+            <column name="USUARIO" length="80" />
+        </property>
+        <property name="numControlBc" type="java.lang.Long">
+            <column name="NUM_CONTROL_BC" precision="9" scale="0" />
+        </property>
+    </class>
+</hibernate-mapping>

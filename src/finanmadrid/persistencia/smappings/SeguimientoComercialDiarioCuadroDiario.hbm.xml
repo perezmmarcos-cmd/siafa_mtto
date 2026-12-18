@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SeguimientoComercialDiarioCuadroDiario" mutable="false">
+	    <id name="oficina" type="java.lang.String">
+            <column name="OFICINA" />
+            <generator class="assigned" />
+        </id>
+		<property name="solicitudesDiario" type="java.lang.Long" >
+			<column name="SOLICITUDES_DIARIO" />
+		</property>
+		<property name="contratoPagadosDiario" type="java.lang.Long" >
+			<column name="CONTRATO_PAGADOS_DIARIO" />
+		</property>
+		<property name="solicitudesSemanal" type="java.lang.Long" >
+			<column name="SOLICITUDES_SEMANAL" />
+		</property>
+		<property name="contratoPagadosSemanal" type="java.lang.Long" >
+			<column name="CONTRATO_PAGADOS_SEMANAL" />
+		</property>
+		<property name="solicitudesMensual" type="java.lang.Long" >
+			<column name="SOLICITUDES_MENSUAL" />
+		</property>
+		<property name="contratoPagadosMensual" type="java.lang.Long" >
+			<column name="CONTRATO_PAGADOS_MENSUAL" />
+		</property>
+		<property name="montoPagadoMensual" type="java.lang.Double">
+			<column name="MONTO_PAGADO_MENSUAL" precision="14" scale="2" />
+		</property>
+		<property name="metaSugerida" type="java.lang.Long" >
+			<column name="META_SUGERIDA" />
+		</property>        
+		<property name="cumpPor" type="java.lang.Float">
+			<column name="CUMP_POR" precision="14" scale="2" />
+		</property>
+		<property name="metaEsperadaMes" type="java.lang.Long" >
+			<column name="META_ESPERADA_MES" />
+		</property>
+		<property name="metaEsperada" type="java.lang.Long" >
+			<column name="META_ESPERADA" />
+		</property>        
+		<property name="oficinaPor" type="java.lang.Float">
+			<column name="OFICINA_POR" precision="14" scale="2" />
+		</property>
+		<property name="diasTotalesDelMes" type="java.lang.Long" >
+			<column name="DIAS_TOTALES_DEL_MES" />
+		</property>
+		<property name="diasTranscurridos" type="java.lang.Long" >
+			<column name="DIAS_TRANSCURRIDOS" />
+		</property>
+	
+	</class>
+</hibernate-mapping>

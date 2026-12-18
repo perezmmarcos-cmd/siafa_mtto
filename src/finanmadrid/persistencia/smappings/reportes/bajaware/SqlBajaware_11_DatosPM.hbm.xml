@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.reportesCIBanco.SqlBajaware_11_DatosPM" mutable="false">
+        <id name="idCli" type="java.lang.String">
+            <column name="IdCli" length="50"/>
+        </id>
+        
+		<property name="subsBnk" type="java.lang.String">
+			<column name="SubsBnk" length="50" />
+		</property>
+		
+		<property name="emplAct" type="java.lang.String">
+			<column name="EmplAct" length="50" />
+		</property>
+		
+		<property name="emplAnt" type="java.lang.String">
+			<column name="EmplAnt" length="50" />
+		</property>
+		
+		<property name="esEcon" type="java.lang.String">
+			<column name="EsEcon" length="50" />
+		</property>
+		
+		<property name="iyCCom" type="java.lang.String">
+			<column name="IyCCom" length="50" />
+		</property>
+		
+		<property name="concntPrv" type="java.lang.String">
+			<column name="ConcntPrv" length="50" />
+		</property>
+		
+		<property name="concntCli" type="java.lang.String">
+			<column name="ConcntCli" length="50" />
+		</property>
+		
+		<property name="eeffAud" type="java.lang.String">
+			<column name="EEFFAud" length="50" />
+		</property>
+		
+		<property name="numAg" type="java.lang.String">
+			<column name="NumAg" length="50" />
+		</property>
+		
+		<property name="numConsInd" type="java.lang.String">
+			<column name="NumConsInd" length="50" />
+		</property>
+		
+		<property name="numConsTot" type="java.lang.String">
+			<column name="NumConsTot" length="50" />
+		</property>
+		
+		<property name="estOrg" type="java.lang.String">
+			<column name="EstOrg" length="50" />
+		</property>
+		
+		<property name="comAcc" type="java.lang.String">
+			<column name="ComAcc" length="50" />
+		</property>
+		
+		<property name="titulosDeud" type="java.lang.String">
+			<column name="TitulosDeud" length="50" />
+		</property>
+		
+		<property name="linesNeg" type="java.lang.String">
+			<column name="LinesNeg" length="50" />
+		</property>
+		
+		<property name="ftesFinan" type="java.lang.String">
+			<column name="FtesFinan" length="50" />
+		</property>
+		
+		<property name="concentrActiv" type="java.lang.String">
+			<column name="ConcentrActiv" length="50" />
+		</property>
+		
+		<property name="calGobCor" type="java.lang.String">
+			<column name="CalGobCor" length="50" />
+		</property>
+		
+		<property name="xpFunAd" type="java.lang.String">
+			<column name="XpFunAd" length="50" />
+		</property>
+		
+		<property name="califAgCal" type="java.lang.String">
+			<column name="PolitProc" length="50" />
+		</property>
+		
+		<property name="politProc" type="java.lang.String">
+			<column name="CalifAgCal" length="50" />
+		</property>
+        
+    </class>
+</hibernate-mapping>

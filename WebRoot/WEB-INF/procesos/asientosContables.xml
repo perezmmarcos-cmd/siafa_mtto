@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>
+		<form-bean name="frmAsientosContablesCierre" type="finanmadrid.forms.procesos.cierre.AsientosContablesForm"/>				
+	</form-beans>
+	<action-mappings>
+		
+		<action path="/asientosContablesCierre" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmAsientosContablesCierre" attribute="siafaForm" 						
+			parameter="op"	
+			scope="request" 
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cierre/multiplefile.jsp" />
+			<forward name="FALLA" path="/mdoProcesos/cierre/multiplefile.jsp" />
+			<forward name="carga" path="/mdoProcesos/cierre/cargaContable.jsp" />
+		</action>
+		
+	</action-mappings>		
+</struts-config>

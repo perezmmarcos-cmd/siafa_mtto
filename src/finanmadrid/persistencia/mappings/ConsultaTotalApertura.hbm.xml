@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+		
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.ConsultaTotalApertura" schema="DFM_FINANALPHA" >
+        <id name="idProsOper" type="java.lang.Long" >
+            <column name="ID_PROS_OPER" precision="6" scale="0"  />
+            <generator class="assigned" />
+        </id>
+        <property name="oficina" type="java.lang.String">
+            <column name="oficina" length="50" />
+        </property>
+        <property name="asesor" type="java.lang.String">
+            <column name="asesor" length="50" />
+        </property>
+        <property name="tipo_solicitante" type="java.lang.String">
+            <column name="tipo_solicitante" length="50" />
+        </property>
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="50" />
+        </property>
+        <property name="paterno" type="java.lang.String">
+            <column name="paterno" length="50" />
+        </property>
+        <property name="materno" type="java.lang.String">
+            <column name="materno" length="50" />
+        </property>
+          <property name="genero" type="java.lang.String">
+            <column name="genero" length="50" />
+        </property>        
+        <property name="fechaNacimiento" type="java.util.Date">
+            <column name="fecha_nacimiento" length="7" />
+        </property>     
+        <property name="edad" type="java.lang.Long">
+            <column name="edad" precision="10" />
+        </property> 			
+        <property name="plazo" type="java.lang.Long">
+            <column name="plazo" length="50" />
+        </property>          
+ 
+ 
+      
+        <property name="nacionalidad" type="java.lang.String">
+            <column name="nacionalidad" length="50" />
+        </property>          
+        <property name="estado_nacimiento" type="java.lang.String">
+            <column name="estado_nacimiento" length="50" />
+        </property>             
+        <property name="curp" type="java.lang.String">
+            <column name="curp" length="50" />
+        </property>             
+        <property name="rfc" type="java.lang.String">
+            <column name="rfc" length="50" />
+        </property>             
+        <property name="estado_civil" type="java.lang.String">
+            <column name="estado_civil" length="50" />
+        </property>             
+        <property name="documento" type="java.lang.String">
+            <column name="documento" length="50" />
+        </property>             
+        <property name="numero_identificacion" type="java.lang.String">
+            <column name="numero_identificacion" length="50" />
+        </property>             
+        <property name="fecha_identificacion_expirada" type="java.util.Date">
+            <column name="fecha_identificacion_expirada" length="7" />
+        </property>             
+        <property name="num_ident_fiscal" type="java.lang.String">
+            <column name="num_ident_fiscal" length="50" />
+        </property>             
+        <property name="pais_que_asigna" type="java.lang.String">
+            <column name="pais_que_asigna" length="50" />
+        </property>           
+      
+      
+       <property name="num_pasaporte" type="java.lang.String">
+            <column name="num_pasaporte" length="50" />
+        </property>     
+        <property name="fecha_vencimi_pasap" type="java.util.Date">
+            <column name="fecha_vencimi_pasap" length="7" />
+        </property>     
+        <property name="residencia_en_pais" type="java.lang.String">
+            <column name="residencia_en_pais" length="50" />
+        </property>     
+        <property name="tipo_residencia" type="java.lang.String">
+            <column name="tipo_residencia" length="50" />
+        </property>     
+        <property name="anios_residencia" type="java.lang.Long">
+            <column name="anios_residencia" precision="10" />
+        </property>     
+        <property name="anios_residencia_extran" type="java.lang.Long">
+            <column name="anios_residencia_extran" precision="10" />
+        </property>     
+        
+        
+        <property name="documento_migratorio" type="java.lang.String">
+            <column name="documento_migratorio" length="50" />
+        </property>     
+        <property name="numero_docum_migratorio" type="java.lang.String">
+            <column name="numero_docum_migratorio" length="50" />
+        </property>     
+        <property name="fecha_vencimi_forma_mig" type="java.util.Date">
+            <column name="fecha_vencimi_forma_mig" length="7" />
+        </property>     
+      
+      
+      
+        <property name="tipo_calle" type="java.lang.String">
+            <column name="tipo_calle" length="50" />
+        </property>     
+        <property name="calle" type="java.lang.String">
+            <column name="calle" length="50" />
+        </property>     
+        <property name="numero_ext" type="java.lang.String">
+            <column name="numero_ext" length="50" />
+        </property>     
+        <property name="numero_int" type="java.lang.String">
+            <column name="numero_int" length="50" />
+        </property>     
+        <property name="colonia" type="java.lang.String">
+            <column name="colonia" length="50" />
+        </property>     
+        <property name="ciudad" type="java.lang.String">
+            <column name="ciudad" length="50" />
+        </property>     
+        <property name="estado" type="java.lang.String">
+            <column name="estado" length="50" />
+        </property>     
+        <property name="tipo_domicilio" type="java.lang.String">
+            <column name="tipo_domicilio" length="50" />
+        </property>     
+        <property name="meses_residencia" type="java.lang.Long">
+            <column name="meses_residencia" precision="10" />
+        </property>     
+        <property name="TITULAR_CASA" type="java.lang.String">
+            <column name="TITULAR_CASA" length="50" />
+        </property>     
+      	<property name="correo" type="java.lang.String">
+            <column name="correo" length="50" />
+        </property>    
+      
+
+
+        <property name="tipo_calle_ante" type="java.lang.String">
+            <column name="tipo_calle_ante" length="50" />
+        </property>     
+        <property name="calle_ante" type="java.lang.String">
+            <column name="calle_ante" length="50" />
+        </property>     
+        <property name="numero_ext_ante" type="java.lang.String">
+            <column name="numero_ext_ante" length="50" />
+        </property>     
+        <property name="numero_int_ante" type="java.lang.String">
+            <column name="numero_int_ante" length="50" />
+        </property>     
+        <property name="colonia_ante" type="java.lang.String">
+            <column name="colonia_ante" length="50" />
+        </property>     
+        <property name="ciudad_ante" type="java.lang.String">
+            <column name="ciudad_ante" length="50" />
+        </property>     
+        <property name="estado_ante" type="java.lang.String">
+            <column name="estado_ante" length="50" />
+        </property>     
+        <property name="tipo_domicilio_ante" type="java.lang.String">
+            <column name="tipo_domicilio_ante" length="50" />
+        </property>     
+        <property name="meses_residencia_ante" type="java.lang.Long">
+            <column name="meses_residencia_ante" precision="10" />
+        </property>     
+        
+        
+        <property name="empleado_finan" type="java.lang.String">
+            <column name="empleado_finan" length="50" />
+        </property>     
+        <property name="sector" type="java.lang.String">
+            <column name="sector" length="50" />
+        </property>     
+        <property name="tipo_contrato" type="java.lang.String">
+            <column name="tipo_contrato" length="50" />
+        </property>     
+        <property name="actividad" type="java.lang.String">
+            <column name="actividad" length="50" />
+        </property>     
+        <property name="puesto" type="java.lang.String">
+            <column name="puesto" length="50" />
+        </property>     
+        <property name="giro" type="java.lang.String">
+            <column name="giro" length="50" />
+        </property>     
+        <property name="meses_laborados" type="java.lang.Long">
+            <column name="meses_laborados" precision="10" />
+        </property>     
+        <property name="nombre_jefe_inmediato" type="java.lang.String">
+            <column name="nombre_jefe_inmediato" length="50" />
+        </property>     
+        
+        <property name="tipo_calle_empl" type="java.lang.String">
+            <column name="tipo_calle_empl" length="50" />
+        </property>     
+        <property name="calle_empl" type="java.lang.String">
+            <column name="calle_empl" length="50" />
+        </property>     
+        <property name="numero_ext_empl" type="java.lang.String">
+            <column name="numero_ext_empl" length="10" />
+        </property>     
+        <property name="numero_int_empl" type="java.lang.String">
+            <column name="numero_int_empl" length="10" />
+        </property>     
+
+
+        <property name="colonia_empl" type="java.lang.String">
+            <column name="colonia_empl" length="50" />
+        </property>             
+        <property name="ciudad_empl" type="java.lang.String">
+            <column name="ciudad_empl" length="50" />
+        </property>             
+        <property name="estado_empl" type="java.lang.String">
+            <column name="estado_empl" length="50" />
+        </property>             
+        <property name="tipo_domicilio_empl" type="java.lang.String">
+            <column name="tipo_domicilio_empl" length="50" />
+        </property>             
+        <property name="meses_residencia_empl" type="java.lang.String">
+            <column name="meses_residencia_empl" length="50" />
+        </property>   
+        <property name="empleado_finan_ante" type="java.lang.String">
+            <column name="empleado_finan_ante" length="50" />
+        </property>             
+        <property name="sector_ante" type="java.lang.String">
+            <column name="sector_ante" length="50" />
+        </property>             
+        <property name="tipo_contrato_ante" type="java.lang.String">
+            <column name="tipo_contrato_ante" length="50" />
+        </property>             
+        <property name="actividad_ante" type="java.lang.String">
+            <column name="actividad_ante" length="50" />
+        </property>             
+        <property name="puesto_ante" type="java.lang.String">
+            <column name="puesto_ante" length="50" />
+        </property>     
+        <property name="giro_ante" type="java.lang.String">
+            <column name="giro_ante" length="50" />
+        </property>    
+        <property name="meses_laborados_ante" type="java.lang.Long">
+            <column name="meses_laborados_ante" precision="10" />
+        </property>    
+        <property name="nombre_jefe_inmediato_ante" type="java.lang.String">
+            <column name="nombre_jefe_inmediato_ante" length="50" />
+        </property>    
+      
+      
+        <property name="tipo_calle_ante_emple" type="java.lang.String">
+            <column name="tipo_calle_ante_emple" length="50" />
+        </property>     
+        <property name="calle_ante_emple" type="java.lang.String">
+            <column name="calle_ante_emple" length="50" />
+        </property>     
+        <property name="numero_ext_ante_emple" type="java.lang.String">
+            <column name="numero_ext_ante_emple" length="10" />
+        </property>    
+        <property name="numero_int_ante_emple" type="java.lang.String">
+            <column name="numero_int_ante_emple" length="10" />
+        </property> 		
+        <property name="colonia_ante_emple" type="java.lang.String">
+            <column name="colonia_ante_emple" length="50" />
+        </property> 			
+        <property name="ciudad_ante_emple" type="java.lang.String">
+            <column name="ciudad_ante_emple" length="50" />
+        </property> 			
+        <property name="estado_ante_emple" type="java.lang.String">
+            <column name="estado_ante_emple" length="50" />
+        </property> 			
+        <property name="tipo_domicilio_ante_emple" type="java.lang.String">
+            <column name="tipo_domicilio_ante_emple" length="50" />
+        </property> 			
+        <property name="meses_residencia_ante_emple" type="java.lang.Long">
+            <column name="meses_residencia_ante_emple" precision="10" />
+        </property>
+
+			
+        <property name="nombre_proveedor" type="java.lang.String">
+            <column name="nombre_proveedor" length="50" />
+        </property> 			
+        <property name="modelo" type="java.lang.String">
+            <column name="modelo" length="50" />
+        </property> 	
+       <property name="marca" type="java.lang.String">
+            <column name="marca" length="50" />
+        </property> 	
+       <property name="anio" type="java.lang.Long">
+            <column name="anio" precision="10"  />
+        </property> 			
+       <property name="usado" type="java.lang.String">
+            <column name="usado" length="50" />
+        </property> 			
+       <property name="vendedor" type="java.lang.String">
+            <column name="vendedor" length="50" />
+        </property> 		
+       <property name="valor_vehiculo" type="java.lang.Double">
+            <column name="valor_vehiculo" precision="10" />
+        </property> 			
+       <property name="enganche" type="java.lang.Double">
+            <column name="enganche" precision="10"/>
+        </property> 		
+       <property name="monto" type="java.lang.Double">
+            <column name="monto" precision="50" />
+        </property> 		
+        
+        <property name="cp" type="java.lang.String">
+            <column name="cp" length="50" />
+        </property>
+        <property name="cp_ante" type="java.lang.String">
+            <column name="cp_ante" length="50" />
+        </property>
+        <property name="cp_empl" type="java.lang.String">
+            <column name="cp_empl" length="50" />
+        </property>
+        <property name="cp_ante_emple" type="java.lang.String">
+            <column name="cp_ante_emple" length="50" />
+        </property>
+        
+        <property name="telefono_titular" type="java.lang.String">
+            <column name="telefono_titular" length="50" />
+        </property>
+        <property name="telefono_titular_casa" type="java.lang.String">
+            <column name="telefono_titular_casa" length="50" />
+        </property>
+        <property name="telefono_titular_oficina" type="java.lang.String">
+            <column name="telefono_titular_oficina" length="50" />
+        </property>
+        <property name="telefono_titular_celular" type="java.lang.String">
+            <column name="telefono_titular_celular" length="50" />
+        </property>
+        <property name="telefono_aval" type="java.lang.String">
+            <column name="telefono_aval" length="50" />
+        </property>
+        <property name="telefono_aval_casa" type="java.lang.String">
+            <column name="telefono_aval_casa" length="50" />
+        </property>
+        <property name="telefono_aval_oficina" type="java.lang.String">
+            <column name="telefono_aval_oficina" length="50" />
+        </property>
+        <property name="telefono_aval_celular" type="java.lang.String">
+            <column name="telefono_aval_celular" length="50" />
+        </property>
+ 
+ 
+        <property name="egreso_bien_raiz" type="java.lang.Double">
+            <column name="egreso_bien_raiz" precision="50" scale="4" />
+        </property>
+        <property name="egreso_fijo" type="java.lang.Double">
+            <column name="egreso_fijo" precision="50" scale="4" />
+        </property>
+        <property name="ingreso_fijo" type="java.lang.Double">
+            <column name="ingreso_fijo" precision="50" scale="4" />
+        </property>
+        <property name="ingreso_bien_raiz" type="java.lang.Double">
+            <column name="ingreso_bien_raiz" precision="50" scale="4" />
+        </property>
+        <property name="otro_ingreso" type="java.lang.Double">
+            <column name="otro_ingreso" precision="50" scale="4" />
+        </property>
+        <property name="patrimonio" type="java.lang.Double">
+            <column name="patrimonio" precision="50" scale="4" />
+        </property>
+        <property name="patrimonio_concepto" type="java.lang.String">
+            <column name="patrimonio_concepto" precision="50" />
+        </property>
+        
+        <property name="ingreso_bruto" type="java.lang.Double">
+            <column name="ingreso_bruto" precision="50" scale="4" />
+        </property>
+        
+        
+        <property name="banco" type="java.lang.String">
+            <column name="banco" precision="50" />
+        </property>
+        <property name="tipo_banco" type="java.lang.String">
+            <column name="tipo_banco" precision="50" />
+        </property>
+        <property name="cuenta_banco" type="java.lang.String">
+            <column name="cuenta_banco" precision="50" />
+        </property>
+        <property name="entidad" type="java.lang.String">
+            <column name="entidad" precision="50" />
+        </property>
+        <property name="p_exp_titular_si_no" type="java.lang.String">
+            <column name="p_exp_titular_si_no" precision="50" />
+        </property>
+        <property name="cliente_politi_expuesto" type="java.lang.String">
+            <column name="cliente_politi_expuesto" precision="50" />
+        </property>
+        <property name="p_exp_socio_si_no" type="java.lang.String">
+            <column name="p_exp_socio_si_no" precision="50" />
+        </property>
+        
+        <property name="razon_tercero" type="java.lang.String">
+            <column name="razon_tercero" precision="50" />
+        </property>
+        <property name="prop_clientes_terceros" type="java.lang.String">
+            <column name="prop_clientes_terceros" precision="50" />
+        </property>
+        <property name="origen_recursos" type="java.lang.String">
+            <column name="origen_recursos" precision="50" />
+        </property>
+        
+        
+        
+       <property name="p_exp_aval_si_no" type="java.lang.String">
+            <column name="p_exp_aval_si_no" precision="50" />
+        </property>
+        <property name="cargo_asocia_expuesto_aval" type="java.lang.String">
+            <column name="cargo_asocia_expuesto_aval" precision="50" />
+        </property>
+        <property name="p_exp_socio_aval_si_no" type="java.lang.String">
+            <column name="p_exp_socio_aval_si_no" precision="50" />
+        </property>
+
+        <property name="pais_asignado" type="java.lang.String">
+            <column name="pais_asignado" precision="50" />
+        </property>
+        <property name="telefono_empleo_tit" type="java.lang.String">
+            <column name="telefono_empleo_tit" precision="50" />
+        </property>
+        <property name="email_empleo" type="java.lang.String">
+            <column name="email_empleo" precision="50" />
+        </property>
+        <property name="efirma" type="java.lang.String">
+            <column name="efirma" precision="50" />
+        </property>
+        <property name="fecha_entrada" type="java.util.Date">
+            <column name="fecha_entrada" length="7" />
+        </property> 
+        <property name="num_control_bc" type="java.lang.String">
+            <column name="num_control_bc" precision="50" />
+        </property>
+        <property name="fecha_autenticacion" type="java.util.Date">
+            <column name="fecha_autenticacion" length="7" />
+        </property> 
+        <property name="anios_laborados" type="java.lang.Long">
+            <column name="anios_laborados" precision="10"  />
+        </property> 			
+        <property name="tarifa" type="java.lang.String">
+            <column name="tarifa" precision="50" />
+        </property>
+        <property name="tipo_empleo" type="java.lang.String">
+            <column name="tipo_empleo" precision="50" />
+        </property>
+        <property name="empresa" type="java.lang.String">
+            <column name="empresa" precision="50" />
+        </property>
+        <property name="empresa_anterior" type="java.lang.String">
+            <column name="empresa_anterior" precision="50" />
+        </property>
+        <property name="idCotizacion" type="java.lang.Long">
+            <column name="id_cotizacion" precision="10"  />
+        </property> 			
+        <property name="tipo_persona" type="java.lang.String">
+            <column name="tipo_persona" precision="50" />
+        </property>
+        <property name="mensualidad" type="java.lang.String">
+            <column name="mensualidad" precision="50" />
+        </property>
+        <property name="num_cuenta" type="java.lang.String">
+            <column name="num_cuenta" precision="50" />
+        </property>
+        
+        <property name="cve_nacionalidad" type="java.lang.Long">
+            <column name="cve_nacionalidad" precision="10"  />
+        </property> 
+        <property name="cve_estado_nacimi" type="java.lang.Long">
+            <column name="cve_estado_nacimi" precision="10"  />
+        </property> 
+        <property name="cve_tipo_calle" type="java.lang.Long">
+            <column name="cve_tipo_calle" precision="10"  />
+        </property> 
+        <property name="cve_ciudad" type="java.lang.Long">
+            <column name="cve_ciudad" precision="10"  />
+        </property> 
+        <property name="cve_estado" type="java.lang.Long">
+            <column name="cve_estado" precision="10"  />
+        </property> 
+        <property name="id_tipos_domicilios" type="java.lang.Long">
+            <column name="id_tipos_domicilios" precision="10"  />
+        </property> 
+        <property name="id_documento" type="java.lang.Long">
+            <column name="id_documento" precision="10"  />
+        </property> 
+        <property name="proveedor" type="java.lang.String">
+            <column name="proveedor" precision="50" />
+        </property>
+        <property name="pagina_web" type="java.lang.String">
+            <column name="pagina_web" precision="50" />
+        </property>
+        <property name="tipo_documento" type="java.lang.Long">
+            <column name="tipo_documento" precision="10"  />
+        </property> 
+        <property name="puesto_pep" type="java.lang.Long">
+            <column name="id_puesto_pep_buc" precision="10"  />
+        </property> 
+        <property name="asociPolitiExpuestoAval" type="java.lang.String">
+            <column name="asoci_politi_expuesto_aval" precision="50" />
+        </property> 
+        
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+		http://www.springframework.org/schema/aop 
+		http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+       	http://www.springframework.org/schema/tx 
+       	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	
+	<bean id="archivosManejador" class="finanmadrid.dominio.archivos.ArchivosManejor" parent="siafaManejador">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	
+	<bean id="archivosFactory" class="org.fmm.archivos.ArchivosFactory">
+		<property name="archivosManejador" ref="archivosManejador" />
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="procesosActivosManejador" ref="procesosActivosManejador" />
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean id="generadorExcel" class="org.fmm.archivos.excel.GeneradorExcel" factory-bean="archivosFactory" factory-method="construirGeneradorExcel" >
+	</bean>	
+	
+	<bean id="lectorExcel" class="org.fmm.archivos.excel.LectorExcel" factory-bean="archivosFactory" factory-method="construirLectorExcel" >
+	</bean>	
+	
+	<bean id="lectorAvisoExcel" class="org.fmm.archivos.excel.LectorExcel" factory-bean="archivosFactory" factory-method="construirLectorExcel" >
+	</bean>
+	
+	<bean id="lectorTexto" class="org.fmm.archivos.texto.LectorTexto" factory-bean="archivosFactory" factory-method="construirLectorTexto" >
+	</bean>
+	
+	
+	
+</beans>

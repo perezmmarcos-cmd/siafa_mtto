@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/autorizacionesBaseAction.do" location="950,250" dimension="308,88" />
+  <StrutsActivity path="autorizaciones.solicitudes.reasignacionSolicitudes" location="50,1450" dimension="265,49" />
+  <StrutsActivity path="autorizaciones.catalogos.catalogoAnalistas" location="650,1450" dimension="236,49" />
+  <StrutsActivity path="autorizaciones.reportes.reporteConsultaBuro" location="950,1450" dimension="247,49" />
+  <StrutsActivity path="autorizaciones.autorizacionSolicitudesAsignadas" location="50,1550" dimension="259,49" />
+  <StrutsActivity path="autorizaciones.consultas.consultaSolicitudesPorCriterio" location="650,1550" dimension="292,49" />
+  <StrutsActivity path="autorizaciones.buro.passwordBuroDeCredito" location="50,1650" dimension="244,49" />
+  <StrutsActivity path="/catalogos/CatProveedores.jsp" location="58,658" dimension="179,49" />
+  <StrutsActivity path="/catalogos/CatUnidades.jsp" location="398,658" dimension="162,49" />
+  <StrutsActivity path="/catalogos/ConsultaUsuarios.jsp" location="370,207" dimension="184,49" />
+  <StrutsActivity path="/catalogos/CatNiveles.jsp" location="689,940" dimension="152,49" />
+  <StrutsActivity path="/catalogos/detalleIncumplimiento.jsp" location="699,658" dimension="204,49" />
+  <StrutsActivity path="/catalogos/CatUsuario.jsp" location="58,376" dimension="154,49" />
+  <StrutsActivity path="/catalogos/CatTarifas.jsp" location="1002,940" dimension="151,49" />
+  <StrutsActivity path="/catalogos/CatPerfiles.jsp" location="375,940" dimension="153,49" />
+  <StrutsActivity path="/catalogos/CatComisionistas.jsp" location="677,188" dimension="182,49" />
+  <StrutsActivity path="/catalogos/CatCanales.jsp" location="58,940" dimension="156,49" />
+  <StrutsTransition id="/reporteConsultaBuro.do,reporteConsultaBuro,autorizaciones.reportes.reporteConsultaBuro,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="204,1138" />
+      <AbsolutePoint location="204,1183" />
+      <AbsolutePoint location="1073,1183" />
+      <AbsolutePoint location="1073,1450" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/autorizacionSolicitudesAsignadas.do,autorizacionSolicitudesAsignadas,autorizaciones.autorizacionSolicitudesAsignadas,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,1094" />
+      <AbsolutePoint location="450,1094" />
+      <AbsolutePoint location="450,1574" />
+      <AbsolutePoint location="309,1574" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultaSolicitudesPorCriterio.do,consultaSolicitudesPorCriterio,autorizaciones.consultas.consultaSolicitudesPorCriterio,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="358,1294" />
+      <AbsolutePoint location="510,1294" />
+      <AbsolutePoint location="510,1574" />
+      <AbsolutePoint location="650,1574" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogoAnalistas.do,catalogoAnalistas,autorizaciones.catalogos.catalogoAnalistas,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="950,494" />
+      <AbsolutePoint location="605,494" />
+      <AbsolutePoint location="605,1474" />
+      <AbsolutePoint location="650,1474" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/passwordBuroDeCredito.do,passwordBuroDeCredito,autorizaciones.buro.passwordBuroDeCredito,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,1294" />
+      <AbsolutePoint location="543,1294" />
+      <AbsolutePoint location="543,1674" />
+      <AbsolutePoint location="294,1674" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reasignacionSolicitudes.do,reasignacionSolicitudes,autorizaciones.solicitudes.reasignacionSolicitudes,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="575,438" />
+      <AbsolutePoint location="575,1474" />
+      <AbsolutePoint location="315,1474" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

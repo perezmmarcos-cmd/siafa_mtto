@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.VwSolicitanteFisico" table="fmatf_v_solicitante_fisico" schema="DFM_FINANALPHA">
+	    
+	    <composite-id class="finanmadrid.persistencia.pojo.VwSolicitanteFisicoId" name="id">
+	    	<key-many-to-one name="fisica" class="finanmadrid.persistencia.pojo.Fisicas">
+            	<column name="ID_PERSONA" precision="14" scale="0" />
+        	</key-many-to-one>
+	    	<key-many-to-one name="rol" class="finanmadrid.persistencia.pojo.CatRoles">
+            	<column name="ID_ROL" precision="14" scale="0" />
+        	</key-many-to-one>
+	    </composite-id>
+
+        <many-to-one name="prospectoOperacion" class="finanmadrid.persistencia.pojo.ProspectoOperaciones" insert="false" update="false">
+             <column name="ID_PROS_OPER" precision="8" scale="0" />
+        </many-to-one>
+		<many-to-one name="prospectoFisico" class="finanmadrid.persistencia.pojo.ProspectosFisicos" insert="false" update="false">
+             <column name="ID_PROS_FISICO" precision="8" scale="0" />
+        </many-to-one>
+        <many-to-one name="infEconomica" class="finanmadrid.persistencia.pojo.InfEconomicaFisica" insert="false" update="false">
+             <column name="ID_IEF" precision="14" scale="0" />
+        </many-to-one>
+        <many-to-one name="domicilio" class="finanmadrid.persistencia.pojo.Domicilios" insert="false" update="false">
+             <column name="ID_DOMICILIO" precision="14" scale="0" />
+        </many-to-one>
+        <many-to-one name="empleo" class="finanmadrid.persistencia.pojo.Empleos" insert="false" update="false">
+             <column name="ID_EMPLEO" precision="14" scale="0" />
+        </many-to-one>
+        <many-to-one name="empleoAnterior" class="finanmadrid.persistencia.pojo.Empleos" insert="false" update="false">
+             <column name="ID_EMPLEO_ANT" precision="14" scale="0" />
+        </many-to-one>
+        <many-to-one name="relacionConTitular" class="finanmadrid.persistencia.pojo.RefPersonales" insert="false" update="false">
+             <column name="ID_RELACION_CON_TITULAR" precision="8" scale="0" />
+        </many-to-one>
+        <many-to-one name="burosAutenticados" class="finanmadrid.persistencia.pojo.BurosAutenticados" insert="false" update="false">
+             <column name="ID_AUTENTICACION" precision="22" scale="0"/>
+        </many-to-one>
+	</class>
+</hibernate-mapping>

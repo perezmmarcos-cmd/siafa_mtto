@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN"
+ "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+<struts-config>
+	<form-beans>
+		<form-bean name="frmProcesoCierre" type="finanmadrid.forms.procesos.cierre.ProcesoCierreForm" />
+		<form-bean name="frmTraspasosManuales" type="finanmadrid.forms.procesos.traspasos.TraspasosManualesForm" />
+		<form-bean name="frmAmortizacionContable" type="finanmadrid.forms.contabilidad.AmortizacionContableForm" />
+		<form-bean name="frmExtraccionContable" type="finanmadrid.forms.contabilidad.ExtraccionContableForm" />
+		<form-bean name="frmConsultaLayoutSci" type="finanmadrid.forms.contabilidad.ConsultaLayoutSciForm" />
+		
+	</form-beans>
+	<action-mappings>
+		<action 
+			attribute="frmConsultaLayoutSci"
+			name="frmConsultaLayoutSci"
+			input="/contabilidad/consultaLayoutSci.jsp" 
+			scope="request" 
+			path="/ConsultaLayoutSci"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op"
+			validate="false">
+			<forward name="EXITO" path="/contabilidad/consultaLayoutSci.jsp"/>
+			<forward name="FALLA" path="/contabilidad/consultaLayoutSci.jsp"/>
+		</action>
+		
+		<action path="/extraccionContableFMM" 
+		    name="frmExtraccionContable" attribute="siafaForm"
+		    type="org.springframework.web.struts.DelegatingActionProxy"			 
+			scope="request" 
+			parameter="op"
+			validate="false">
+			<forward name="EXITO" path="contables.extranccion.fmm"/>
+			<forward name="FALLA" path="contables.extranccion.fmm"/>
+			<forward name="generaXml" path="/procesos/contables/GeneraContableXml.do"/>
+		</action>	
+
+		<action path="/extraccionContableCI" 
+		    name="frmExtraccionContable" attribute="siafaForm"
+		    type="org.springframework.web.struts.DelegatingActionProxy"			 
+			scope="request" 
+			parameter="op"
+			validate="false">
+			<forward name="EXITO" path="contables.extranccion.ci"/>
+			<forward name="FALLA" path="contables.extranccion.ci"/>
+		</action>
+
+
+		
+		<action attribute="frmProcesoCierre"
+			input="/mdoProcesos/cierre/procesoCierre.jsp" name="frmProcesoCierre"
+			scope="request" path="/procesos/procesoCierre"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/mdoProcesos/cierre/procesoCierre.jsp"/>
+			<forward name="FALLA" path="/mdoProcesos/cierre/procesoCierre.jsp"/>
+		</action>
+		<action path="/procesos/contables/traspasosManuales"
+			attribute="frmTraspasosManuales" name="frmTraspasosManuales"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op" scope="request" validate="false">
+			<forward name="traspasosManuales" path="contables.traspasosManuales"/>
+		</action>	
+		<action attribute="frmAmortizacionContable" name="frmAmortizacionContable"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			scope="request" validate="false" path="/amortizacionContable">
+			<forward name="EXITO" path="/mdoProcesos/contables/amortizacionContable.jsp"/>
+			<forward name="FALLA" path="/mdoProcesos/contables/amortizacionContable.jsp"/>
+		</action>	
+	</action-mappings>
+</struts-config>

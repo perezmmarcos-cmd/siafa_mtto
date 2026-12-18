@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlConsultaBitacoraXOper"
+		mutable="false">
+
+		<composite-id name="id" class="finanmadrid.persistencia.pojo.SqlConsultaBitacoraIvaXOperId">
+            <key-property name="numeroRecibo" type="java.lang.Long">
+                <column name="NUMERO_RECIBO" precision="3" scale="0" />
+            </key-property>
+            <key-property name="idOper" type="java.lang.Long">
+                <column name="ID_OPER" precision="6" scale="0" />
+            </key-property>
+        </composite-id>
+		<property name="idOper" type="java.lang.Long">
+			<column name="id_oper" precision="6" scale="0" />
+		</property>
+		<property name="numeroRecibo" type="java.lang.Long">
+			<column name="numero_recibo" precision="6" scale="0" />
+		</property>
+		<property name="valor" type="java.lang.Double">
+			<column name="valor" precision="6" scale="0" />
+		</property>
+		<property name="mensualidad" type="java.lang.Double">
+			<column name="mensualidad_ant" precision="6" scale="0" />
+		</property>
+		<property name="plazo" type="java.lang.Integer">
+			<column name="plazo_ant" precision="6" scale="0" />
+		</property>
+	</class>
+</hibernate-mapping>

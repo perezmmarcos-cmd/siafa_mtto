@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	<!-- OBJETOS CAPA WEB (ACTIONS) -->	
+	<bean name="/MenuActiva" class="finanmadrid.actions.activacion.ActivaAction" parent="/siafaBaseAction">
+		<property name="activaManejador" ref="activacionCenterManejador" />
+		<property name="activacionManejador" ref="activacionManejador" />
+		<property name="impresionManejador" ref="impresionManejador" />
+		<property name="datosVehiculoManejador" ref="datosVehiculoManejador" />
+		<property name="pagoOperacionManejador" ref="pagoOperacionManejador" />
+		<property name="catalogosManejador" ref="catalogosService"/>
+		<property name="emisionWsManejador" ref="emisionWsManejador"/>
+		<property name="expedientesManejador" ref="expedientesManejador"/>
+		<property name="multiCotizadorWsMurguiaManejador" ref="multiCotizadorWsMurguiaManejador"/>
+		<property name="segurosManejador" ref="segurosManejador"/>
+		<property name="filterService" ref="filterService"/>
+		<property name="impuestosManejador" ref="impuestosManejador" />
+		<property name="validacionExpedienteManejador" ref="validacionExpedienteManejador" />
+	</bean>
+	
+	<bean name="/solicitud/cancelacionSolicitudes" parent="/menuSiafaAction" class="finanmadrid.actions.solicitud.CancelacionSolicitudesAction">
+		<property name="cancelacionSolicitudesManejador" ref="cancelacionSolicitudesManejador" />
+	</bean>
+	
+	<bean name="/originacion/pagoOperaciones" class="finanmadrid.actions.originacion.PagoOperacionesAction" parent="/menuSiafaAction" scope="request">
+		<property name="pagoOperacionesManejador" ref="pagoOperacionesManejador"/>
+		<property name="estructuraVentasManejador" ref="estructuraVentasManejador"/>
+	</bean>
+	
+	<bean name="/originacion/regresoOperacion" class="finanmadrid.actions.originacion.RegresoOperacionAction" parent="/menuSiafaAction" scope="request">
+		<property name="pagoOperacionesManejador" ref="pagoOperacionesManejador"/>
+	</bean>
+	
+	<bean name="/originacion/cargaComprobante" class="finanmadrid.actions.originacion.CargaComprobanteAction" parent="/menuSiafaAction" scope="request">
+		<property name="pagoOperacionesManejador" ref="pagoOperacionesManejador"/>
+	</bean>
+	
+	<bean name="/originacion/cargaComprobanteLote" class="finanmadrid.actions.originacion.CargaComprobanteLoteAction" parent="/menuSiafaAction" scope="request">
+		<property name="pagoOperacionesManejador" ref="pagoOperacionesManejador"/>
+	</bean>
+	
+	<bean name="/originacion/activaciones" class="finanmadrid.actions.originacion.ActivacionesAction" parent="/menuSiafaAction" scope="request">
+		<property name="pagoOperacionesManejador" ref="pagoOperacionesManejador"/>
+		<property name="activacionesManejador" ref="activacionesManejador"/>
+		<property name="estructuraVentasManejador" ref="estructuraVentasManejador"/>
+	</bean>
+	
+	
+</beans>

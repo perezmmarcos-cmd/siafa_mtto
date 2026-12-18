@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" 
+	"http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+<struts-config>
+  <data-sources />
+  <form-beans >    
+    <form-bean name="frmInfEconomicaAval" type="finanmadrid.forms.apertura.pfisicas.aval.InfEconomicaAvalForm" />
+    <form-bean name="frmCuestionarioBuroAv" type="finanmadrid.forms.apertura.pfisicas.CuestionarioBuroForm" />   
+  </form-beans>  
+  <action-mappings > 
+  	 <action
+	      attribute="siafaForm" name="frmDatosGralesCliente" 
+	      input="datosGrales.AvalFisico" path="/DatosGeneralesAval" 	      
+	      type="org.springframework.web.struts.DelegatingActionProxy"
+	      scope="request"
+      	  validate="false">
+      <forward name="EXITO" path="datosGrales.AvalFisico" />
+      <forward name="FALLA" path="datosGrales.AvalFisico" />
+    </action>
+    
+    <action
+      attribute="frmInfLaboral"
+      input="/apertura/PFisicas/Aval/infLaboralAval.jsp"
+      name="frmInfLaboral"
+      path="/InfLaboralAval"
+      scope="request"
+      type="org.springframework.web.struts.DelegatingActionProxy"
+      validate="false">
+      <forward name="EXITO" path="/apertura/PFisicas/Aval/infLaboralAval.jsp" />
+      <forward name="FALLA" path="/apertura/PFisicas/Aval/infLaboralAval.jsp" />
+    </action>   
+    
+    <action
+      attribute="frmInfEconomica"
+      input="/apertura/PFisicas/Aval/infEconomicaAval.jsp"
+      name="frmInfEconomica"
+      path="/InfEconomicaAval"
+      scope="request"
+      type="finanmadrid.actions.apertura.pfisicas.aval.InfEconomicaAvalAction"
+      validate="false">
+      <forward name="EXITO" path="/apertura/PFisicas/Aval/infEconomicaAval.jsp" />
+      <forward name="FALLA" path="/apertura/PFisicas/Aval/infEconomicaAval.jsp" />
+    </action>
+     
+     <action
+      path="/CuestionarioBuroAv"
+      name="frmCuestionarioBuro"
+      attribute="frmCuestionarioBuro"
+      scope="request"
+      type="org.springframework.web.struts.DelegatingActionProxy"
+      input="/apertura/PFisicas/Aval/cuestionarioBuro.jsp"
+      validate="false">
+      <forward name="EXITO" path="/apertura/PFisicas/Aval/cuestionarioBuro.jsp" />
+      <forward name="FALLA" path="/apertura/PFisicas/Aval/cuestionarioBuro.jsp" />
+      <forward name="DOCUMENTO" path="/SolicitudBuroFisicaPDF" />
+    </action>
+    
+    <action
+      path="/SolicitudBuroAval"
+      scope="request"
+      type="finanmadrid.actions.apertura.pdf.aval.SolicitudBuroAction"
+      validate="false">
+      <forward name="EXITO" path="/SolicitudBuroFisicaPDF" />
+    </action>
+    <action
+      path="/SolicitudBuroFaxAval"
+      scope="request"
+      type="finanmadrid.actions.apertura.pdf.aval.SolicitudBuroAction"
+      validate="false">
+      <forward name="EXITO" path="/SolicitudBuroFaxPDF" />
+    </action>
+  </action-mappings>
+</struts-config>
+

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd">
+	
+	<bean name="consultaDetalle" class="finanmadrid.dominio.consultas.ConsultaDetalleManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="catManejador" ref="catsManejador"/>
+	</bean>
+
+	<bean name="criteriosConsultaManejador" parent="siafaManejador" class="finanmadrid.dominio.consultas.CriteriosConsultaManejador">
+		<property name="filterManejador" ref="filterService"/>
+		<property name="usuarioManejador" ref="usuarioManejador" />
+	</bean>
+
+	
+	<bean name="cambioEstatusManejador" parent="siafaManejador" class="finanmadrid.dominio.procesos.CambioEstatusManejador" lazy-init="true">
+		<property name="emisionWsManejador" ref="emisionWsManejador" />
+		<property name="facultadesManejador" ref="facultadesManejador" />
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+	</bean>
+
+	<bean name="consultaActualizaPolizaAutoManejador" parent="siafaManejador" class="finanmadrid.dominio.consultas.ConsultaActualizaPolizaAutoManejador" >
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+</beans>

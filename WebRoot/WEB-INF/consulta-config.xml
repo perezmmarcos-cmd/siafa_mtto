@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN"
+ "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+<struts-config>
+	<form-beans>
+		<form-bean name="expedientesAbiertosForm" type="finanmadrid.forms.consulta.ExpedientesAbiertosForm" />
+		<form-bean name="criteriosConsultaForm" type="finanmadrid.forms.consulta.CriteriosConsultaForm" />
+		<form-bean name="frmCriterios" type="finanmadrid.forms.consulta.ConsultaForm" />
+		
+		<form-bean name="frmTabla" type="finanmadrid.forms.consulta.TablaAmortizacionForm" />
+		<form-bean name="frmSimulador" type="finanmadrid.forms.consulta.SimuladorPagosForm" />
+		<form-bean name="frmCriteriosConsultaDetalle" type="finanmadrid.forms.consulta.CriteriosConsultaDetalleForm" />
+		<form-bean name="frmActualizarDomicilio" type="finanmadrid.forms.consulta.ActualizarDomicilioForm" />
+		<form-bean name="frmConsultaDeCobros" type="finanmadrid.forms.consulta.ConsultaCobrosForm" />
+  		<form-bean name="frmConsultaAutentica"  type="finanmadrid.forms.consulta.ConsultaAutenticacionesForm" />
+  		<form-bean name="frmConsultaObservForm"  type="finanmadrid.forms.consulta.ConsultaObservForm" />	
+  		<form-bean name="frmAmortizacion" type="finanmadrid.forms.consulta.AmortizacionForm" />
+   		<form-bean name="frmConsultaAvalForm" type="finanmadrid.forms.consulta.ConsultaAvalForm" />
+  		<form-bean name="frmConsultaReferForm" type="finanmadrid.forms.consulta.ConsultaReferForm" />
+  		<form-bean name="frmConsultaDocumForm" type="finanmadrid.forms.consulta.ConsultaDocumForm" />
+  		<form-bean name="frmCambioEstatusForm" type="finanmadrid.forms.consulta.CambioEstatusForm" />	
+  		<form-bean name="frmActualizacionRfcCurpCartera" type="finanmadrid.forms.consulta.ActualizacionRfcCurpCarteraForm" />
+  		<form-bean name="frmConsultaActualizaPolizaAutoForm" type="finanmadrid.forms.consulta.ConsultaActualizaPolizaAutoForm" />	
+  		<form-bean name="frmConsultaRenovacionesSeguros" type="finanmadrid.forms.consulta.ConsultaRenovacionesSegurosForm" />	
+  		<form-bean name="frmConsultaCampania" type="finanmadrid.forms.seguros.ConsultaCampaniasSegurosForm" />
+  		<form-bean name="frmResultadosCampaniaTelefonica" type="finanmadrid.forms.consulta.ResultadosCampaniaTelefonicaForm" />
+  		<form-bean name="frmConsultaErroresRenovaSeguros" type="finanmadrid.forms.consulta.ConsultaErroresRenovaSegurosForm" />
+  		<form-bean name="frmSeguimentoOperaciones" type="finanmadrid.forms.seguimiento.SeguimientoOperacionesForm" />
+  		<form-bean name="frmConsultaExpedientePucBuc" type="finanmadrid.forms.consulta.ConsultaExpedientePucBucForm" />
+  		<form-bean name="frmComprobantesDomicilioForm" type="finanmadrid.forms.consulta.ComprobantesDomicilioForm" />
+  		<form-bean name="frmConsultarTrazasSeguros" type="finanmadrid.forms.seguros.ConsultarTrazasSegurosForm" />
+  		
+  		<form-bean name="frmAccionistasEditar" type="finanmadrid.forms.consulta.AccionistasEditarForm"/>	
+  		
+  	</form-beans>
+
+	<action-mappings>
+		
+		<action attribute="frmAmortizacion"
+			input="/consultas/amortizacion.jsp" name="frmAmortizacion"
+			scope="request" path="/Amortizacion"
+			type="finanmadrid.actions.consulta.AmortizacionAction"
+			validate="false">
+			<forward name="EXITO" path="/consultas/amortizacion.jsp" />
+			<forward name="FALLA" path="/consultas/amortizacion.jsp" />
+		</action>
+		<action 
+		    path="/criteriosConsulta"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="criteriosConsultaForm"
+			attribute="siafaForm"
+			input="/consultas/menuCriteriosConsulta.jsp"
+			parameter="op" 
+			scope="request"
+			validate="false">
+			<forward name="EXITO" path="/consultas/menuCriteriosConsulta.jsp" redirect="false" />
+			<forward name="FALLA" path="/consultas/menuCriteriosConsulta.jsp" redirect="false" />
+		</action>
+		
+		<action 
+		    path="/ExpedientesAbiertosAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="expedientesAbiertosForm"
+			attribute="siafaForm"
+			input="/consultas/expedientesAbiertos.jsp"
+			parameter="op" 
+			scope="request"
+			validate="false">
+			<forward name="EXITO" path="/consultas/expedientesAbiertos.jsp" redirect="false" />
+			<forward name="FALLA" path="/consultas/expedientesAbiertos.jsp" redirect="false" />
+		</action>
+		
+		
+		<action attribute="frmCriterios"
+			input="/consultas/menuCriterios.jsp" name="frmCriterios"
+			scope="request" path="/CiteQuery"
+			type="finanmadrid.actions.consulta.CriterioAction"
+			validate="false">
+			<forward name="EXITO" path="/consultas/menuCriterios.jsp" />
+			<forward name="FALLA" path="/consultas/menuCriterios.jsp" />
+		</action>
+		<action attribute="frmTabla"
+			input="/consultas/tablaAmortizacion.jsp" name="frmTabla"
+			scope="request" path="/consultas/Tabla"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO"
+				path="/consultas/tablaAmortizacion.jsp" />
+			<forward name="FALLA"
+				path="/consultas/tablaAmortizacion.jsp" />
+		</action>
+		<action attribute="frmSimulador"
+			input="/consultas/simuladorPagos.jsp" name="frmSimulador"
+			scope="request" path="/consultas/Simulador"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/consultas/simuladorPagos.jsp" />
+			<forward name="FALLA" path="/consultas/simuladorPagos.jsp" />
+		</action>
+		<action path="/consultas/ConsultaD" input="/consultas/ConsultaDetalle.jsp"
+			name="frmCriteriosConsultaDetalle" attribute="siafaForm"
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/consultas/ConsultaDetalle.jsp" />
+			<forward name="FALLA" path="/consultas/ConsultaDetalle.jsp" />
+		</action>
+		<!-- ************************************ -->
+		<action attribute="frmActualizarDomicilio"
+			input="/consultas/ActualizarDomicilio.jsp" name="frmActualizarDomicilio"
+			scope="request" path="/consultas/ActualizarDomicilio"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/consultas/ActualizarDomicilio.jsp" />
+			<forward name="FALLA" path="/consultas/ActualizarDomicilio.jsp" />
+		</action>
+		<action 
+		    attribute="frmActualizacionRfcCurpCartera"
+		    name="frmActualizacionRfcCurpCartera"
+			input="/consultas/ActualizacionRfcCurpCartera.jsp" 
+			scope="request" 
+			path="/consultas/ActualizacionRfcCurpCartera"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/consultas/ActualizacionRfcCurpCartera.jsp" />
+			<forward name="FALLA" path="/consultas/ActualizacionRfcCurpCartera.jsp" />
+		</action>
+		
+		<action attribute="frmConsultaDeCobros" name="frmConsultaDeCobros"
+			input="/consultas/ConsultaCobros.jsp" path="/consultas/ConsultaCobros"
+			type="finanmadrid.actions.consulta.ConsultaCobrosAction"
+			validate="false">
+			<forward name="EXITO" path="/consultas/ConsultaCobros.jsp" />
+			<forward name="FALLA" path="/consultas/ConsultaCobros.jsp" />
+		</action>
+		<action
+			path="/consultas/cambioEstatusAction" 
+			attribute="siafaForm" name="frmCambioEstatusForm" 
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op"
+			validate="false">
+			<forward name="EXITO" path="prs.cambioEstatus" redirect="false" />
+			<forward name="FALLA" path="prs.cambioEstatus" redirect="false" />
+		</action>	
+		<action path="/ConsultaAutenticaciones" scope="request"  validate="false" parameter="op"     		      			
+      		name="frmConsultaAutentica" attribute="frmConsultaAutentica"      		
+      		type="org.springframework.web.struts.DelegatingActionProxy">
+      		<forward name="EXITO" path="/consultas/consultaAutenticaciones.jsp" />
+      		<forward name="FALLA" path="/consultas/consultaAutenticaciones.jsp" />
+    	</action>
+    	<!-- 
+    	<action
+      		attribute="frmConsultaObservForm"
+   			input="/consultas/consultaObserv.jsp"
+      		name="frmConsultaObservForm"
+      		path="/consultas/ConsultaObserv"
+      		scope="request"
+      		type="finanmadrid.actions.consulta.ConsultaObservAction"
+      		validate="false">
+      		<forward name="EXITO" path="/consultas/consultaObserv.jsp" />
+      		<forward name="FALLA" path="/consultas/consultaObserv.jsp" />
+    	</action>
+    	 -->
+    	<action path="/consultas/ConsultaObserv"
+				name="frmConsultaObservForm" 
+				attribute="frmConsultaObservForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/consultas/consultaObserv.jsp" />
+				<forward name="FALLA" path="/consultas/consultaObserv.jsp" />
+		</action>	
+    	
+    	
+    	<action
+      		attribute="frmConsultaAvalForm"
+      			input="/consultas/consultaAval.jsp"
+      		name="frmConsultaAvalForm"
+      		path="/consultas/ConsultaAval"
+      		scope="request"
+      		type="finanmadrid.actions.consulta.ConsultaAvalAction"
+      		validate="false">
+      		<forward name="EXITO" path="/consultas/consultaAval.jsp" />
+      		<forward name="FALLA" path="/consultas/consultaAval.jsp" />
+    	</action>
+    	<action input="/consultas/consultaRefer.jsp"
+      		 
+      		name="frmConsultaReferForm" attribute="frmConsultaReferForm"
+      		path="/consultas/ConsultaRefer"
+      		scope="request"
+      		type="finanmadrid.actions.consulta.ConsultaReferAction"
+      		validate="false">
+      		<forward name="EXITO" path="/consultas/consultaRefer.jsp" />
+      		<forward name="FALLA" path="/consultas/consultaRefer.jsp" />
+    	</action>
+    	<action path="/consultas/ConsultaDocum"
+    		input="/consultas/muestraDocum.jsp"
+      		attribute="frmConsultaDocumForm" name="frmConsultaDocumForm"
+      		scope="request"
+      		type="org.springframework.web.struts.DelegatingActionProxy"
+      		validate="false">
+      		<forward name="EXITO" path="/consultas/muestraDocum.jsp" />
+      		<forward name="FALLA" path="/consultas/muestraDocum.jsp" />
+    	</action>
+    	
+    	<action path="/ComprobantesDomicilioAction"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmComprobantesDomicilioForm" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="/consultas/comprobanteDomicilio.jsp" />
+			<forward name="FALLA" path="/consultas/comprobanteDomicilio.jsp" />
+		</action>	
+    	
+    	
+    	<action path="/ConsultaExpedientesPucBucAction"
+    		input="/consultaExpedientesPucBuc.jsp"
+      		attribute="frmConsultaExpedientePucBuc" 
+      		name="frmConsultaExpedientePucBuc"
+      		scope="request"
+      		type="org.springframework.web.struts.DelegatingActionProxy"
+      		validate="false">
+      		<forward name="EXITO" path="/consultas/consultaExpedientesPucBuc.jsp" />
+      		<forward name="FALLA" path="/consultas/consultaExpedientesPucBuc.jsp" />
+    	</action>
+    	
+    	<action
+      		path="/ConsultaActualizaPolizaAutoAction"
+      		input="/consultas/consultaActualizaPolizaAuto.jsp"
+      		attribute="frmConsultaActualizaPolizaAutoForm"
+      	    name="frmConsultaActualizaPolizaAutoForm"
+      		scope="request"
+      		type="org.springframework.web.struts.DelegatingActionProxy"
+      		validate="false">
+      		<forward name="EXITO" path="/consultas/consultaActualizaPolizaAuto.jsp" />
+      		<forward name="FALLA" path="/consultas/consultaActualizaPolizaAuto.jsp" />
+    	</action>
+    	
+    	
+		<action
+			path="/ConsultaRenovacionesSeguros"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmConsultaRenovacionesSeguros" 
+			attribute="frmConsultaRenovacionesSeguros"
+			input="/consultas/consultaRenovacionesSeguros.jsp"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/consultas/consultaRenovacionesSeguros.jsp" 	redirect="false" />
+				<forward name="FALLA"     path="/consultas/consultaRenovacionesSeguros.jsp" 	redirect="false" />
+		</action>
+
+		<action
+			path="/ConsultaCampaniaSeguros"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmConsultaCampania" 
+			attribute="frmConsultaCampania"
+			input="/consultas/ConsultaCampaniasRenova.jsp"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/consultas/ConsultaCampaniasRenova.jsp" 	redirect="false" />
+				<forward name="FALLA"     path="/consultas/ConsultaCampaniasRenova.jsp" 	redirect="false" />
+				<forward name="DETALLE"   path="/consultas/DetalleCampaniasRenova.jsp" 	redirect="false" />
+		</action>
+		
+		<action
+			path="/ConsultarTrazasSegurosAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmConsultarTrazasSeguros" 
+			attribute="siafaForm"
+			input="/consultas/consultarTrazasSegu.jsp"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/consultas/consultarTrazasSegu.jsp" 	redirect="false" />
+				<forward name="FALLA"     path="/consultas/consultarTrazasSegu.jsp" 	redirect="false" />
+		</action>
+
+		<action
+			path="/ResultadosCampaniaTelefonica"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmResultadosCampaniaTelefonica" 
+			attribute="frmResultadosCampaniaTelefonica"
+			input="/consultas/resultadosCampaniaTelefonica.jsp"
+			scope="request"
+			validate="false">
+			<forward name="EXITO" path="/consultas/resultadosCampaniaTelefonica.jsp" redirect="false" />
+			<forward name="FALLA" path="/consultas/resultadosCampaniaTelefonica.jsp" redirect="false" />
+		</action>
+		<action
+			path="/consultaErroresCargaArchivos"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmConsultaErroresRenovaSeguros" 
+			attribute="frmConsultaErroresRenovaSeguros"
+			input="/consultas/consultaErroresCargaArchivo.jsp"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/consultas/consultaErroresCargaArchivo.jsp" 	redirect="false" />
+				<forward name="FALLA"     path="/consultas/consultaErroresCargaArchivo.jsp" 	redirect="false" />
+		</action>
+		<action input="/consultas/SeguimientoOperaciones.jsp" 
+				attribute="siafaForm" name="frmSeguimentoOperaciones"
+				scope="request"
+				path="/seguimiento/seguimientoOperaciones"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+			<forward name="EXITO" path="/consultas/SeguimientoOperaciones.jsp" />
+			<forward name="DOCUM" path="/consultas/ConsultaDocum.do" />
+			<forward name="CARGA_OBS" path="/catalogos/editarObsSeguimiento.jsp" />
+			<forward name="MOSTRAR_HISTORIA" path="/catalogos/mostrarHistObsSeguim.jsp" />
+		</action>    	
+		
+		<action path="/AccionistasEditarAction"
+				name="frmAccionistasEditar" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/consultas/accionistasEditar.jsp" redirect="false" />
+				<forward name="FALLA" path="/consultas/accionistasEditar.jsp" redirect="false" />
+		</action>
+
+    	
+	</action-mappings>
+</struts-config>

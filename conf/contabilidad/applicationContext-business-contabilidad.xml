@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop 
+			http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx 
+           	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+	
+	<bean name="contabilidadManejador" class="finanmadrid.dominio.contabilidad.ContabilidadManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterService" ref="filterService"/>
+		<property name="lectorExcelVentaCartera" ref="lectorExcel" />
+		<property name="archivosManejador" ref="archivosManejador" />
+		<property name="comisionAperturaManejador" ref="comisionAperturaManejador" />
+		<property name="parametrosSistemaManejador" ref="parametrosSistemaManejador"/>
+	</bean>
+	
+	<bean name="contabilidadLoteManejador" class="finanmadrid.dominio.contabilidad.ContabilidadLoteManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterService" ref="filterService"/>
+		<property name="contabilidadManejador" ref="contabilidadManejador"/>
+	</bean>
+	
+	<bean name="provisionInteresesManejador" class="finanmadrid.dominio.procesos.cierre.ProvisionInteresesManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterManejador" ref="filterService"/>
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+	</bean>
+	
+	<bean name="procesoCierreDiaSeisManejador" class="finanmadrid.dominio.procesos.cierre.ProcesoCierreDiaSeisManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterService" ref="filterService"/>
+		<property name="contabilidadLoteManejador" ref="contabilidadLoteManejador" />
+	</bean>
+		
+
+	<bean name="extraccionContableManejador" class="finanmadrid.dominio.contabilidad.ExtraccionContableManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean name="asientosTxtManejador" class="finanmadrid.dominio.contabilidad.AsientosTxtManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterService" ref="filterService"/>
+		<property name="contabilidadManejador" ref="contabilidadManejador"/>
+	</bean>					
+
+	<bean name="traspasosContablesManejador" class="finanmadrid.dominio.procesos.contables.TraspasosContablesManejador" parent="siafaManejador" lazy-init="true">
+		<property name="contabilidadManejador" ref="contabilidadManejador"/>
+	</bean>
+	
+	
+	<bean name="traspasoACarteraManejador" class="finanmadrid.dominio.procesos.cierre.TraspasosACarteraManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterService" ref="filterService"/>
+		<property name="contabilidadLoteManejador" ref="contabilidadLoteManejador" />
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+	</bean>
+	
+	<bean name="traspasosAVigenteManejador" class="finanmadrid.dominio.procesos.cierre.TraspasosACarteraVigenteManejador" parent="traspasoACarteraManejador" lazy-init="true">
+	</bean>
+	
+	<bean name="traspasoAVencidaManejador" class="finanmadrid.dominio.procesos.cierre.TraspasosACarteraVencidaManejador" parent="traspasoACarteraManejador" lazy-init="true">
+	</bean>
+
+	<bean name="procesoCierreManejador" class="finanmadrid.dominio.contabilidad.cierre.ProcesoCierreManejador" parent="siafaManejador" lazy-init="true">
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+		<property name="comisionCedidaManejador" ref="comisionCedidaManejador" />
+		<property name="comisionAperturaManejador" ref="comisionAperturaManejador" />
+		<property name="provisionInteresesManejador" ref="provisionInteresesManejador" />
+		<property name="traspasoAVencidaManejador" ref="traspasoAVencidaManejador" />
+		<property name="procesoCierreDiaSeisManejador" ref="procesoCierreDiaSeisManejador" />
+		<property name="traspasosAVigenteManejador" ref="traspasosAVigenteManejador" />
+		<property name="filterService" ref="filterService" />
+		<property name="batchCalculoCatManejador" ref="batchCalculoCatManejador" />
+		<property name="saneamientoManejador" ref="saneamientoManejador" />
+		<property name="eprcManejador" ref="eprcManejador" />
+		<property name="saldosCierreManejador" ref="saldosCierreManejador" />
+		<property name="cobrosMoratoriosManejador" ref="cobrosMoratoriosManejador" />
+		
+	</bean>
+	
+	<bean name="saneamientoManejador" class="finanmadrid.dominio.contabilidad.cierre.SaneamientoManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+		<property name="contabilidadLoteManejador" ref="contabilidadLoteManejador" />
+	</bean>	
+	
+	
+	<bean name="consultasContabilidadManejador" class="finanmadrid.dominio.contabilidad.ConsultasContabilidadManejador" parent="siafaManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />
+	</bean>	
+	
+
+</beans>

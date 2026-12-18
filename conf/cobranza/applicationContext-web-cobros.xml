@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+        http://www.springframework.org/schema/tx 
+        http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+
+	<!-- reversos -->
+	<bean name="/procesos/cobros/ReversoCobros" class="finanmadrid.actions.procesos.cobros.ReversoCobrosAction" parent="/siafaBaseAction" scope="request">
+		<property name="reversoCobrosManejador" ref="reversoCobrosManejador" />
+		<property name="reversoDetalleCobrosManejador" ref="reversoDetalleCobrosManejador" />
+		<property name="consultasOperacionesManejador" ref="consultasOperacionesManejador" />
+		<property name="cobranzaConsultasManejador" ref="cobranzaConsultasManejador" />
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+		<!-- cobros -->
+	<bean name="/mdoProcesos/cobros/CargaCobros" class="finanmadrid.actions.procesos.cobros.CargaCobrosAction" parent="/siafaBaseAction" scope="request">
+		<property name="cargaCobrosManejador" ref="cargaCobrosManejador"/>
+	</bean>
+	
+	<bean name="/mdoProcesos/cobros/GeneraDomiciliado" class="finanmadrid.actions.procesos.cobros.GeneraDomiciliadoAction" parent="/siafaBaseAction" scope="request">
+		<property name="generaDomiciliadoManejador" ref="generaDomiciliadoManejador"/>
+	</bean>
+	
+	<bean name="/mdoProcesos/cobros/ConsultaCobros" parent="/siafaBaseAction" class="finanmadrid.actions.procesos.cobros.ConsultaCobrosAction" scope="request">
+		<property name="consultaManejador" ref="consultaCobrosManejador" />
+		<property name="aplicacionCobrosBatchManejador" ref="aplicacionCobrosBatchManejador" />
+		<property name="catalogosService" ref="catalogosService" />
+	</bean>
+	
+	
+	<bean name="/mdoProcesos/cobros/CalculaLiquidacion" parent="/siafaBaseAction" class="finanmadrid.actions.procesos.cobros.CalculaLiquidacionAction" scope="request">
+		<property name="liquidacionManejador" ref="liquidacionManejador" />
+		<property name="filterService" ref="filterService" />
+	</bean>
+
+
+	<bean name="/Moratorios" class="finanmadrid.actions.procesos.cobros.MoratoriosAction" parent="/siafaBaseAction" scope="request">
+		<property name="moraManejador" ref="moraManejador"/>
+		<property name="cobrosMoratoriosManejador" ref="cobrosMoratoriosManejador"/>
+		<property name="filterService" ref="filterService" />
+		<property name="cobranzaConsultasManejador" ref="cobranzaConsultasManejador" />
+	</bean>
+	
+	<bean name="/mdoProcesos/cobros/CalculaMoratorios" class="finanmadrid.actions.procesos.cobros.CalculaMoratoriosAction" parent="/siafaBaseAction" scope="request">
+		<property name="moraManejador" ref="moraManejador"/>
+		<property name="cobrosMoratoriosManejador" ref="cobrosMoratoriosManejador"/>
+	</bean>
+	
+	<bean name="/consultas/Simulador" class="finanmadrid.actions.consulta.SimuladorPagosAction" parent="/siafaBaseAction" scope="request">
+		<property name="simuladorPagosManejador" ref="simuladorPagosManejador"/>
+		<property name="amortizacionManejador" ref="amortizacionManejador"/>
+	</bean>
+	
+	<bean name="/mdoProcesos/cobros/ConteoCobrosPorAplicar" class="finanmadrid.actions.procesos.cobros.ConteoCobrosPorAplicarAction" parent="/siafaBaseAction" scope="request">
+		<property name="consultaCobrosManejador" ref="consultaCobrosManejador"/>
+		<property name="extraccionContableManejador" ref="extraccionContableManejador"/>
+		<property name="reportesContabilidadManejador" ref="reportesContabilidadManejador"/>
+	</bean>
+	
+	<bean name="/procesos/cobros/PagosManuales" class="finanmadrid.actions.procesos.cobros.PagosManualesAction" parent="/siafaBaseAction" scope="request">
+			<property name="pagosManualesManejador" ref="pagosManualesManejador"/>
+			<property name="archivosManejador" ref="archivosManejador"/>
+	</bean>
+       
+     <bean name="/GeneradorDetalleAmortizacion" class="finanmadrid.actions.catalogos.GeneradorDetalleAmortizacion.GeneradorDetalleAmortizacionAction" parent="/menuSiafaAction" scope="request">
+		<property name="amortizacionHistoricaLoteManejador" ref="amortizacionHistoricaLoteManejador"/>
+		<property name="cobrosDetalleBatchManejador" ref="cobrosDetalleBatchManejador"/>
+	</bean>   
+
+     <bean name="/DifiereMensualidadBatch" class="finanmadrid.actions.catalogos.DifiereMensualidadBatchAction" parent="/menuSiafaAction" scope="request">
+		<property name="difiereMensualidadLoteManejador" ref="difiereMensualidadLoteManejador"/>
+		<property name="difiereMensualidadManejador" ref="difiereMensualidadManejador"/>
+		<property name="cobranzaConsultasManejador" ref="cobranzaConsultasManejador" />
+		<property name="pucBucWsManejador" ref="pucBucWsManejador" />
+		
+		<property name="mensualidadManejador" ref="mensualidadManejador" />
+		<property name="amortizacionManejador" ref="amortizacionManejador" />
+		<property name="consultasAmortizacionesManejador" ref="consultasAmortizacionesManejador" />
+		<property name="cotizacionesManejador" ref="cotizacionesManejador" />
+		<property name="amortizacionProporcionesManejador" ref="amortizacionProporcionesManejador" />
+		<property name="amortizacionDetalleManejador" ref="amortizacionDetalleManejador" />
+		
+	</bean> 
+	
+	<bean name="/mdoProcesos/cobros/ConsultaCobrosAplicados" class="finanmadrid.actions.procesos.cobros.ConsultaCobrosAplicadosAction" parent="/siafaBaseAction" scope="request">
+			<property name="filterService" ref="filterService" />
+			<property name="catalogosService" ref="catalogosService" />
+	</bean>
+	 
+	<bean name="/mdoProcesos/cobros/AsientosEditablesAction" class="finanmadrid.actions.procesos.cobros.AsientosEditablesAction" parent="/siafaBaseAction" scope="request">
+			<property name="filterService" ref="filterService" />
+			<property name="catalogosService" ref="catalogosService" />
+			<property name="contabilidadManejador" ref="contabilidadManejador" />
+	</bean>
+	
+	<bean name="/ventaCarteraAction" class="finanmadrid.actions.procesos.cobros.VentaCarteraAction" parent="/siafaBaseAction" scope="request">
+			<property name="filterService" ref="filterService" />
+			<property name="catalogosService" ref="catalogosService" />
+			<property name="contabilidadManejador" ref="contabilidadManejador" />
+			<property name="archivosManejador" ref="archivosManejador" />
+			<property name="reporteCarterasManejador" ref="reporteCarterasManejador" />
+	</bean>
+	       
+</beans>
+

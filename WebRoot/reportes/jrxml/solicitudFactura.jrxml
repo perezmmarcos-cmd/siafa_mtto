@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="612" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<parameter name="facturado" class="java.lang.String"/>
+	<parameter name="nombre" class="java.lang.String"/>
+	<parameter name="numContrato" class="java.lang.String"/>
+	<parameter name="apPaterno" class="java.lang.String"/>
+	<parameter name="apMaterno" class="java.lang.String"/>
+	<parameter name="rfc" class="java.lang.String"/>
+	<parameter name="curp" class="java.lang.String"/>
+	<parameter name="entidadFederativa" class="java.lang.String"/>
+	<parameter name="municipio" class="java.lang.String"/>
+	<parameter name="calle" class="java.lang.String"/>
+	<parameter name="numExterior" class="java.lang.String"/>
+	<parameter name="numInterior" class="java.lang.String"/>
+	<parameter name="colonia" class="java.lang.String"/>
+	<parameter name="cp" class="java.lang.String"/>
+	<parameter name="correo" class="java.lang.String"/>
+	<parameter name="telefono" class="java.lang.String"/>
+	<parameter name="nombreCompleto" class="java.lang.String"/>
+	<parameter name="fechaLugar" class="java.lang.String"/>
+	<parameter name="logo" class="java.lang.String"/>
+	<field name="field1" class="java.lang.String"/>
+	<variable name="variable1" class="java.lang.String"/>
+	<variable name="variable2" class="java.lang.String"/>
+	<variable name="variable3" class="java.lang.String"/>
+	<title>
+		<band height="73" splitType="Stretch">
+			<line>
+				<reportElement x="363" y="53" width="205" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="417" y="53" width="100" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="12" isBold="true" pdfFontName="Times-BoldItalic"/>
+				</textElement>
+				<text><![CDATA[Lugar y Fecha]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="363" y="38" width="205" height="18"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{fechaLugar}]]></textFieldExpression>
+			</textField>
+			<image scaleImage="FillFrame">
+				<reportElement x="2" y="0" width="144" height="73"/>
+				<imageExpression class="java.lang.String"><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement stretchType="RelativeToTallestObject" mode="Transparent" x="501" y="8" width="75" height="20" forecolor="#FFFFFF"/>
+				<textElement>
+					<font fontName="Arial Black" size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<text><![CDATA[Pag 13-14]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="679" splitType="Stretch">
+			<staticText>
+				<reportElement x="33" y="334" width="129" height="22"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[*Número de Contrato:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="33" y="355" width="138" height="30"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[*Nombre o Razón Social:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="36" y="387" width="129" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="10" isItalic="true" pdfFontName="Times-Italic" pdfEncoding="Cp1252"/>
+				</textElement>
+				<text><![CDATA[Apellido Paterno]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="212" y="387" width="120" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="10" isItalic="true" pdfFontName="Times-Italic"/>
+				</textElement>
+				<text><![CDATA[Apellido Materno]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="375" y="387" width="144" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="10" isItalic="true" pdfFontName="Times-Italic"/>
+				</textElement>
+				<text><![CDATA[Nombre(s)]]></text>
+			</staticText>
+			<line>
+				<reportElement x="137" y="350" width="250" height="1"/>
+			</line>
+			<line>
+				<reportElement x="33" y="389" width="495" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="33" y="410" width="40" height="23"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[*R.F.C.]]></text>
+			</staticText>
+			<line>
+				<reportElement x="66" y="426" width="201" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="269" y="411" width="54" height="20"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[C.U.R.P.]]></text>
+			</staticText>
+			<line>
+				<reportElement x="312" y="427" width="216" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="33" y="436" width="106" height="23"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[*Entidad Federativa:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="33" y="461" width="129" height="19"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[*Delegación o Municipio:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="31" y="484" width="35" height="21"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[*Calle:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="33" y="508" width="100" height="28"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[*NúmeroExterior:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="269" y="508" width="99" height="20"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Número Interior:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="133" y="453" width="395" height="1"/>
+			</line>
+			<line>
+				<reportElement x="157" y="477" width="371" height="1"/>
+			</line>
+			<line>
+				<reportElement x="66" y="501" width="464" height="1"/>
+			</line>
+			<line>
+				<reportElement x="117" y="524" width="150" height="1"/>
+			</line>
+			<line>
+				<reportElement x="348" y="523" width="180" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="33" y="533" width="50" height="28"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[*Colonia:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="75" y="550" width="290" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="366" y="533" width="28" height="20"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[*CP:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="387" y="549" width="141" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="33" y="555" width="106" height="20"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[*Correo electronico:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="124" y="572" width="180" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="304" y="556" width="91" height="20"/>
+				<textElement>
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Lada - Telefono:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="379" y="572" width="149" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="43" y="587" width="28" height="28"/>
+				<textElement>
+					<font fontName="Palatino Linotype" isBold="true" isItalic="true" pdfFontName="Times-Italic"/>
+				</textElement>
+				<text><![CDATA[Nota: ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="70" y="587" width="106" height="28"/>
+				<textElement>
+					<font fontName="Palatino Linotype" isBold="false" isItalic="true" pdfFontName="Times-Italic"/>
+				</textElement>
+				<text><![CDATA[* Datos obligatorios]]></text>
+			</staticText>
+			<line>
+				<reportElement x="144" y="654" width="270" height="1"/>
+			</line>
+			<staticText>
+				<reportElement x="216" y="655" width="132" height="24"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" isBold="true" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[NOMBRE Y FIRMA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2" y="36" width="566" height="92"/>
+				<textElement textAlignment="Justified">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Finanmadrid México, S.A. de C.V., SOFOM, E.R., por medio del presente solicita su autorizacion para realizar la facturación de su crédito automotriz, para fines de informacion  al Sistema de Administración Tributaria (SAT) , el cual se relizara de manera mensual de acuerdo a los pagos e intereses devengados o vencidos, así, mismo si usted es una persona moral y fisica con actividad empresarial o profesional, que esta dada de alta ante la Secretaria de Hacienda y Credito Público por su organismo centralizado Sistema de Administración Tributaria (SAT),  le servira para poder relizar su comprobación de gastos deducibles del crédito  automotriz. 
+]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="375" y="372" width="144" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{nombre}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="149" y="333" width="153" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{numContrato}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="36" y="372" width="129" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{apPaterno}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="212" y="372" width="120" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{apMaterno}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="90" y="408" width="148" height="20"/>
+				<textElement textAlignment="Left">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{rfc}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="334" y="410" width="159" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{curp}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="146" y="436" width="233" height="20"/>
+				<textElement textAlignment="Left">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{entidadFederativa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="166" y="460" width="236" height="20"/>
+				<textElement textAlignment="Left">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{municipio}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="90" y="484" width="218" height="20"/>
+				<textElement textAlignment="Left">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{calle}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="133" y="507" width="124" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{numExterior}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="384" y="506" width="133" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{numInterior}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="90" y="533" width="187" height="20"/>
+				<textElement textAlignment="Left">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{colonia}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="405" y="532" width="95" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{cp}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="146" y="555" width="134" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{correo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="394" y="555" width="129" height="20"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{telefono}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="149" y="635" width="265" height="28"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[$P{nombreCompleto}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="275" y="278" width="124" height="20"/>
+				<box>
+					<pen lineWidth="1.0" lineColor="#666666"/>
+					<topPen lineWidth="1.0" lineColor="#666666"/>
+					<leftPen lineWidth="1.0" lineColor="#666666"/>
+					<bottomPen lineWidth="1.0" lineColor="#666666"/>
+					<rightPen lineWidth="1.0" lineColor="#666666"/>
+				</box>
+				<textElement textAlignment="Center" lineSpacing="Single" markup="html">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[($P{facturado}.equals("0")) ? "X" : " "]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="30" y="130" width="538" height="122"/>
+				<textElement textAlignment="Justified">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[1.Al aceptar la facturacion de su crédito automotriz necesitaremos nos proporcione su domicilio fiscal y la direccion electronica donde requiere se le haga llegar la factura.
+2.Al rechazar la autoriacion de faturacion de su crédito automotriz, estaremos considerándolo como una venta al publico en general.
+3.En caso de solicitar su facturacion posteriormente, se generara su primera factura a partir del proximo mes siguiente a la fecha de solicitud, cabe mencionar que no existira responsabilidad de la empresa en generar facturas anteriores a este respecto.
+4.Favor de indicar a travez de una "X" si autoriza ó rechaza la facturacion de su crédito automotriz:
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="FixRelativeToBottom" mode="Transparent" x="30" y="283" width="538" height="49" forecolor="#000000" backcolor="#FFFFFF"/>
+				<box topPadding="3" leftPadding="3" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="0.0" lineStyle="Solid" lineColor="#333333"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#333333"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#333333"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#333333"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#333333"/>
+				</box>
+				<textElement textAlignment="Justified" verticalAlignment="Top" rotation="None" lineSpacing="Single" markup="none">
+					<font fontName="Palatino Linotype" size="11" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" pdfFontName="Times-Roman" pdfEncoding="Cp1252" isPdfEmbedded="false"/>
+				</textElement>
+				<text><![CDATA[
+5.En caso de aceptación favor de llenar los siguientes datos que serviran de base para el llenado de su factura:
+    					                                              							]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="154" y="258" width="121" height="20"/>
+				<box>
+					<pen lineWidth="1.0" lineColor="#666666"/>
+					<topPen lineWidth="1.0" lineColor="#666666"/>
+					<leftPen lineWidth="1.0" lineColor="#666666"/>
+					<bottomPen lineWidth="1.0" lineColor="#666666"/>
+					<rightPen lineWidth="1.0" lineColor="#666666"/>
+				</box>
+				<textElement textAlignment="Center" lineSpacing="Single" markup="styled">
+					<font fontName="Palatino Linotype" size="11" isBold="true" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Acepto Facturación ]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="154" y="278" width="121" height="20"/>
+				<box>
+					<pen lineWidth="1.0" lineColor="#666666"/>
+					<topPen lineWidth="1.0" lineColor="#666666"/>
+					<leftPen lineWidth="1.0" lineColor="#666666"/>
+					<bottomPen lineWidth="1.0" lineColor="#666666"/>
+					<rightPen lineWidth="1.0" lineColor="#666666"/>
+				</box>
+				<textElement textAlignment="Center" lineSpacing="Single" markup="html">
+					<font fontName="Palatino Linotype" size="11" pdfFontName="Times-Roman"/>
+				</textElement>
+				<textFieldExpression class="java.lang.String"><![CDATA[($P{facturado}.equals("1")) ? "X" : " "]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="275" y="258" width="124" height="20"/>
+				<box>
+					<pen lineWidth="1.0" lineColor="#666666"/>
+					<topPen lineWidth="1.0" lineColor="#666666"/>
+					<leftPen lineWidth="1.0" lineColor="#666666"/>
+					<bottomPen lineWidth="1.0" lineColor="#666666"/>
+					<rightPen lineWidth="1.0" lineColor="#666666"/>
+				</box>
+				<textElement textAlignment="Center" lineSpacing="Single" markup="html">
+					<font fontName="Palatino Linotype" size="11" isBold="true" isItalic="false" isUnderline="false" pdfFontName="Times-Roman"/>
+				</textElement>
+				<text><![CDATA[Rechazo Facturación]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="112" y="9" width="347" height="17"/>
+				<textElement textAlignment="Center">
+					<font fontName="Palatino Linotype" size="12" isBold="true" isItalic="false" pdfFontName="Times-Bold"/>
+				</textElement>
+				<text><![CDATA[AUTORIZACION PARA FACTURACION DEL CREDITO AUTOMOTRIZ]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+</jasperReport>

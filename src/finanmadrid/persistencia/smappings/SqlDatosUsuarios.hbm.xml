@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlDatosUsuarios">
+
+		<id name="idUsuario" type="java.lang.Long">
+            <column name="id_usuario"  />
+            <generator class="assigned" />
+        </id>
+        <property name="usuario" type="java.lang.String">
+            <column name="usuario"/>
+        </property>        
+        <property name="idDatosPerNivel" type="java.lang.Long">
+            <column name="id_datos_per_nivel"/>
+        </property>
+        
+        <property name="cveStatusUsuario" type="java.lang.Long">
+            <column name="cve_status_usuario"/>
+        </property>
+
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre"/>
+        </property>
+        <property name="paterno" type="java.lang.String">
+            <column name="paterno"/>
+        </property>
+        <property name="materno" type="java.lang.String">
+            <column name="materno"/>
+        </property>
+        <property name="perfNombre" type="java.lang.String">
+            <column name="perf_nombre"/>
+        </property>
+        <property name="statusDescripcion" type="java.lang.String">
+            <column name="status_descripcion"/>
+        </property>                                        
+    </class>
+</hibernate-mapping>

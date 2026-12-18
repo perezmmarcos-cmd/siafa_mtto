@@ -1,0 +1,267 @@
+/*******************************************************************
+**  FINANMADRID
+**  estilo: Magdalena Elizabeth Ramírez Garcia cano
+**  Fecha: enero/05
+**  Ultima modificacion: marzo 2005
+**    
+********************************************************************
+
+
+Definiciones generales de formato:
+
+- fondo
+-tipo de letra
+-color de letra
+-tamaño de letra
+-links
+*********************************************************************/
+
+body {
+	
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	COLOR: black;
+	font-weight: bold;
+	scrollbar-face-color: #dfdfdf;
+	scrollbar-highlight-color: #FFFFFF;
+	scrollbar-shadow-color: /*#9CAAA8*/#C72723;
+	scrollbar-3dlight-color:   #dfdfdf/*#D1D7DC*/;
+	scrollbar-arrow-color: #C72723;
+	scrollbar-track-color: #ffffff;
+	scrollbar-darkshadow-color: #e1e1e1e1;
+}
+
+.textindex {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 9px;
+	COLOR: #000000;	
+	}
+.textindexbold {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 9px;
+	COLOR: 333333;
+	font-weight: bold; 
+	
+	}
+.nota {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: bold;
+	color: #C72723;
+}
+	.contenido {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	COLOR: black; 
+	/*font-weight: bold;*/
+}
+
+   a.nota:link {
+	        font-family: Verdana, Arial, Helvetica, sans-serif;
+			font-size: 10px;
+	        COLOR: #C72723;
+            TEXT-DECORATION: None;
+			align: center;
+    }
+   a.nota:active {
+	        font-family:Verdana, Arial, Helvetica, sans-serif;
+			font-size: 10px;
+			color: #C72723;
+            TEXT-DECORATION: None;
+			align: center;
+    }
+    a.nota:hover {	 
+	       font-family:Verdana, Arial, Helvetica, sans-serif;
+		   font-size: 10px;
+           COLOR:  #D2B8B7;/*rojo claro*/
+           TEXT-DECORATION: None;
+		   align: center;
+			
+    }
+    a.nota:visited {
+			font-size: 11px;
+	        font-family:Verdana, Arial, Helvetica, sans-serif;
+	        color: #C72723;
+            border-color: #C72723;
+            TEXT-DECORATION: None;
+			align: center;
+    }
+select {
+	font-family: Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight:bold;
+	background-color: #AAAAAA;/*poner gris  checar*/
+	list-style-type: circle;
+	cursor: hand;
+	color: #FFFFFF;
+
+}
+textarea {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #FFFFFF;
+	background-color: #AAAAAA;/*poner gris  checar*/
+}
+/*las siguientes etiquetas son  de Styles.css*/
+input {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #000000;
+	background-color: #ffffff;
+	font-weight: bold;
+	text-decoration: blink;
+}
+.input-text{
+		font-size: 11px;
+		font-family: Verdana, Arial, Helvetica, sans-serif;
+		color: #000000; 
+		background:white;
+		border-color: #000000; 		
+    	border-width: 1px; 
+		border-style:solid;	
+		text-decoration: blink;	   
+	}
+.input-button {
+		font-size: 11px;
+		font-family: Verdana, Arial, Helvetica, sans-serif;
+		font-weight:bold;
+		color: #000000; 
+		background:#000000;
+		background-image: url(images/boton.gif);
+	    border-style: none ;
+		border: thin solid #333333;
+		text-decoration: blink;
+	}
+
+
+
+.etiqueta {
+	color: #000000;
+	font-weight: bold;
+	font: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	background-image: url(images/fondotab.gif);
+					
+
+}
+.Campo {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 6px;
+	color: #000000;
+}
+.dato{
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 6px;
+	color: #000000;
+}
+.titulo {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #000000;
+}
+.titulogde {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 17px;
+	font-weight: bold;
+	font-style: italic;
+	color: #666666;
+}
+.pestana {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	font-weight: bold;
+	color: #C72723;
+	background: none;
+	border: thin solid #C72723;
+}
+.celda {
+	font-weight: bold;
+	background: #FFFFFF;
+}
+.trHeader {
+	background-color: #A4A4A4;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: bold;
+	color: #C72723;
+	  
+}
+
+.trHeaderprinc {
+	background-color: #C72723;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: bold;
+	color: #000000;
+	  
+}
+.trSubHeader {
+	background-color: #dfdfdf;/*gris claro*/
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: bold;
+	color: #FFFFFF;
+	  
+}
+.GridItem {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	COLOR: black;
+	font-weight: bold; 
+	/*border: thin solid #C72723;*/
+	
+	}
+	.GridItem2 {
+	width: 20px;
+	height: 16px;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	COLOR: black; 
+	font-weight: bold;
+	border: thin solid #C72723;
+}
+.ToolBar {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	COLOR: black; 
+	background-image: url(images/fondopeq.gif) 
+}
+.GridSelectedItem {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	COLOR: black; 
+    BACKGROUND-COLOR: #dfdfdf;/*gris claro*/
+}
+.GridRenglonNon{
+	font-weight:lighter;
+	COLOR: black; 
+    BACKGROUND-COLOR:#dfdfdf;/*gris claro*/
+}
+.GridRengolPar  {
+	font-weight: lighter;	
+	COLOR: black; 
+    BACKGROUND-COLOR: #ffffff;
+	
+}
+  a:link {
+            COLOR: #C72723;
+            BACKGROUND-COLOR: transparent;
+			TEXT-DECORATION: None;            
+    }
+   a:active {
+            COLOR: #C72723;
+            BACKGROUND-COLOR: transparent;
+			TEXT-DECORATION: None;
+    }
+    a:hover {
+            COLOR: #cccccc;
+            BACKGROUND-COLOR: transparent;
+			TEXT-DECORATION: None;
+    }
+    a:visited {
+            COLOR: #C72723;
+            BACKGROUND-COLOR: transparent; 
+			TEXT-DECORATION: None;           
+    }

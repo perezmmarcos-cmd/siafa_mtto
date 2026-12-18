@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>
+		<form-bean name="autorizacionesHomeForm"
+			type="finanmadrid.forms.autorizaciones.AutorizacionesHomeForm" />
+		<form-bean name="reasignacionSolicitudesForm"
+			type="finanmadrid.forms.autorizaciones.administracionSolicitudes.ReasignacionSolicitudesForm" />
+		<form-bean name="catalogoOperadoresForm"
+			type="finanmadrid.forms.autorizaciones.operadores.CatalogoOperadoresForm" />
+		<form-bean name="edicionOperadorForm"
+			type="finanmadrid.forms.autorizaciones.operadores.EdicionOperadorForm" />
+		<form-bean name="autorizacionSolicitudesAsignadasForm"
+			type="finanmadrid.forms.autorizaciones.AutorizacionSolicitudesAsignadasForm" />
+		<form-bean name="consultaSolicitudesPorCriterioForm"
+			type="finanmadrid.forms.autorizaciones.consultas.ConsultaSolicitudesPorCriterioForm" />
+		<form-bean name="reporteSolicitudesAsignadasForm"
+			type="finanmadrid.forms.autorizaciones.consultas.ReporteSolicitudesAsignadasForm" />
+		<form-bean name="passwordBuroDeCreditoForm"
+			type="finanmadrid.forms.autorizaciones.buro.PasswordBuroDeCreditoForm" />
+		
+		<form-bean name="detalleSolicitudForm"
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.DetalleSolicitudForm" />
+		<form-bean name="solicitantesForm"
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.SolicitantesForm" />
+		<form-bean name="datosDeLaUnidadForm" 
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.DatosDeLaUnidadForm"/>
+		<form-bean name="detallePagosExtForm" 
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.DetallePagosExtForm"/>
+		<form-bean name="calificacionForm"
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.CalificacionForm" />
+		<form-bean name="excepcionesForm"
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.ExcepcionesForm" />	
+			
+		<form-bean name="reporteConsultaBuroForm"
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.ReporteConsultaBuroForm" />
+		<form-bean name="observacionesForm"
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.ObservacionesForm" />
+		<form-bean name="solicitudesAnterioresForm"
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.SolicitudesAnterioresForm" />
+		<form-bean name="detalleSolAnterioresForm" 
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.DetalleSolAnterioresForm"/>
+		<form-bean name="buroDeCreditoForm" 
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.BuroDeCreditoForm"/>
+		<form-bean name="reporteBuroDeCreditoForm" 
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.ReporteBuroDeCreditoForm"/>
+		<form-bean name="scoringForm" 
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.ScoringForm"/>
+		<form-bean name="scoringRelgasElicitadasForm" 
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.ScoringRelgasElicitadasForm"/>
+		<form-bean name="prAutorizacionesForm" 
+			type="finanmadrid.forms.autorizaciones.detalleSolicitud.PrAutorizacionesForm"/>
+		
+		<form-bean name="frmCalidadDatos" type="finanmadrid.forms.calidad.CalidadDatosForm"/>
+		<form-bean name="frmCalidadCalendario" type="finanmadrid.forms.calidad.CalidadCalendarioForm"/>
+		<form-bean name="frmCalidadCaja" type="finanmadrid.forms.calidad.CalidadCajaForm"/>
+		<form-bean name="frmCalidadExpediennte" type="finanmadrid.forms.calidad.CalidadExpediennteForm"/>
+		<form-bean name="frmCalidadEstatus" type="finanmadrid.forms.calidad.CalidadEstatusForm"/>
+		<form-bean name="frmCalidadIneForm" type="finanmadrid.forms.calidad.CalidadIneForm"/>
+		<form-bean name="frmCalidadInfoForm" type="finanmadrid.forms.calidad.CalidadInfoForm"/>
+		<form-bean name="analisisCreditoForm" type="finanmadrid.forms.calidad.AnalisisCreditoForm"/>
+		<form-bean name="estudioSocioeconomicoForm" type="finanmadrid.forms.autorizaciones.detalleSolicitud.EstudioSocioeconomicoForm"/>
+		<form-bean name="frmSeleccionPlanSubprime" type="finanmadrid.forms.autorizaciones.detalleSolicitud.SeleccionPlanSubprimeForm"/>
+		<form-bean name="frmActividadEmpresarial" type="finanmadrid.forms.autorizaciones.detalleSolicitud.ActividadEmpresarialForm"/>
+		<form-bean name="frmCatalogoScoringAdmin" type="finanmadrid.forms.autorizaciones.detalleSolicitud.CatalogoScoringAdminForm"/>
+		<form-bean name="frmListasNegrasBusqueda" type="finanmadrid.forms.autorizaciones.detalleSolicitud.ListasNegrasBusquedaForm"/>
+		<form-bean name="frmBuroFormalizador" type="finanmadrid.forms.autorizaciones.detalleSolicitud.BuroFormalizadorForm"/>
+		<form-bean name="frmCancelaSolicitudes" type="finanmadrid.forms.solicitud.CancelacionSolicitudesForm" />
+		<form-bean name="frmEstatusIncompleto" type="finanmadrid.forms.autorizaciones.detalleSolicitud.EstatusIncompletoForm" />
+	</form-beans>
+	
+	<action-mappings>
+		<action path="/autorizacionesBaseAction" scope="request" validate="false"	 
+			type="org.springframework.web.struts.DelegatingActionProxy" />
+			
+		<action path="/autorizacionesHome" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="autorizacionesHomeForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="autorizacionesHome"  path="autorizaciones.home" />
+		</action>
+			
+		<action path="/reasignacionSolicitudes"	scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="reasignacionSolicitudesForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="reasignacionSolicitudes"  path="autorizaciones.solicitudes.reasignacionSolicitudes" />	
+			<forward name="solicitantes" path="/solicitantes.do"/>		
+		</action>
+		
+		<action path="/catalogoOperadores" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="catalogoOperadoresForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="catalogoOperadores" path="autorizaciones.analistas.catalogoOperadores"/>						
+			<forward name="edicionOperador" path="/edicionOperador.do"/>
+		</action>
+		
+		<action path="/edicionOperador" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="edicionOperadorForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="edicionOperador" path="autorizaciones.analistas.edicionOperador"/>
+			<forward name="catalogoOperadores" path="/catalogoOperadores.do"/>
+		</action>
+		<action path="/reporteConsultaBuro" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="reporteConsultaBuroForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="reporteConsultaBuro" path="autorizaciones.reportes.reporteConsultaBuro"/>
+			<forward name="solicitantes" path="/solicitantes.do"/>			
+		</action>
+		<action path="/autorizacionSolicitudesAsignadas"  scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="autorizacionSolicitudesAsignadasForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="autorizacionSolicitudesAsignadas" path="autorizaciones.autorizacionSolicitudesAsignadas"/>
+			<forward name="solicitantes" path="/solicitantes.do"/>
+		</action>
+		<action path="/consultaSolicitudesPorCriterio" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="consultaSolicitudesPorCriterioForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="consultaSolicitudesPorCriterio" path="autorizaciones.consultas.consultaSolicitudesPorCriterio"/>
+			<forward name="reporteXls" path="/reporteSolicitudesAsignadasXLS.do"/>
+			<forward name="solicitantes" path="/solicitantes.do"/>
+		</action>
+		<action path="/reporteSolicitudesAsignadasXLS" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="consultaSolicitudesPorCriterioForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+		</action>
+			
+		<action path="/passwordBuroDeCredito" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="passwordBuroDeCreditoForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="passwordBuroDeCredito" path="autorizaciones.buro.passwordBuroDeCredito"/>
+		</action>
+		
+		<action path="/solicitantes" scope="request" validate="false" 
+			attribute="autorizacionesHomeForm" name="solicitantesForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="solicitantes" path="detalleSolicitud.Solicitantes"/>
+			<forward name="solicitantesMora" path="detalleSolicitud.SolicitantesMora"/>
+			<forward name="accionistas" path="detalleSolicitud.SolicitanteAccionista"/>
+			<forward name="consultaSolicitudesPorCriterio" path="/consultaSolicitudesPorCriterio.do"/>
+		</action>
+		
+		<action path="/calificacion" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="calificacionForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="calificacion" path="detalleSolicitud.calificar"/>
+			<forward name="FALLA" path="detalleSolicitud.calificar"/>
+			<forward name="consultaSolicitudesPorCriterio" path="/consultaSolicitudesPorCriterio.do"/>
+		</action>
+		<action path="/excepciones" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="excepcionesForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="detalleExcepciones" path="/autorizaciones/detalleSolicitud/detalleExcepciones.jsp"/>
+<!-- 			<forward name="calificacion" path="detalleSolicitud.calific> -->
+<!-- 			<forward name="FALLA" path="detalleSolicitud.calificar"/> -->
+<!-- 			<forward name="consultaSolicitudesPorCriterio" path="/consultaSolicitudesPorCriterio.do"/> -->
+		</action>
+		
+		<action path="/datosUnidad" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="datosDeLaUnidadForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="datosUnidad" path="detalleSolicitud.datosUnidad"/>
+			<forward name="solicitantes" path="/solicitantes.do"/>
+			<forward name="consultaSolicitudesPorCriterio" path="/consultaSolicitudesPorCriterio.do"/>
+			<forward name="detallePagosIrregulares" path="/autorizaciones/detalleSolicitud/detallePagosIrregulares.jsp"/>
+		</action>
+		<action path="/detallePagosExtraordinarios" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="detallePagosExtForm" 
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="detallePagosIrregulares" path="/autorizaciones/detalleSolicitud/detallePagosIrregulares.jsp"/>
+		</action>
+		<action path="/observacionesAutorizaciones" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="observacionesForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="obsAutorizaciones" path="obsAutorizaciones"/>
+			<forward name="solicitantes" path="/solicitantes.do"/>
+			<forward name="consultaSolicitudesPorCriterio" path="/consultaSolicitudesPorCriterio.do"/>
+		</action>	
+		<action
+			path="/NotasInternas"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="observacionesForm" 
+			attribute="observacionesForm"
+			input="/autorizaciones/detalleSolicitud/notasInternas.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/autorizaciones/detalleSolicitud/notasInternas.jsp" 	redirect="false" />
+		</action>
+		<action
+			path="/NotasPendientesAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="observacionesForm" 
+			attribute="observacionesForm"
+			input="/autorizaciones/detalleSolicitud/notasPendientes.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/autorizaciones/detalleSolicitud/notasPendientes.jsp" 	redirect="false" />
+		</action>
+		<action
+			path="/AnalisisCredito"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="analisisCreditoForm" 
+			attribute="analisisCreditoForm"
+			input="/autorizaciones/detalleSolicitud/analisisCredito.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/autorizaciones/detalleSolicitud/analisisCredito.jsp" 	redirect="false" />
+		</action>
+		
+		<action path="/solicitudesAnteriores" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="solicitudesAnterioresForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="solAnteriores" path="solAnteriores" />
+			<forward name="solicitantes" path="/solicitantes.do"/>
+			<forward name="detalleSolAnteriores" path="/detalleSolAnteriores.do"/>
+			<forward name="consultaSolicitudesPorCriterio" path="/consultaSolicitudesPorCriterio.do"/>
+		</action>	
+		<action path="/detalleSolAnteriores" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="detalleSolAnterioresForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="detalleSolAnteriores" path="/autorizaciones/detalleSolicitud/detalleSolAnteriores.jsp"/>
+		</action>	
+		<action path="/buroDeCredito" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="buroDeCreditoForm" 
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="EXITO" path="buroCreditoAutori"/>
+			<forward name="FALLA" path="buroCreditoAutori"/>
+			<forward name="consultaSolicitudesPorCriterio" path="/consultaSolicitudesPorCriterio.do"/>
+			<forward name="respuestaBuroCredito" path="/autorizaciones/detalleSolicitud/respuestaBuroCredito.jsp"/>
+		</action>
+		<action attribute="siafaForm"
+			input="/autorizaciones/detalleSolicitud/buroFormalizador.jsp" 
+			name="frmBuroFormalizador"
+			path="/BuroFormalizadorAction" 
+			scope="request"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/autorizaciones/detalleSolicitud/buroFormalizador.jsp" />
+			<forward name="FALLA" path="/autorizaciones/detalleSolicitud/buroFormalizador.jsp" />
+		</action>	
+		<action path="/reporteBuroDeCredito" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="reporteBuroDeCreditoForm" 
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="respuestaBuroCredito" path="/autorizaciones/detalleSolicitud/respuestaBuroCredito.jsp"/>
+		</action>
+		<action path="/scoring" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="scoringForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="scoring" path="detalleSolicitud.scoring"/>
+			<forward name="scoringCtas" path="/autorizaciones/detalleSolicitud/editarMontosCuentas.jsp"/>
+			<forward name="consultaSolicitudesPorCriterio" path="/consultaSolicitudesPorCriterio.do"/>
+			<forward name="FALLA" path="detalleSolicitud.scoring" />
+		</action>
+		<action path="/scoringReglasElicitadas" scope="request" validate="false"
+			attribute="autorizacionesHomeForm" name="scoringRelgasElicitadasForm"
+			type="org.springframework.web.struts.DelegatingActionProxy">
+			<forward name="scoringReglasElicitadas" path="/autorizaciones/detalleSolicitud/scoringReglasElicitadas.jsp"/>
+		</action>
+		
+		<action
+			path="/CalidadDatosAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmCalidadDatos" 
+			attribute="frmCalidadDatos"
+			input="/calidad/calidadDatosAction.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/calidad/calidadDatosAction.jsp" 	redirect="false" />
+				<forward name="autorizaciones" path="/solicitantes.do"/>
+		</action>
+		
+		<action
+			path="/CalidadEstatusAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmCalidadEstatus" 
+			attribute="frmCalidadEstatus"
+			input="/calidad/calidadEstatus.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/calidad/calidadEstatus.jsp" 	redirect="false" />
+		</action>
+		
+		<action
+			path="/CalidadCajaAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmCalidadCaja" 
+			attribute="frmCalidadCaja"
+			input="/calidad/cajaCalidad.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/calidad/cajaCalidad.jsp" 	redirect="false" />
+		</action>		
+		
+		
+		<action
+			path="/CalidadIneAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmCalidadIneForm" 
+			attribute="frmCalidadIneForm"
+			input="/calidad/ineCalidad.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/calidad/ineCalidad.jsp" 	redirect="false" />
+		</action>	
+		
+		
+		
+		<action
+			path="/CalidadCalendarioAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmCalidadCalendario" 
+			attribute="frmCalidadCalendario"
+			input="/calidad/calendarioCalidad.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/calidad/calendarioCalidad.jsp" 	redirect="false" />
+		</action>	
+		
+		<action
+			path="/CalidadExpediennteAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmCalidadExpediennte" 
+			attribute="frmCalidadExpediennte"
+			input="/calidad/calidadExpediente.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/calidad/calidadExpediente.jsp" 	redirect="false" />
+		</action>
+		
+		<action
+			path="/IneSolicitudesAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="solicitantesForm" 
+			attribute="autorizacionesHomeForm"
+			input="/autorizaciones/detalleSolicitud/ine.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/autorizaciones/detalleSolicitud/ine.jsp" 	redirect="false" />
+		</action>
+		
+		
+		<action
+			path="/CalidadInfoAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmCalidadInfoForm" 
+			attribute="frmCalidadInfoForm"
+			input="/calidad/calidadInfo.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/calidad/calidadInfo.jsp" 	redirect="false" />
+		</action>
+
+
+		<action
+			path="/PrAutorizacionesAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="prAutorizacionesForm" 
+			attribute="prAutorizacionesForm"
+			input="/autorizaciones/detalleSolicitud/prAutorizaciones.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/autorizaciones/detalleSolicitud/prAutorizaciones.jsp" 	redirect="false" />
+		</action>
+
+		<action
+			path="/EstudioSocioeconomicoAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="estudioSocioeconomicoForm" 
+			attribute="estudioSocioeconomicoForm"
+			input="/autorizaciones/detalleSolicitud/estudioSocioeconomico.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/autorizaciones/detalleSolicitud/estudioSocioeconomico.jsp" 	redirect="false" />
+		</action>
+		
+		<action
+			path="/CatalogoScoringAdminAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmCatalogoScoringAdmin" 
+			attribute="siafaForm"
+			input="/autorizaciones/detalleSolicitud/catalogoScoringAdmin.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/autorizaciones/detalleSolicitud/catalogoScoringAdmin.jsp" 	redirect="false" />
+				<forward name="FALLA"     path="/autorizaciones/detalleSolicitud/catalogoScoringAdmin.jsp" 	redirect="false" />
+		</action>
+		
+		<action
+			path="/ActividadEmpresarialAutorizaAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmActividadEmpresarial" 
+			attribute="siafaForm"
+			input="/autorizaciones/detalleSolicitud/actividadEmpresarialAutoriza.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/autorizaciones/detalleSolicitud/actividadEmpresarialAutoriza.jsp" 	redirect="false" />
+		</action>
+		
+		<action
+			path="/ListasNegrasBusquedaAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmListasNegrasBusqueda" 
+			attribute="siafaForm"
+			input="/autorizaciones/detalleSolicitud/listasNegrasBusqueda.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/autorizaciones/detalleSolicitud/listasNegrasBusqueda.jsp" 	redirect="false" />
+		</action>
+
+		<action
+			path="/SeleccionPlanesSubprimeAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmSeleccionPlanSubprime" 
+			attribute="frmSeleccionPlanSubprime"
+			input="/autorizaciones/detalleSolicitud/seleccionPlanSubprime.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/autorizaciones/detalleSolicitud/seleccionPlanSubprime.jsp" 	redirect="false" />
+		</action>
+		
+		<action
+			path="/EstatusIncompletoAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmEstatusIncompleto" 
+			attribute="siafaForm"
+			input="/autorizaciones/detalleSolicitud/estatusIncompleto.jsp"
+			parameter="op"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/autorizaciones/detalleSolicitud/estatusIncompleto.jsp" 	redirect="false" />
+		</action>
+
+	    <action 
+			name="frmCancelaSolicitudes" attribute="siafaForm"
+			path="/solicitud/cancelacionSolicitudes"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false" >
+			<forward name="EXITO" path ="/solicitud/cancelaSolicitudes.jsp" redirect="false"/>
+			<forward name="FALLA" path ="/solicitud/cancelaSolicitudes.jsp" redirect="false"/>
+		</action>
+
+		
+	</action-mappings>
+		
+</struts-config>

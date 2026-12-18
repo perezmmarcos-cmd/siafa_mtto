@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://xfire.codehaus.org/config/1.0">
+
+	<service>
+		<name>EmisionTW</name>
+		<namespace>http://tempuri.org/WsEmisionTW/EmisionTW</namespace>
+		<serviceClass>mapfre.services.EmisionTWImpl</serviceClass>
+		<serviceFactory>
+			org.codehaus.xfire.jaxb2.JaxbServiceFactory
+		</serviceFactory>
+		<style>document</style>
+		<use>literal</use>
+		<scope>application</scope>
+	</service></beans>

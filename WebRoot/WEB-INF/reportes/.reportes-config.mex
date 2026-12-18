@@ -1,0 +1,966 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/procesos/ReportesSIAFA/ReportesComision.do" location="0,322" dimension="376,96" />
+  <StrutsActivity path="/CarteraXLS.do" location="2256,2074" dimension="331,96" />
+  <StrutsActivity path="/reportesSiafa.do" location="1346,0" dimension="331,96" />
+  <StrutsActivity path="/rptSiafa/comercial/ReportesJato.do" location="212,0" dimension="331,96" />
+  <StrutsActivity path="/rptSiafa/comercial/reporteVentas.do" location="421,322" dimension="331,96" />
+  <StrutsActivity path="/rptSiafa/credito/reportesCartera.do" location="797,322" dimension="331,96" />
+  <StrutsActivity path="/rptSaldosCartera.do" location="1173,322" dimension="331,96" />
+  <StrutsActivity path="/rptCarteraXOficina.do" location="1549,322" dimension="331,96" />
+  <StrutsActivity path="/rptSiafa/credito/reporteCarteradeDatos.do" location="1925,322" dimension="331,96" />
+  <StrutsActivity path="/rptSiafa/credito/reporteLiquidados.do" location="2301,322" dimension="331,96" />
+  <StrutsActivity path="/rptSiafa/credito/bajaware.do" location="0,614" dimension="331,96" />
+  <StrutsActivity path="/rptSiafa/credito/InsolvenciaXLS.do" location="1777,0" dimension="331,96" />
+  <StrutsActivity path="/rptSiafa/credito/ReporteImpagadosXLS.do" location="2208,0" dimension="331,96" />
+  <StrutsActivity path="/rptSiafa/credito/NuevosSeminuevos.do" location="376,614" dimension="331,96" />
+  <StrutsActivity path="/procesos/RptProvisiones.do" location="752,614" dimension="331,96" />
+  <StrutsActivity path="/ReporteCIBanco.do" location="1128,614" dimension="331,96" />
+  <StrutsActivity path="/rptSiafa/buro/ReportesBuroDiario.do" location="1504,614" dimension="331,96" />
+  <StrutsActivity path="/rptSiafa/buro/ReportesBuroMensual.do" location="1880,614" dimension="331,96" />
+  <StrutsActivity path="/reportes/regulatorios/ReporteCnbv.do" location="2256,614" dimension="331,96" />
+  <StrutsActivity path="/ReporteCreditosNR.do" location="0,906" dimension="331,96" />
+  <StrutsActivity path="/ReporteValorFactura.do" location="376,906" dimension="331,96" />
+  <StrutsActivity path="/ReporteDetalleConta.do" location="752,906" dimension="331,96" />
+  <StrutsActivity path="/ReporteInconsistenciasConta.do" location="1128,906" dimension="331,96" />
+  <StrutsActivity path="/ReporteCifrasConta.do" location="1504,906" dimension="331,96" />
+  <StrutsActivity path="/ReporteMapfreRenovacion.do" location="1880,906" dimension="331,96" />
+  <StrutsActivity path="/ReporteMultivaPagos.do" location="2256,906" dimension="331,96" />
+  <StrutsActivity path="/ReportePerfilesAction.do" location="0,2366" dimension="331,96" />
+  <StrutsActivity path="/rptMovimientosDiarios.do" location="0,1198" dimension="331,96" />
+  <StrutsActivity path="/rptMultivaVencidos.do" location="376,1198" dimension="331,96" />
+  <StrutsActivity path="/ReporteCobranzaSem.do" location="752,1198" dimension="331,96" />
+  <StrutsActivity path="/ReporteCobranza.do" location="1128,1198" dimension="331,96" />
+  <StrutsActivity path="/rptDispersionCobranza.do" location="1504,1198" dimension="331,96" />
+  <StrutsActivity path="/RptAccCobraXLS.do" location="1880,1198" dimension="331,96" />
+  <StrutsActivity path="/GeneraContablesXLS.do" location="376,2366" dimension="331,96" />
+  <StrutsActivity path="/EstadoCuenta.do" location="752,2366" dimension="331,96" />
+  <StrutsActivity path="/StatCobranzaDataXLS.do" location="1128,2366" dimension="331,96" />
+  <StrutsActivity path="/CobranzaDataXLS.do" location="2256,1198" dimension="331,96" />
+  <StrutsActivity path="/StatCobranzaXLS.do" location="1504,2366" dimension="331,96" />
+  <StrutsActivity path="/CobranzaXLS.do" location="1880,2366" dimension="331,96" />
+  <StrutsActivity path="/MuestraCalculoCat.do" location="0,1490" dimension="331,96" />
+  <StrutsActivity path="/solicitud/cancelacionSolicitudes.do" location="376,1490" dimension="331,96" />
+  <StrutsActivity path="/finanzas/rptGravadosExentos.do" location="752,1490" dimension="331,96" />
+  <StrutsActivity path="/RptCatFinancieroAction.do" location="594,0" dimension="331,96" />
+  <StrutsActivity path="/finanzas/rptFee.do" location="1128,1490" dimension="331,96" />
+  <StrutsActivity path="/CalificacionCarteraBase.do" location="1504,1490" dimension="331,96" />
+  <StrutsActivity path="/ReporteSeguros.do" location="1880,1490" dimension="331,96" />
+  <StrutsActivity path="/ReportesDiario.do" location="2256,1490" dimension="331,96" />
+  <StrutsActivity path="/rptPagoComisiones.do" location="0,1782" dimension="331,96" />
+  <StrutsActivity path="/rptHistoriaSolicitudes.do" location="376,1782" dimension="331,96" />
+  <StrutsActivity path="/reportes/formatopago/ReporteTiemposRevision.do" location="752,1782" dimension="331,96" />
+  <StrutsActivity path="/reportes/formatopago/ReporteRechazos.do" location="1128,1782" dimension="331,96" />
+  <StrutsActivity path="/reportes/formatopago/ReporteCierreOperaciones.do" location="1504,1782" dimension="331,96" />
+  <StrutsActivity path="/reportes/riesgos/ReporteDiasDeAtraso.do" location="1880,1782" dimension="331,96" />
+  <StrutsActivity path="/reportes/cobranza/ReporteProductividad.do" location="2256,1782" dimension="331,96" />
+  <StrutsActivity path="/reportes/auditoria/ReporteAccionistas.do" location="0,2074" dimension="331,96" />
+  <StrutsActivity path="/RptSolicitudesComercialAction.do" location="376,2074" dimension="331,96" />
+  <StrutsActivity path="/ReporteLocalizadores.do" location="752,2074" dimension="331,96" />
+  <StrutsActivity path="/regulatorios/repuve.do" location="1128,2074" dimension="331,96" />
+  <StrutsActivity path="/reportes/seguros/ReporteCarteraSeguros.do" location="1504,2074" dimension="331,96" />
+  <StrutsActivity path="/finanzas/rptFeeCibanco.do" location="1880,2074" dimension="331,96" />
+  <StrutsActivity path="/finanzas/rptCuentasVencidoImp.do" location="970,0" dimension="331,96" />
+  <StrutsActivity path="/mdoProcesos/reportes/ReportesComision.jsp" location="50,518" dimension="275,51" />
+  <StrutsActivity path="home" location="1912,216" dimension="61,51" />
+  <StrutsActivity path="/reportesSiafa/ReportesJatoXLS.do" location="0,196" dimension="221,81" />
+  <StrutsActivity path="/reportes/comerciales/reporteJato.jsp" location="321,211" dimension="228,51" />
+  <StrutsActivity path="rpt.comercial.ventas" location="518,518" dimension="137,51" />
+  <StrutsActivity path="reportes.credito.carteras" location="884,518" dimension="157,51" />
+  <StrutsActivity path="rpt.credito.saldosCartera" location="1259,518" dimension="159,51" />
+  <StrutsActivity path="rpt.credito.carteraXOficina" location="1630,518" dimension="169,51" />
+  <StrutsActivity path="reportes.credito.carteradedatos" location="1993,518" dimension="194,51" />
+  <StrutsActivity path="reportes.credito.liquidados" location="2381,518" dimension="171,51" />
+  <StrutsActivity path="reportes.credito.bajaware" location="84,810" dimension="163,51" />
+  <StrutsActivity path="rpt.credito.nuevosSemi" location="465,810" dimension="152,51" />
+  <StrutsActivity path="reportes.conta.provision" location="838,810" dimension="158,51" />
+  <StrutsActivity path="reportes.reg.baseEPRC" location="1219,810" dimension="148,51" />
+  <StrutsActivity path="reportes.buro.buroCreditoDiario" location="1570,810" dimension="199,51" />
+  <StrutsActivity path="reportes.buro.buroCreditoMensual" location="1939,810" dimension="213,51" />
+  <StrutsActivity path="reportes.reg.cnbv" location="2360,810" dimension="122,51" />
+  <StrutsActivity path="reportes.reg.creditosNR" location="88,1102" dimension="154,51" />
+  <StrutsActivity path="reportes.reg.valorFact" location="469,1102" dimension="144,51" />
+  <StrutsActivity path="reportes.conta.detalleConta" location="829,1102" dimension="176,51" />
+  <StrutsActivity path="reportes.conta.inconsistConta" location="1199,1102" dimension="188,51" />
+  <StrutsActivity path="reportes.conta.CifrasConta" location="1584,1102" dimension="171,51" />
+  <StrutsActivity path="/mdoProcesos/reportes/ReporteMapfreRenovaciones.jsp" location="1880,1102" dimension="330,51" />
+  <StrutsActivity path="reportes.multiva.Pagos" location="2346,1102" dimension="151,51" />
+  <StrutsActivity path="rpt.multiva.movimientosDiarios" location="67,1394" dimension="197,51" />
+  <StrutsActivity path="rpt.multiva.vencidos" location="472,1394" dimension="138,51" />
+  <StrutsActivity path="reportes.conta.CobranzaSem" location="826,1394" dimension="182,51" />
+  <StrutsActivity path="reportes.conta.Cobranza" location="1214,1394" dimension="159,51" />
+  <StrutsActivity path="reportes.dispercionCobranza" location="1579,1394" dimension="181,51" />
+  <StrutsActivity path="/cobranza/reportes/reporteAccionesCobranza.jsp" location="1900,1394" dimension="290,51" />
+  <StrutsActivity path="/cobranza/reportes/reporteCartera.jsp" location="2306,1394" dimension="230,51" />
+  <StrutsActivity path="/normatividad/muestraCalculaCAT.jsp" location="48,1686" dimension="234,51" />
+  <StrutsActivity path="reportes.cancelaciones" location="466,1686" dimension="150,51" />
+  <StrutsActivity path="rpt.gravadosExentos" location="849,1686" dimension="136,51" />
+  <StrutsActivity path="rpt.catFinanciado" location="693,196" dimension="132,81" />
+  <StrutsActivity path="rpt.fee" location="1261,1686" dimension="64,51" />
+  <StrutsActivity path="rpt.califCartera" location="1615,1686" dimension="108,51" />
+  <StrutsActivity path="/reportes/comerciales/reporteSeguros.jsp" location="1921,1686" dimension="249,51" />
+  <StrutsActivity path="/reportes/comerciales/reportesDiario.jsp" location="2300,1686" dimension="243,51" />
+  <StrutsActivity path="rpt.pagoComisiones" location="97,1978" dimension="137,51" />
+  <StrutsActivity path="rpt.historiaSolicitudes" location="469,1978" dimension="144,51" />
+  <StrutsActivity path="reportes.tiempos.revision" location="836,1978" dimension="163,51" />
+  <StrutsActivity path="reportes.rechazos" location="1232,1978" dimension="122,51" />
+  <StrutsActivity path="/reportes/formatopago/reporteCierreOperaciones.jsp" location="1514,1978" dimension="311,51" />
+  <StrutsActivity path="reportes.diasAtraso" location="1980,1978" dimension="131,51" />
+  <StrutsActivity path="/reportes/cobranza/reporteProductividad.jsp" location="2288,1978" dimension="266,51" />
+  <StrutsActivity path="/reportes/auditoria/reporteAccionistas.jsp" location="40,2270" dimension="251,51" />
+  <StrutsActivity path="/comercial/rptSolicitudesComercial.jsp" location="423,2270" dimension="236,51" />
+  <StrutsActivity path="/mdoProcesos/reportes/ReporteLocalizadores.jsp" location="772,2270" dimension="290,51" />
+  <StrutsActivity path="/regulatorios/repuve/reporteRepuve.jsp" location="1174,2270" dimension="239,51" />
+  <StrutsActivity path="reportes.carteraSeguros" location="1592,2270" dimension="154,51" />
+  <StrutsActivity path="rpt.feeCibanco" location="1991,2270" dimension="108,51" />
+  <StrutsActivity path="rpt.cuentasVencido" location="1064,196" dimension="142,81" />
+  <StrutsTransition id="/rptSiafa/buro/ReportesBuroDiario.do,EXITO,reportes.buro.buroCreditoDiario,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1586,710" />
+      <AbsolutePoint location="1586,760" />
+      <AbsolutePoint location="1619,760" />
+      <AbsolutePoint location="1619,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteCifrasConta.do,EXITO,reportes.conta.CifrasConta,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1586,1002" />
+      <AbsolutePoint location="1586,1052" />
+      <AbsolutePoint location="1626,1052" />
+      <AbsolutePoint location="1626,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptCarteraXOficina.do,FALLA,rpt.credito.carteraXOficina,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1797,418" />
+      <AbsolutePoint location="1797,468" />
+      <AbsolutePoint location="1756,468" />
+      <AbsolutePoint location="1756,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/InsolvenciaXLS.do,EXITO,home,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1859,96" />
+      <AbsolutePoint location="1859,126" />
+      <AbsolutePoint location="1937,126" />
+      <AbsolutePoint location="1937,216" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/finanzas/rptGravadosExentos.do,EXITO,rpt.gravadosExentos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="834,1586" />
+      <AbsolutePoint location="834,1636" />
+      <AbsolutePoint location="883,1636" />
+      <AbsolutePoint location="883,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteDetalleConta.do,FALLA,reportes.conta.detalleConta,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1000,1002" />
+      <AbsolutePoint location="1000,1052" />
+      <AbsolutePoint location="961,1052" />
+      <AbsolutePoint location="961,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/finanzas/rptCuentasVencidoImp.do,EXITO,rpt.cuentasVencido,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1052,96" />
+      <AbsolutePoint location="1052,146" />
+      <AbsolutePoint location="1100,146" />
+      <AbsolutePoint location="1100,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/CalificacionCarteraBase.do,EXITO,rpt.califCartera,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1586,1586" />
+      <AbsolutePoint location="1586,1636" />
+      <AbsolutePoint location="1642,1636" />
+      <AbsolutePoint location="1642,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteCIBanco.do,FALLA,reportes.reg.baseEPRC,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1376,710" />
+      <AbsolutePoint location="1376,760" />
+      <AbsolutePoint location="1330,760" />
+      <AbsolutePoint location="1330,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/comercial/ReportesJato.do,FALLA,/reportes/comerciales/reporteJato.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="488,96" />
+      <AbsolutePoint location="488,146" />
+      <AbsolutePoint location="492,146" />
+      <AbsolutePoint location="492,211" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteCreditosNR.do,EXITO,reportes.reg.creditosNR,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="82,1002" />
+      <AbsolutePoint location="82,1052" />
+      <AbsolutePoint location="127,1052" />
+      <AbsolutePoint location="127,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteCobranza.do,FALLA,reportes.conta.Cobranza,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1376,1294" />
+      <AbsolutePoint location="1376,1344" />
+      <AbsolutePoint location="1333,1344" />
+      <AbsolutePoint location="1333,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/finanzas/rptFee.do,EXITO,rpt.fee,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1210,1586" />
+      <AbsolutePoint location="1210,1636" />
+      <AbsolutePoint location="1277,1636" />
+      <AbsolutePoint location="1277,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/ReporteImpagadosXLS.do,EXITO,home,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2290,96" />
+      <AbsolutePoint location="2290,156" />
+      <AbsolutePoint location="1957,156" />
+      <AbsolutePoint location="1957,216" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/CobranzaDataXLS.do,exito,/cobranza/reportes/reporteCartera.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2421,1294" />
+      <AbsolutePoint location="2421,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteLocalizadores.do,FALLA,/mdoProcesos/reportes/ReporteLocalizadores.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1000,2170" />
+      <AbsolutePoint location="1000,2220" />
+      <AbsolutePoint location="990,2220" />
+      <AbsolutePoint location="990,2270" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/formatopago/ReporteTiemposRevision.do,FALLA,reportes.tiempos.revision,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1000,1878" />
+      <AbsolutePoint location="1000,1928" />
+      <AbsolutePoint location="958,1928" />
+      <AbsolutePoint location="958,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/RptCatFinancieroAction.do,FALLA,rpt.catFinanciado,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="842,96" />
+      <AbsolutePoint location="842,146" />
+      <AbsolutePoint location="792,146" />
+      <AbsolutePoint location="792,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteCifrasConta.do,FALLA,reportes.conta.CifrasConta,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1752,1002" />
+      <AbsolutePoint location="1752,1052" />
+      <AbsolutePoint location="1712,1052" />
+      <AbsolutePoint location="1712,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/RptProvisiones.do,EXITO,reportes.conta.provision,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="834,710" />
+      <AbsolutePoint location="834,760" />
+      <AbsolutePoint location="878,760" />
+      <AbsolutePoint location="878,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteCreditosNR.do,FALLA,reportes.reg.creditosNR,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="248,1002" />
+      <AbsolutePoint location="248,1052" />
+      <AbsolutePoint location="204,1052" />
+      <AbsolutePoint location="204,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/comercial/reporteVentas.do,FALLA,rpt.comercial.ventas,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="669,418" />
+      <AbsolutePoint location="669,468" />
+      <AbsolutePoint location="620,468" />
+      <AbsolutePoint location="620,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteLocalizadores.do,EXITO,/mdoProcesos/reportes/ReporteLocalizadores.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="834,2170" />
+      <AbsolutePoint location="834,2220" />
+      <AbsolutePoint location="845,2220" />
+      <AbsolutePoint location="845,2270" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/InsolvenciaXLS.do,FALLA,home,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2025,96" />
+      <AbsolutePoint location="2025,126" />
+      <AbsolutePoint location="1947,126" />
+      <AbsolutePoint location="1947,216" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteInconsistenciasConta.do,EXITO,reportes.conta.inconsistConta,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1210,1002" />
+      <AbsolutePoint location="1210,1052" />
+      <AbsolutePoint location="1246,1052" />
+      <AbsolutePoint location="1246,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/finanzas/rptFeeCibanco.do,EXITO,rpt.feeCibanco,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1962,2170" />
+      <AbsolutePoint location="1962,2220" />
+      <AbsolutePoint location="2018,2220" />
+      <AbsolutePoint location="2018,2270" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteValorFactura.do,FALLA,reportes.reg.valorFact,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="624,1002" />
+      <AbsolutePoint location="624,1052" />
+      <AbsolutePoint location="577,1052" />
+      <AbsolutePoint location="577,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/solicitud/cancelacionSolicitudes.do,inicio,reportes.cancelaciones,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="458,1586" />
+      <AbsolutePoint location="458,1636" />
+      <AbsolutePoint location="504,1636" />
+      <AbsolutePoint location="504,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/reporteCarteradeDatos.do,EXITO,reportes.credito.carteradedatos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2007,418" />
+      <AbsolutePoint location="2007,468" />
+      <AbsolutePoint location="2042,468" />
+      <AbsolutePoint location="2042,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/ReportesSIAFA/ReportesComision.do,FALLA,/mdoProcesos/reportes/ReportesComision.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="188,418" />
+      <AbsolutePoint location="188,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/regulatorios/repuve.do,EXITO,/regulatorios/repuve/reporteRepuve.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1293,2170" />
+      <AbsolutePoint location="1293,2270" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/CalificacionCarteraBase.do,FALLA,rpt.califCartera,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1752,1586" />
+      <AbsolutePoint location="1752,1636" />
+      <AbsolutePoint location="1696,1636" />
+      <AbsolutePoint location="1696,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptDispersionCobranza.do,EXITO,reportes.dispercionCobranza,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1586,1294" />
+      <AbsolutePoint location="1586,1344" />
+      <AbsolutePoint location="1624,1344" />
+      <AbsolutePoint location="1624,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/seguros/ReporteCarteraSeguros.do,EXITO,reportes.carteraSeguros,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1586,2170" />
+      <AbsolutePoint location="1586,2220" />
+      <AbsolutePoint location="1631,2220" />
+      <AbsolutePoint location="1631,2270" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/seguros/ReporteCarteraSeguros.do,FALLA,reportes.carteraSeguros,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1752,2170" />
+      <AbsolutePoint location="1752,2220" />
+      <AbsolutePoint location="1708,2220" />
+      <AbsolutePoint location="1708,2270" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/RptAccCobraXLS.do,exito,/cobranza/reportes/reporteAccionesCobranza.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2045,1294" />
+      <AbsolutePoint location="2045,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/normatividad/muestraCalculaCAT.jsp,null,/MuestraCalculoCat.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="243,1686" />
+      <AbsolutePoint location="243,1636" />
+      <AbsolutePoint location="275,1636" />
+      <AbsolutePoint location="275,1586" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/reporteLiquidados.do,FALLA,reportes.credito.liquidados,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2549,418" />
+      <AbsolutePoint location="2549,468" />
+      <AbsolutePoint location="2509,468" />
+      <AbsolutePoint location="2509,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/NuevosSeminuevos.do,FALLA,rpt.credito.nuevosSemi,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="624,710" />
+      <AbsolutePoint location="624,760" />
+      <AbsolutePoint location="579,760" />
+      <AbsolutePoint location="579,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/ReporteImpagadosXLS.do,FALLA,home,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2456,96" />
+      <AbsolutePoint location="2456,186" />
+      <AbsolutePoint location="1967,186" />
+      <AbsolutePoint location="1967,216" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/RptProvisiones.do,FALLA,reportes.conta.provision,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1000,710" />
+      <AbsolutePoint location="1000,760" />
+      <AbsolutePoint location="957,760" />
+      <AbsolutePoint location="957,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReportesDiario.do,FALLA,/reportes/comerciales/reportesDiario.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2504,1586" />
+      <AbsolutePoint location="2504,1636" />
+      <AbsolutePoint location="2482,1636" />
+      <AbsolutePoint location="2482,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/finanzas/rptFeeCibanco.do,FALLA,rpt.feeCibanco,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2128,2170" />
+      <AbsolutePoint location="2128,2220" />
+      <AbsolutePoint location="2072,2220" />
+      <AbsolutePoint location="2072,2270" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/NuevosSeminuevos.do,EXITO,rpt.credito.nuevosSemi,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="458,710" />
+      <AbsolutePoint location="458,760" />
+      <AbsolutePoint location="503,760" />
+      <AbsolutePoint location="503,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteCobranzaSem.do,EXITO,reportes.conta.CobranzaSem,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="834,1294" />
+      <AbsolutePoint location="834,1344" />
+      <AbsolutePoint location="872,1344" />
+      <AbsolutePoint location="872,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptPagoComisiones.do,EXITO,rpt.pagoComisiones,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="82,1878" />
+      <AbsolutePoint location="82,1928" />
+      <AbsolutePoint location="131,1928" />
+      <AbsolutePoint location="131,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/buro/ReportesBuroMensual.do,EXITO,reportes.buro.buroCreditoMensual,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1962,710" />
+      <AbsolutePoint location="1962,760" />
+      <AbsolutePoint location="1992,760" />
+      <AbsolutePoint location="1992,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteValorFactura.do,EXITO,reportes.reg.valorFact,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="458,1002" />
+      <AbsolutePoint location="458,1052" />
+      <AbsolutePoint location="505,1052" />
+      <AbsolutePoint location="505,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/finanzas/rptGravadosExentos.do,FALLA,rpt.gravadosExentos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1000,1586" />
+      <AbsolutePoint location="1000,1636" />
+      <AbsolutePoint location="951,1636" />
+      <AbsolutePoint location="951,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/MuestraCalculoCat.do,EXITO,/normatividad/muestraCalculaCAT.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="165,1586" />
+      <AbsolutePoint location="165,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/auditoria/ReporteAccionistas.do,FALLA,/reportes/auditoria/reporteAccionistas.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="248,2170" />
+      <AbsolutePoint location="248,2220" />
+      <AbsolutePoint location="228,2220" />
+      <AbsolutePoint location="228,2270" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/reportesCartera.do,EXITO,reportes.credito.carteras,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="879,418" />
+      <AbsolutePoint location="879,468" />
+      <AbsolutePoint location="923,468" />
+      <AbsolutePoint location="923,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptCarteraXOficina.do,EXITO,rpt.credito.carteraXOficina,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1631,418" />
+      <AbsolutePoint location="1631,468" />
+      <AbsolutePoint location="1672,468" />
+      <AbsolutePoint location="1672,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptMultivaVencidos.do,EXITO,rpt.multiva.vencidos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="458,1294" />
+      <AbsolutePoint location="458,1344" />
+      <AbsolutePoint location="507,1344" />
+      <AbsolutePoint location="507,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/regulatorios/ReporteCnbv.do,FALLA,reportes.reg.cnbv,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2504,710" />
+      <AbsolutePoint location="2504,760" />
+      <AbsolutePoint location="2452,760" />
+      <AbsolutePoint location="2452,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/riesgos/ReporteDiasDeAtraso.do,FALLA,reportes.diasAtraso,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2128,1878" />
+      <AbsolutePoint location="2128,1928" />
+      <AbsolutePoint location="2078,1928" />
+      <AbsolutePoint location="2078,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteCIBanco.do,EXITO,reportes.reg.baseEPRC,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1210,710" />
+      <AbsolutePoint location="1210,760" />
+      <AbsolutePoint location="1256,760" />
+      <AbsolutePoint location="1256,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/RptCatFinancieroAction.do,EXITO,rpt.catFinanciado,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="676,96" />
+      <AbsolutePoint location="676,146" />
+      <AbsolutePoint location="726,146" />
+      <AbsolutePoint location="726,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteMapfreRenovacion.do,EXITO,/mdoProcesos/reportes/ReporteMapfreRenovaciones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1962,1002" />
+      <AbsolutePoint location="1963,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteCobranzaSem.do,FALLA,reportes.conta.CobranzaSem,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1000,1294" />
+      <AbsolutePoint location="1000,1344" />
+      <AbsolutePoint location="963,1344" />
+      <AbsolutePoint location="963,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/buro/ReportesBuroMensual.do,FALLA,reportes.buro.buroCreditoMensual,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2128,710" />
+      <AbsolutePoint location="2128,760" />
+      <AbsolutePoint location="2098,760" />
+      <AbsolutePoint location="2098,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/riesgos/ReporteDiasDeAtraso.do,EXITO,reportes.diasAtraso,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1962,1878" />
+      <AbsolutePoint location="1962,1928" />
+      <AbsolutePoint location="2012,1928" />
+      <AbsolutePoint location="2012,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/formatopago/ReporteRechazos.do,FALLA,reportes.rechazos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1376,1878" />
+      <AbsolutePoint location="1376,1928" />
+      <AbsolutePoint location="1324,1928" />
+      <AbsolutePoint location="1324,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportesSiafa.do,FALLA,home,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1594,96" />
+      <AbsolutePoint location="1594,156" />
+      <AbsolutePoint location="1927,156" />
+      <AbsolutePoint location="1927,216" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/cobranza/ReporteProductividad.do,EXITO,/reportes/cobranza/reporteProductividad.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2338,1878" />
+      <AbsolutePoint location="2338,1928" />
+      <AbsolutePoint location="2355,1928" />
+      <AbsolutePoint location="2355,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptMovimientosDiarios.do,FALLA,rpt.multiva.movimientosDiarios,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="248,1294" />
+      <AbsolutePoint location="248,1344" />
+      <AbsolutePoint location="214,1344" />
+      <AbsolutePoint location="214,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteMultivaPagos.do,EXITO,reportes.multiva.Pagos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2338,1002" />
+      <AbsolutePoint location="2338,1052" />
+      <AbsolutePoint location="2383,1052" />
+      <AbsolutePoint location="2383,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteMapfreRenovacion.do,FALLA,/mdoProcesos/reportes/ReporteMapfreRenovaciones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2128,1002" />
+      <AbsolutePoint location="2128,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/formatopago/ReporteRechazos.do,EXITO,reportes.rechazos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1210,1878" />
+      <AbsolutePoint location="1210,1928" />
+      <AbsolutePoint location="1263,1928" />
+      <AbsolutePoint location="1263,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/ReportesSIAFA/ReportesComision.do,EXITO,/mdoProcesos/reportes/ReportesComision.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="62,418" />
+      <AbsolutePoint location="62,468" />
+      <AbsolutePoint location="96,468" />
+      <AbsolutePoint location="96,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/solicitud/cancelacionSolicitudes.do,FALLA,reportes.cancelaciones,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="624,1586" />
+      <AbsolutePoint location="624,1636" />
+      <AbsolutePoint location="579,1636" />
+      <AbsolutePoint location="579,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteSeguros.do,FALLA,/reportes/comerciales/reporteSeguros.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2128,1586" />
+      <AbsolutePoint location="2128,1636" />
+      <AbsolutePoint location="2107,1636" />
+      <AbsolutePoint location="2107,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/formatopago/ReporteCierreOperaciones.do,FALLA,/reportes/formatopago/reporteCierreOperaciones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1752,1878" />
+      <AbsolutePoint location="1752,1928" />
+      <AbsolutePoint location="1747,1928" />
+      <AbsolutePoint location="1747,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/cobranza/ReporteProductividad.do,FALLA,/reportes/cobranza/reporteProductividad.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2504,1878" />
+      <AbsolutePoint location="2504,1928" />
+      <AbsolutePoint location="2488,1928" />
+      <AbsolutePoint location="2488,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/bajaware.do,EXITO,reportes.credito.bajaware,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="82,710" />
+      <AbsolutePoint location="82,760" />
+      <AbsolutePoint location="124,760" />
+      <AbsolutePoint location="124,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/comercial/ReportesJato.do,XLS,/reportesSiafa/ReportesJatoXLS.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="267,96" />
+      <AbsolutePoint location="267,146" />
+      <AbsolutePoint location="110,146" />
+      <AbsolutePoint location="110,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/reportes/ReportesComision.jsp,null,/procesos/ReportesSIAFA/ReportesComision.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="279,518" />
+      <AbsolutePoint location="279,468" />
+      <AbsolutePoint location="313,468" />
+      <AbsolutePoint location="313,418" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/comercial/ReportesJato.do,EXITO,/reportes/comerciales/reporteJato.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="378,96" />
+      <AbsolutePoint location="378,211" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/finanzas/rptFee.do,FALLA,rpt.fee,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1376,1586" />
+      <AbsolutePoint location="1376,1636" />
+      <AbsolutePoint location="1309,1636" />
+      <AbsolutePoint location="1309,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/reporteLiquidados.do,EXITO,reportes.credito.liquidados,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2383,418" />
+      <AbsolutePoint location="2383,468" />
+      <AbsolutePoint location="2423,468" />
+      <AbsolutePoint location="2423,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteDetalleConta.do,EXITO,reportes.conta.detalleConta,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="834,1002" />
+      <AbsolutePoint location="834,1052" />
+      <AbsolutePoint location="873,1052" />
+      <AbsolutePoint location="873,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/reportesCartera.do,FALLA,reportes.credito.carteras,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1045,418" />
+      <AbsolutePoint location="1045,468" />
+      <AbsolutePoint location="1001,468" />
+      <AbsolutePoint location="1001,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportesSiafa.do,EXITO,home,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1428,96" />
+      <AbsolutePoint location="1428,186" />
+      <AbsolutePoint location="1917,186" />
+      <AbsolutePoint location="1917,216" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteCobranza.do,EXITO,reportes.conta.Cobranza,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1210,1294" />
+      <AbsolutePoint location="1210,1344" />
+      <AbsolutePoint location="1253,1344" />
+      <AbsolutePoint location="1253,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptHistoriaSolicitudes.do,FALLA,rpt.historiaSolicitudes,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="624,1878" />
+      <AbsolutePoint location="624,1928" />
+      <AbsolutePoint location="577,1928" />
+      <AbsolutePoint location="577,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/formatopago/ReporteTiemposRevision.do,EXITO,reportes.tiempos.revision,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="834,1878" />
+      <AbsolutePoint location="834,1928" />
+      <AbsolutePoint location="876,1928" />
+      <AbsolutePoint location="876,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/MuestraCalculoCat.do,REPORTE,/normatividad/muestraCalculaCAT.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="55,1586" />
+      <AbsolutePoint location="55,1636" />
+      <AbsolutePoint location="87,1636" />
+      <AbsolutePoint location="87,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/auditoria/ReporteAccionistas.do,EXITO,/reportes/auditoria/reporteAccionistas.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="82,2170" />
+      <AbsolutePoint location="82,2220" />
+      <AbsolutePoint location="102,2220" />
+      <AbsolutePoint location="102,2270" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptDispersionCobranza.do,FALLA,reportes.dispercionCobranza,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1752,1294" />
+      <AbsolutePoint location="1752,1344" />
+      <AbsolutePoint location="1714,1344" />
+      <AbsolutePoint location="1714,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSaldosCartera.do,FALLA,rpt.credito.saldosCartera,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1421,418" />
+      <AbsolutePoint location="1421,468" />
+      <AbsolutePoint location="1378,468" />
+      <AbsolutePoint location="1378,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/buro/ReportesBuroDiario.do,FALLA,reportes.buro.buroCreditoDiario,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1752,710" />
+      <AbsolutePoint location="1752,760" />
+      <AbsolutePoint location="1719,760" />
+      <AbsolutePoint location="1719,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptPagoComisiones.do,FALLA,rpt.pagoComisiones,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="248,1878" />
+      <AbsolutePoint location="248,1928" />
+      <AbsolutePoint location="199,1928" />
+      <AbsolutePoint location="199,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/regulatorios/ReporteCnbv.do,EXITO,reportes.reg.cnbv,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2338,710" />
+      <AbsolutePoint location="2338,760" />
+      <AbsolutePoint location="2391,760" />
+      <AbsolutePoint location="2391,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/bajaware.do,FALLA,reportes.credito.bajaware,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="248,710" />
+      <AbsolutePoint location="248,760" />
+      <AbsolutePoint location="206,760" />
+      <AbsolutePoint location="206,810" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/credito/reporteCarteradeDatos.do,FALLA,reportes.credito.carteradedatos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2173,418" />
+      <AbsolutePoint location="2173,468" />
+      <AbsolutePoint location="2139,468" />
+      <AbsolutePoint location="2139,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReportesDiario.do,EXITO,/reportes/comerciales/reportesDiario.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2338,1586" />
+      <AbsolutePoint location="2338,1636" />
+      <AbsolutePoint location="2360,1636" />
+      <AbsolutePoint location="2360,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSaldosCartera.do,EXITO,rpt.credito.saldosCartera,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1255,418" />
+      <AbsolutePoint location="1255,468" />
+      <AbsolutePoint location="1298,468" />
+      <AbsolutePoint location="1298,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/RptSolicitudesComercialAction.do,FALLA,/comercial/rptSolicitudesComercial.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="624,2170" />
+      <AbsolutePoint location="624,2220" />
+      <AbsolutePoint location="600,2220" />
+      <AbsolutePoint location="600,2270" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/reportes/formatopago/ReporteCierreOperaciones.do,EXITO,/reportes/formatopago/reporteCierreOperaciones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1586,1878" />
+      <AbsolutePoint location="1586,1928" />
+      <AbsolutePoint location="1591,1928" />
+      <AbsolutePoint location="1591,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteSeguros.do,EXITO,/reportes/comerciales/reporteSeguros.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1962,1586" />
+      <AbsolutePoint location="1962,1636" />
+      <AbsolutePoint location="1983,1636" />
+      <AbsolutePoint location="1983,1686" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/finanzas/rptCuentasVencidoImp.do,FALLA,rpt.cuentasVencido,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1218,96" />
+      <AbsolutePoint location="1218,146" />
+      <AbsolutePoint location="1171,146" />
+      <AbsolutePoint location="1171,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/RptSolicitudesComercialAction.do,EXITO,/comercial/rptSolicitudesComercial.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="458,2170" />
+      <AbsolutePoint location="458,2220" />
+      <AbsolutePoint location="482,2220" />
+      <AbsolutePoint location="482,2270" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptMultivaVencidos.do,FALLA,rpt.multiva.vencidos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="624,1294" />
+      <AbsolutePoint location="624,1344" />
+      <AbsolutePoint location="576,1344" />
+      <AbsolutePoint location="576,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteInconsistenciasConta.do,FALLA,reportes.conta.inconsistConta,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1376,1002" />
+      <AbsolutePoint location="1376,1052" />
+      <AbsolutePoint location="1340,1052" />
+      <AbsolutePoint location="1340,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptMovimientosDiarios.do,EXITO,rpt.multiva.movimientosDiarios,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="82,1294" />
+      <AbsolutePoint location="82,1344" />
+      <AbsolutePoint location="116,1344" />
+      <AbsolutePoint location="116,1394" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReporteMultivaPagos.do,FALLA,reportes.multiva.Pagos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2504,1002" />
+      <AbsolutePoint location="2504,1052" />
+      <AbsolutePoint location="2459,1052" />
+      <AbsolutePoint location="2459,1102" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptHistoriaSolicitudes.do,EXITO,rpt.historiaSolicitudes,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="458,1878" />
+      <AbsolutePoint location="458,1928" />
+      <AbsolutePoint location="505,1928" />
+      <AbsolutePoint location="505,1978" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rptSiafa/comercial/reporteVentas.do,EXITO,rpt.comercial.ventas,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="503,418" />
+      <AbsolutePoint location="503,468" />
+      <AbsolutePoint location="552,468" />
+      <AbsolutePoint location="552,518" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

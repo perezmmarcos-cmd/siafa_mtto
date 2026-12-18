@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/criteriosConsulta.do" location="755,292" dimension="322,96" />
+  <StrutsActivity path="/CiteQuery.do" location="0,876" dimension="270,96" />
+  <StrutsActivity path="/consultas/Tabla.do" location="379,292" dimension="331,96" />
+  <StrutsActivity path="/consultas/Simulador.do" location="0,584" dimension="317,96" />
+  <StrutsActivity path="/consultas/ConsultaD.do" location="723,584" dimension="314,96" />
+  <StrutsActivity path="/consultas/ActualizarDomicilio.do" location="0,292" dimension="334,96" />
+  <StrutsActivity path="/consultas/ConsultaCobros.do" location="362,584" dimension="316,96" />
+  <StrutsActivity path="/consultas/contratoCriteriosConsulta.do" location="0,0" dimension="369,96" />
+  <StrutsActivity path="/ConsultaAutenticaciones.do" location="414,0" dimension="363,96" />
+  <StrutsActivity path="/consultas/menuCriteriosConsulta.jsp" location="801,488" dimension="230,51" />
+  <StrutsActivity path="/consultas/menuCriterios.jsp" location="43,1072" dimension="183,51" />
+  <StrutsActivity path="/consultas/tablaAmortizacion.jsp" location="442,488" dimension="205,51" />
+  <StrutsActivity path="/consultas/simuladorPagos.jsp" location="62,780" dimension="193,51" />
+  <StrutsActivity path="/consultas/ConsultaDetalle.jsp" location="784,780" dimension="191,51" />
+  <StrutsActivity path="/consultas/ActualizarDomicilio.jsp" location="61,488" dimension="211,51" />
+  <StrutsActivity path="/consultas/ConsultaCobros.jsp" location="423,780" dimension="193,51" />
+  <StrutsActivity path="/consultas/contratoCriteriosConsulta.jsp" location="62,196" dimension="244,51" />
+  <StrutsActivity path="/consultas/consultaAutenticaciones.jsp" location="476,196" dimension="238,51" />
+  <StrutsTransition id="/consultas/ConsultaCobros.do,EXITO,/consultas/ConsultaCobros.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="414,680" />
+      <AbsolutePoint location="414,730" />
+      <AbsolutePoint location="455,730" />
+      <AbsolutePoint location="455,780" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/ConsultaCobros.do,FALLA,/consultas/ConsultaCobros.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="520,680" />
+      <AbsolutePoint location="520,780" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/Simulador.do,FALLA,/consultas/simuladorPagos.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="158,680" />
+      <AbsolutePoint location="158,780" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/ConsultaD.do,EXITO,/consultas/ConsultaDetalle.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="775,680" />
+      <AbsolutePoint location="775,730" />
+      <AbsolutePoint location="816,730" />
+      <AbsolutePoint location="816,780" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ConsultaAutenticaciones.do,EXITO,/consultas/consultaAutenticaciones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="474,96" />
+      <AbsolutePoint location="474,146" />
+      <AbsolutePoint location="516,146" />
+      <AbsolutePoint location="516,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/ConsultaCobros.jsp,null,/consultas/ConsultaCobros.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="584,780" />
+      <AbsolutePoint location="584,730" />
+      <AbsolutePoint location="625,730" />
+      <AbsolutePoint location="625,680" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/menuCriterios.jsp,null,/CiteQuery.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="196,1072" />
+      <AbsolutePoint location="196,1022" />
+      <AbsolutePoint location="225,1022" />
+      <AbsolutePoint location="225,972" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/simuladorPagos.jsp,null,/consultas/Simulador.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="222,780" />
+      <AbsolutePoint location="222,730" />
+      <AbsolutePoint location="264,730" />
+      <AbsolutePoint location="264,680" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/contratoCriteriosConsulta.jsp,null,/consultas/contratoCriteriosConsulta.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="265,196" />
+      <AbsolutePoint location="265,146" />
+      <AbsolutePoint location="307,146" />
+      <AbsolutePoint location="307,96" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/CiteQuery.do,EXITO,/consultas/menuCriterios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="45,972" />
+      <AbsolutePoint location="45,1022" />
+      <AbsolutePoint location="74,1022" />
+      <AbsolutePoint location="74,1072" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/menuCriteriosConsulta.jsp,null,/criteriosConsulta.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="973,488" />
+      <AbsolutePoint location="973,438" />
+      <AbsolutePoint location="996,438" />
+      <AbsolutePoint location="996,388" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/ActualizarDomicilio.do,EXITO,/consultas/ActualizarDomicilio.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="55,388" />
+      <AbsolutePoint location="55,438" />
+      <AbsolutePoint location="96,438" />
+      <AbsolutePoint location="96,488" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/ActualizarDomicilio.do,FALLA,/consultas/ActualizarDomicilio.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="167,388" />
+      <AbsolutePoint location="167,488" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/Simulador.do,EXITO,/consultas/simuladorPagos.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="52,680" />
+      <AbsolutePoint location="52,730" />
+      <AbsolutePoint location="94,730" />
+      <AbsolutePoint location="94,780" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/contratoCriteriosConsulta.do,modify,/consultas/contratoCriteriosConsulta.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="61,96" />
+      <AbsolutePoint location="61,146" />
+      <AbsolutePoint location="103,146" />
+      <AbsolutePoint location="103,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/Tabla.do,FALLA,/consultas/tablaAmortizacion.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="544,388" />
+      <AbsolutePoint location="544,488" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/consultaAutenticaciones.jsp,null,/ConsultaAutenticaciones.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="674,196" />
+      <AbsolutePoint location="674,146" />
+      <AbsolutePoint location="716,146" />
+      <AbsolutePoint location="716,96" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/tablaAmortizacion.jsp,null,/consultas/Tabla.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="612,488" />
+      <AbsolutePoint location="612,438" />
+      <AbsolutePoint location="654,438" />
+      <AbsolutePoint location="654,388" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/Tabla.do,EXITO,/consultas/tablaAmortizacion.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="434,388" />
+      <AbsolutePoint location="434,438" />
+      <AbsolutePoint location="476,438" />
+      <AbsolutePoint location="476,488" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/contratoCriteriosConsulta.do,STARTER,/consultas/contratoCriteriosConsulta.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="184,96" />
+      <AbsolutePoint location="184,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/ConsultaDetalle.jsp,null,/consultas/ConsultaD.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="943,780" />
+      <AbsolutePoint location="943,730" />
+      <AbsolutePoint location="984,730" />
+      <AbsolutePoint location="984,680" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/criteriosConsulta.do,STARTER,/consultas/menuCriteriosConsulta.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="835,388" />
+      <AbsolutePoint location="835,438" />
+      <AbsolutePoint location="858,438" />
+      <AbsolutePoint location="858,488" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/ConsultaD.do,FALLA,/consultas/ConsultaDetalle.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="880,680" />
+      <AbsolutePoint location="880,780" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/consultas/ActualizarDomicilio.jsp,null,/consultas/ActualizarDomicilio.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="237,488" />
+      <AbsolutePoint location="237,438" />
+      <AbsolutePoint location="278,438" />
+      <AbsolutePoint location="278,388" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ConsultaAutenticaciones.do,FALLA,/consultas/consultaAutenticaciones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="595,96" />
+      <AbsolutePoint location="595,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/CiteQuery.do,FALLA,/consultas/menuCriterios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="135,972" />
+      <AbsolutePoint location="135,1072" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

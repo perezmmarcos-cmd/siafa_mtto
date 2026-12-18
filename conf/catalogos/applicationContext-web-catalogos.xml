@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+        http://www.springframework.org/schema/tx 
+        http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	<bean name="/cobranza/empresasCobranza" parent="/siafaAction" class="finanmadrid.actions.cobranza.catalogos.empresasCartera.EmpresasCobranzaAction" scope="request" lazy-init="true">
+		<property name="empresasCobranzaManejador" ref="empresasCobranzaManejador" />
+	</bean>
+	
+	<bean name="/cobranza/empresasCobranzaEdicion" parent="/siafaAction" class="finanmadrid.actions.cobranza.catalogos.empresasCartera.EmpresasCobranzaEdicionAction" scope="request" lazy-init="true">
+		<property name="empresasCobranzaManejador" ref="empresasCobranzaManejador" />
+		<property name="carteraManejador" ref="carteraManejador" />
+	</bean>
+	
+	<bean name="/cobranza/empresasCobranzaAgregar" parent="/siafaAction" class="finanmadrid.actions.cobranza.catalogos.empresasCartera.EmpresasCobranzaAgregarAction" scope="request" lazy-init="true">
+		<property name="empresasCobranzaManejador" ref="empresasCobranzaManejador" />
+		<property name="carteraManejador" ref="carteraManejador" />
+		<property name="catalogoManejador" ref="catalogosService" />
+	</bean>
+	
+	<bean name="/cobranza/empresasCobranzaAgregarSubzona" parent="/siafaAction" class="finanmadrid.actions.cobranza.catalogos.empresasCartera.EmpresasCobranzaAgregarSubzonaAction" scope="request" lazy-init="true">
+		<property name="empresasCobranzaManejador" ref="empresasCobranzaManejador" />
+	</bean>
+	 
+	<bean name="/cobranza/carteras" parent="/siafaAction" class="finanmadrid.actions.cobranza.catalogos.carteras.CarteraAction" scope="request" lazy-init="true">
+		<property name="carteraManejador" ref="carteraManejador" />
+	</bean>
+	
+	<bean name="/catalogoProveedores" class="finanmadrid.actions.catalogos.CatProveedoresAction" parent="/siafaAction" scope="request" lazy-init="true">
+			<property name="facultadesManejador" ref="facultadesManejador"/>
+			<property name="catProveedoresManejador" ref="catProveedoresManejador"/>
+	</bean>
+	
+	<bean name="/catalogos/catMarcas" class="finanmadrid.actions.catalogos.CatMarcasAction" parent="/siafaAction" scope="request" lazy-init="true">
+		<property name="catalogosService" ref="catalogosService"/>
+		<property name="catUnidadesManejador" ref="catUnidadesManejador" />
+	</bean>
+	<bean name="/catalogos/catUnidades" class="finanmadrid.actions.catalogos.CatUnidadesAction" parent="/siafaAction" scope="request" lazy-init="true">
+		<property name="catUnidadesManejador" ref="catUnidadesManejador" />
+	</bean>
+	
+	<bean name="/SesionesUsuariosAction" class="finanmadrid.actions.catalogos.SesionesUsuariosAction" parent="/siafaBaseAction" scope="request">
+		<property name="controlDesbloqueoUsuariosManejador" ref="controlDesbloqueoUsuariosManejador"/>
+	</bean>
+	
+	<bean name="/catalogos/controlDesbloqueo" class="finanmadrid.actions.catalogos.ControlDesbloqueoUsuariosAction" parent="/siafaBaseAction" scope="request" lazy-init="true">
+		<property name="controlDesbloqueoUsuariosManejador" ref="controlDesbloqueoUsuariosManejador"/>
+	</bean>
+
+	<bean name="/rechazadosSHCP" class="finanmadrid.actions.catalogos.RechazadosSHCPAction" parent="/menuSiafaAction" scope="request" lazy-init="true">
+			<property name="rechazadosSHCPManejador" ref="rechazadosSHCPManejador"/>
+	</bean>
+	<bean name="/rechazadosSHCPEdicion" class="finanmadrid.actions.catalogos.RechazadosSHCPEdicionAction" parent="/menuSiafaAction" scope="request" lazy-init="true">
+			<property name="rechazadosSHCPManejador" ref="rechazadosSHCPManejador"/>
+	</bean>
+	<bean name="/rechazadosSHCPCarga" class="finanmadrid.actions.catalogos.RechazadosSHCPCargaAction" parent="/menuSiafaAction" scope="request" lazy-init="true">
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="batchRechazadosSHCPManejador" ref="batchRechazadosSHCPManejador"/>
+	</bean>
+
+	<bean name="/catalogos/indicadoresFinancieros" class="finanmadrid.actions.catalogos.IndicadoresFinancierosAction" parent="/menuSiafaAction" scope="request" lazy-init="true">
+			<property name="indicadoresFinancierosManejador" ref="indicadoresFinancierosManejador"/>
+	</bean>
+	
+	<bean name="/catalogos/indicadoresFinancierosNuevo" class="finanmadrid.actions.catalogos.IndicadoresFinancierosNuevoAction" parent="/menuSiafaAction" scope="request" lazy-init="true">
+			<property name="indicadoresFinancierosManejador" ref="indicadoresFinancierosManejador"/>
+	</bean>
+	
+	<bean name="/catalogos/seguridadLogica" class="finanmadrid.actions.catalogos.SeguridadLogicaAction" parent="/siafaBaseAction" scope="request" lazy-init="true">
+		<property name="controlDesbloqueoUsuariosManejador" ref="controlDesbloqueoUsuariosManejador"/>
+	</bean>
+	
+	
+	<bean name="/catalogos/consultaFormatoPago" class="finanmadrid.actions.catalogos.ConsultaFormatoPagoAction" parent="/siafaBaseAction" scope="request">
+			<property name="formatoPagoManejador" ref="formatoPagoManejador"/>
+			<property name="observacionesManejador" ref="observacionesManejador" />
+			
+			<property name="filterService" ref="filterService"/>
+			<property name="pucBucWsManejador" ref="pucBucWsManejador" />
+			<property name="serverClientLocator" ref="serverClientLocator" />
+			
+	</bean>
+	<bean name="/catalogos/consultaFormatoPagoTesoreria" class="finanmadrid.actions.catalogos.ConsultaFormatoPagoTesoreriaAction" parent="/siafaAction" scope="request">
+			<property name="formatoPagoManejador" ref="formatoPagoManejador"/>
+	</bean>
+	
+	
+ 
+	<bean name="/catalogos/logger" class="finanmadrid.actions.catalogos.logger.LoggerAction" parent="/menuSiafaAction" scope="request" lazy-init="true" >
+		<property name="loggerManejador" ref="loggerManejador"/>
+	</bean>
+
+	<bean name="/catalogos/logger/procesos" class="finanmadrid.actions.catalogos.logger.LoggerProcesosAction" parent="/menuSiafaAction" scope="request" lazy-init="true">
+		<property name="loggerManejador" ref="loggerManejador"/>
+	</bean>
+	
+	<bean name="/catalogos/logger/paquetes" class="finanmadrid.actions.catalogos.logger.LoggerPaqutesAction" parent="/menuSiafaAction" scope="request" lazy-init="true">
+		<property name="loggerManejador" ref="loggerManejador"/>
+	</bean>
+
+	<bean name="/catalogos/codigoPostal" class="finanmadrid.actions.catalogos.codigoPostal.CodigoPostalAction" parent="/menuSiafaAction" scope="request" lazy-init="true">
+		<property name="coloniasManejador" ref="coloniasManejador"/>
+	</bean>
+	
+	<bean name="/catalogos/codigoPostalEdicion" class="finanmadrid.actions.catalogos.codigoPostal.CodigoPostalEdicionAction" parent="/menuSiafaAction" scope="request" lazy-init="true">
+		<property name="coloniasManejador" ref="coloniasManejador"/>
+	</bean>
+
+	
+	
+	
+	<bean name="/catalogos/tarifas" class="finanmadrid.actions.catalogos.tarifas.CatalogoTarifasAction" parent="/menuSiafaAction" scope="request">
+		<property name="consultasTarifasManejador" ref="consultasTarifasManejador" />
+	</bean>
+	
+	<bean name="/catalogos/canalTarifas" class="finanmadrid.actions.catalogos.tarifas.CanalTarifasAction" parent="/menuSiafaAction" scope="request">
+		<property name="canalesManejador" ref="canalesManejador"/>
+	</bean>
+	
+		<bean name="/catalogos/tarifaVigencia" class="finanmadrid.actions.catalogos.tarifas.TarifaVigenciaAction" parent="/menuSiafaAction" scope="request">
+		<property name="tarifasManejador" ref="tarifasManejador"/>
+	</bean>
+
+
+	<bean name="/catalogos/tarifa" class="finanmadrid.actions.catalogos.tarifas.TarifaAction" parent="/menuSiafaAction" scope="request">
+		<property name="tarifasManejador" ref="tarifasManejador"/>
+		<property name="consultasTarifasManejador" ref="consultasTarifasManejador" />
+	</bean>
+	
+	<bean name="/catalogos/tarifaEdicion" class="finanmadrid.actions.catalogos.tarifas.TarifaEdicionAction" parent="/catalogos/tarifa" scope="request">
+	</bean>
+
+	<bean name="/catalogos/tarifaCondiciones" class="finanmadrid.actions.catalogos.tarifas.TarifaCondicionesAction" parent="/catalogos/tarifa" scope="request">
+	</bean>
+	
+	<bean name="/catalogos/tarifaCondicionEdicion" class="finanmadrid.actions.catalogos.tarifas.TarifaCondicionEdicionAction" parent="/menuSiafaAction" scope="request">
+		<property name="tarifasManejador" ref="tarifasManejador"/>
+		<property name="consultasTarifasManejador" ref="consultasTarifasManejador" />
+	</bean>
+
+
+	<bean name="/catalogos/tarifaPlazos" class="finanmadrid.actions.catalogos.tarifas.TarifaPlazosAction" parent="/catalogos/tarifa" scope="request">
+	</bean>
+	
+	<bean name="/catalogos/tarifaPlazosEdicion" class="finanmadrid.actions.catalogos.tarifas.TarifaPlazosEdicionAction" parent="/menuSiafaAction" scope="request">
+		<property name="tarifasManejador" ref="tarifasManejador"/>
+		<property name="consultasTarifasManejador" ref="consultasTarifasManejador" />
+	</bean>
+	
+	<bean name="/catalogos/tarifaCanales" class="finanmadrid.actions.catalogos.tarifas.TarifaCanalesAction" parent="/catalogos/tarifa" scope="request">
+		<property name="canalesManejador" ref="canalesManejador"/>
+	</bean>
+	
+	<bean name="/catalogos/tarifaAutorizacion" class="finanmadrid.actions.catalogos.tarifas.TarifaAutorizacionAction" parent="/catalogos/tarifa" scope="request">
+	</bean>
+
+
+	<bean name="/catalogos/parametros" class="finanmadrid.actions.catalogos.soporte.ParametrosAction" parent="/menuSiafaAction" scope="request">
+		<property name="parametrosSistemaManejador" ref="parametrosSistemaManejador"/>
+	</bean>
+
+	<bean name="/catalogos/parametroEdicion" class="finanmadrid.actions.catalogos.soporte.ParametroEdicionAction" parent="/menuSiafaAction" scope="request">
+		<property name="parametrosSistemaManejador" ref="parametrosSistemaManejador"/>
+	</bean>
+
+	
+	<bean name="/catalogos/serviciosRemotos" class="finanmadrid.actions.catalogos.soporte.ServiciosRemotosAction" parent="/menuSiafaAction" scope="request">
+		<property name="serviciosRemotosManejador" ref="serviciosRemotosManejador"/>
+	</bean>
+	
+	<bean name="/catalogos/servicioRemotoEdicion" class="finanmadrid.actions.catalogos.soporte.ServicioRemotoEdicionAction" parent="/menuSiafaAction" scope="request">
+		<property name="serviciosRemotosManejador" ref="serviciosRemotosManejador"/>
+	</bean>
+	
+
+	<bean name="/cuestionarioSesionesLoginAction" class="finanmadrid.actions.catalogos.sesiones.CuestionarioSesionesLoginAction" parent="/siafaAction" scope="request">
+	</bean>
+
+
+
+	<bean name="/cuestionarioSesionesAdminisAction" class="finanmadrid.actions.catalogos.sesiones.CuestionarioSesionesAdminisAction" parent="/siafaAction" scope="request">
+	</bean>
+
+	<bean name="/cuestionarioSesionesAdminisEditarPreguntaAction" class="finanmadrid.actions.catalogos.sesiones.CuestionarioSesionesAdminisEditarPreguntaAction" parent="/siafaAction" scope="request">
+	</bean>
+
+
+
+	<bean name="/cuestionarioValidadorSesionesLoginAction" class="finanmadrid.actions.catalogos.sesiones.CuestionarioValidadorSesionesLoginAction" parent="/siafaAction" scope="request">
+	</bean>
+	
+	<bean name="/cuestionarioValidadorLoginRespuestaAction" class="finanmadrid.actions.catalogos.sesiones.CuestionarioValidadorLoginRespuestaAction" parent="/siafaAction" scope="request">
+	</bean>
+
+
+	<!-- Ingresa Preguntas Login -->
+	<bean name="/cuestionarioSesionesXlogeoAction" class="finanmadrid.actions.catalogos.sesiones.CuestionarioSesionesXlogeoAction" parent="/siafaAction" scope="request">
+	</bean>
+	
+	<!-- Ingresa Preguntas Login Pop-up -->
+	<bean name="/cuestionarioSesionesXlogeoPouUpAction" class="finanmadrid.actions.catalogos.sesiones.CuestionarioSesionesXlogeoPouUpAction" parent="/siafaAction" scope="request">
+	</bean>
+	
+
+	
+	<!-- Ingresa Preguntas Sistema -->
+	<bean name="/cuestionarioSesionesAction" class="finanmadrid.actions.catalogos.sesiones.CuestionarioSesionesAction" parent="/siafaAction" scope="request">
+	</bean>
+
+	<!-- Ingresa Credenciales puc buc-->
+	<bean name="/entradaCredencialesPucBucAction" class="finanmadrid.actions.catalogos.sesiones.EntradaCredencialesPucBucAction" parent="/menuSiafaAction" scope="request">
+	</bean>
+	
+	
+	<!-- Ingresa Preguntas Sistema Po-up -->
+	<bean name="/cuestionarioSesionesPopUpAction" class="finanmadrid.actions.catalogos.sesiones.CuestionarioSesionesPopupAction" parent="/siafaAction" scope="request">
+	</bean>
+	
+</beans>

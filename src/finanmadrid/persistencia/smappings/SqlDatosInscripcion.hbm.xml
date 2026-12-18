@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlDatosInscripcion">
+
+		<id name="ActoContrato" type="java.lang.String">
+            <column name="acto_contrato"  />
+            <generator class="assigned" />
+        </id>
+        
+        <property name="Nombre" type="java.lang.String">
+            <column name="nombre"/>
+        </property>
+        <property name="ApellidoPaterno" type="java.lang.String">
+            <column name="apellido_paterno"/>
+        </property>
+        <property name="ApellidoMaterno" type="java.lang.String">
+            <column name="apellido_materno"/>
+        </property>
+        <property name="Curp" type="java.lang.String">
+            <column name="CURP"/>
+        </property>
+        <property name="FechaCelebracion" type="java.lang.String">
+            <column name="fecha_celebracion"/>
+        </property>
+        <property name="FechaTerminacion" type="java.lang.String">
+            <column name="fecha_terminacion"/>
+        </property>                                        
+        <property name="Plazo" type="java.lang.String">
+            <column name="plazo"/>
+        </property>          
+        <property name="MontoMaximo" type="java.lang.Double">
+            <column name="monto_maximo"/>
+        </property>
+        <property name="FolioElectronico" type="java.lang.String">
+            <column name="folio"/>
+        </property>          
+        <property name="DenominacionRazonSocial" type="java.lang.String">
+            <column name="razon_social"/>
+        </property>
+        <property name="marca" type="java.lang.String">
+            <column name="marca"/>
+        </property>
+        <property name="modelo" type="java.lang.String">
+            <column name="modelo"/>
+        </property>
+        <property name="anio" type="java.lang.String">
+            <column name="anio"/>
+        </property>
+        <property name="serie" type="java.lang.String">
+            <column name="serie"/>
+        </property>
+        <property name="rfc" type="java.lang.String">
+            <column name="rfc"/>
+        </property>
+	</class>
+</hibernate-mapping>

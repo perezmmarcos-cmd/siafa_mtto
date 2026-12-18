@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+		http://www.springframework.org/schema/aop 
+		http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+       	http://www.springframework.org/schema/tx 
+       	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+       	
+	<bean name="facturaManejador" parent="siafaManejador" class="finanmadrid.dominio.procesos.factura.FacturaManejadorImpl" lazy-init="true">
+		<property name="filterService" ref="filterService"/>
+		<property name="detFacturaDao" ref="detFacturaDao" />
+		<property name="catManejador" ref="catsManejador" />
+		<property name="calculoManejador" ref="calculoManejador"/>
+		<property name="serverClientLocator" ref="serverClientLocator" />
+	</bean>			
+	<bean name="/factura"
+		parent="/siafaAction" 
+		class="finanmadrid.actions.procesos.factura.FacturaAction" scope="request" lazy-init="true">	
+		<property name="facturaManejador" ref="facturaManejador" />
+		<property name="emisionFactura" ref="emisionFactura"/>
+	</bean>
+	<bean name="/PrevioFacturacion" 
+		parent="/siafaAction" 
+		class="finanmadrid.actions.procesos.factura.PrevioFacturacionAction" scope="request" lazy-init="true">
+		<property name="facturaManejador" ref="facturaManejador" />
+		<property name="serverClientLocator" ref="serverClientLocator" />
+		<property name="batchFacturacionManejador" ref="batchFacturacionManejador" />
+		<property name="batchEmisionManejador" ref="batchEmisionManejador" />
+	</bean>
+	
+	<bean name="/ConteoFacturas" parent="/siafaAction" 
+		class="finanmadrid.actions.procesos.factura.ConteoFacturasAction" scope="request" lazy-init="true">
+		<property name="facturaManejador" ref="facturaManejador" />
+	</bean>
+	
+ 	<bean id="emisionFactura" class="hildebrando.framework.cron.EmisionFactura" lazy-init="true">
+		<property name="facturaManejador" ref="facturaManejador" />				
+	</bean>
+
+	<bean id="emisionFacturaJob" class="org.springframework.scheduling.quartz.JobDetailBean" lazy-init="true">
+		<property name="jobClass" value="hildebrando.framework.cron.EmisionFacturaJob" />
+		<property name="jobDataAsMap">
+			<map>
+				<entry key="emisionFactura" value-ref="emisionFactura" />
+			</map>
+		</property>
+	</bean>
+	<bean id="cronEmisionFacturaTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean" lazy-init="true">
+		<property name="jobDetail" ref="emisionFacturaJob"/>
+		<property name="cronExpression" value="0 33 8 * * ?" />
+	</bean>
+	
+</beans>

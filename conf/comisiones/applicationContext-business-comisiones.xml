@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+           	http://www.springframework.org/schema/tx 
+           	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+           	
+           	
+	<bean name="comisionAperturaManejador" class="finanmadrid.dominio.comisiones.ComisionAperturaManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+		<property name="contabilidadLoteManejador" ref="contabilidadLoteManejador" />
+	</bean>
+
+	<bean name="comisionCedidaManejador" class="finanmadrid.dominio.comisiones.ComisionCedidaManejador">
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="filterService" ref="filterService"/>
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+		<property name="contabilidadLoteManejador" ref="contabilidadLoteManejador" />
+		<property name="comisionistasManejador" ref="comisionistasManejador" />
+	</bean>
+	
+	<bean name="consultaComisionesManejador" class="finanmadrid.dominio.comisiones.ConsultaComisionesManejador">
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="filterService" ref="filterService"/>
+		<property name="lectorExcel" ref="lectorExcel" />
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="contabilidadManejador" ref="contabilidadManejador"/>
+		<property name="impuestosManejador" ref="impuestosManejador"/>
+		<property name="comisionistasManejador" ref="comisionistasManejador"/>
+		<property name="consultaPagoComisionesManejador" ref="consultaPagoComisionesManejador" />
+	</bean>
+	
+	<bean name="comisionistasManejador" class="finanmadrid.dominio.comisionistas.ComisionistasManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+		<property name="impuestosManejador" ref="impuestosManejador" />
+		<property name="telefonosManejador" ref="telefonosManejador" />
+		<property name="domiciliosManejador" ref="domiciliosManejador" />
+		<property name="archivosManejador" ref="archivosManejador" />
+		<property name="lectorExcel" ref="lectorExcel" />
+	</bean>
+	
+	<bean name="consultaPagoComisionesManejador" class="finanmadrid.dominio.comisiones.ConsultaPagoComisionesManejador" parent="siafaManejador" >
+		<property name="filterService" ref="filterService"/>
+		<property name="impuestosManejador" ref="impuestosManejador" />
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+	</bean>
+	
+	<bean name="consultaComisionistasManejador" class="finanmadrid.dominio.comisionistas.ConsultaComisionistasManejador">
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean name="reportesComisionistasManejador" class="finanmadrid.dominio.comisionistas.ReportesComisionistasManejador" >
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="filterService" ref="filterService"/>
+		<property name="impuestosManejador" ref="impuestosManejador" />
+	</bean>
+	
+	<bean name="baremoComisionistasManejador" parent="siafaManejador" class="finanmadrid.dominio.comisionistas.BaremoComisionistasManejador" >
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	
+	
+</beans>

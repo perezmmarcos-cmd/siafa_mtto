@@ -1,0 +1,89 @@
+* {
+	margin: 0px;
+	padding: 0px;
+	outline: 0;
+}
+
+html,body {
+	width: 100%;
+}
+
+body {	
+	font-family: verdana, sans-serif;	
+	text-decoration: none;
+	
+}
+
+#menuReportes {
+	text-align: left;	
+	font-size: 1.0em;
+	width: 100%;
+	margin: 0px auto;
+}
+
+#menuReportes ul#primary {
+	list-style-type: none;
+}
+
+#menuReportes ul#primary li.nivel1 {
+	float: left;
+	width: 162px;
+	margin-right: 2px;
+}
+
+#menuReportes ul#primary li a,span#smenuReporte {
+	display: block;
+	text-decoration: none;
+	color: #fff;
+	background-color: #333333;
+	border: 1px solid #AAA;
+	padding: 5px;
+	position: relative;
+}
+
+#menuReportes ul#primary li:hover {
+	position: relative;
+}
+
+#menuReportes ul#primary li a:hover,#menuReportes ul#primary li:hover a.nivel1,#menuReportes ul#primary li span#smenuReporte:hover {
+	background-color: #990000;
+	color:#ffffff;
+	border-color: #666;
+	position: relative;
+	
+}
+
+#menuReportes ul#primary li a.nivel1 {
+	display: block !important;
+	display: none;
+	position: relative;
+}
+
+#menuReportes ul#primary li ul#secondary {
+	display: none;
+}
+
+#menuReportes ul#primary li a:hover ul#secondary,#menuReportes ul#primary li:hover ul#secondary {
+	display: block;
+	position: absolute;
+	left: 0px;
+	
+}
+
+#menuReportes ul#primary li ul#secondary li a {
+	width: 160px;
+	padding: 6px 0px 8px 0px;
+	border-top-color: #000;
+}
+
+#menuReportes ul#primary li ul#secondary li a:hover {
+	border-top-color: #000;
+	position: relative;
+}
+
+table.falsa {
+	border-collapse: collapse;
+	border: 0px;
+	float: left;
+	position: relative;
+}

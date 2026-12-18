@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+		
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlDatosPucBuc" schema="DFM_FINANALPHA" >
+    	<composite-id name="id" class="finanmadrid.persistencia.pojo.SqlDatosPucBucId">
+			<key-property name="idProsOper" type="java.lang.Long">
+	            <column name="ID_PROS_OPER" precision="6" scale="0" />
+			</key-property>
+			<key-property name="idPersona" type="java.lang.Long">
+	            <column name="ID_PERSONA" precision="6" scale="0" />
+			</key-property>
+		</composite-id>
+		
+      <property name="idEnAplicativo" type="java.lang.String">
+            <column name="idEnAplicativo" length="200"/>
+      </property>  
+      <property name="operacionRegistro" type="java.lang.Integer">
+            <column name="operacionRegistro" precision="6" scale="0" />
+      </property>  
+      <property name="idAplicativo" type="java.lang.String">
+            <column name="idAplicativo" length="200" />
+      </property>  
+      <property name="idPUC" type="java.lang.Integer">
+            <column name="idPUC" precision="20" scale="0" />
+      </property>  
+      <property name="bucPuc" type="java.lang.String">
+            <column name="bucPuc" length="200" />
+      </property>  
+      <property name="idUsuario" type="java.lang.String">
+            <column name="idUsuario" length="200" />
+      </property>  
+      <property name="paterno" type="java.lang.String">
+            <column name="paterno" length="200" />
+      </property>  
+      <property name="materno" type="java.lang.String">
+            <column name="materno" length="200" />
+      </property>  
+      <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="200" />
+      </property>  
+      <property name="fchNac" type="java.lang.String">
+            <column name="fchNac" length="200" />
+      </property>  
+      <property name="sexo" type="java.lang.String">
+            <column name="sexo" length="200" />
+      </property>  
+      <property name="curp" type="java.lang.String">
+            <column name="curp" length="200" />
+      </property>  
+      <property name="edoCivil" type="java.lang.Integer">
+            <column name="edoCivil" precision="6" scale="0" />
+      </property>  
+      <property name="rfc" type="java.lang.String">
+            <column name="rfc" length="200" />
+      </property>  
+      <property name="fiel" type="java.lang.String">
+            <column name="fiel" length="200" />
+      </property>  
+      <property name="regimen" type="java.lang.Integer">
+            <column name="regimen" precision="6" scale="0" />
+      </property>  
+      <property name="cveOcupacion" type="java.lang.Integer">
+            <column name="cveOcupacion" precision="6" scale="0" />
+      </property>  
+      <property name="cvePais" type="java.lang.Integer">
+            <column name="cvePais" precision="6" scale="0" />
+      </property>  
+      <property name="cveEstado" type="java.lang.Integer">
+            <column name="cveEstado" precision="6" scale="0" />
+      </property>  
+      <property name="paisnald" type="java.lang.Integer">
+            <column name="paisnald" precision="6" scale="0" />
+      </property>  
+      <property name="estadonald" type="java.lang.Integer">
+            <column name="estadonald" precision="6" scale="0" />
+      </property>  
+      <property name="clasificacionCte" type="java.lang.Integer">
+            <column name="clasificacionCte" precision="6" scale="0"/>
+      </property>  
+      <property name="estadoextr" type="java.lang.String">
+            <column name="estadoextr" length="200" />
+      </property>  
+      <property name="tiempoResid" type="java.lang.Integer">
+            <column name="tiempoResid" precision="6" scale="0" />
+      </property>  
+      <property name="usuariocrea" type="java.lang.Integer">
+            <column name="usuariocrea" precision="6" scale="0" />
+      </property>  
+      <property name="fchcreacion" type="java.lang.String">
+            <column name="fchcreacion" length="200" />
+      </property>  
+       
+      <property name="numDireccion" type="java.lang.Integer">
+            <column name="numDireccion" precision="6" scale="0"  />
+      </property>  
+      <property name="nacional" type="java.lang.Integer">
+            <column name="nacional" precision="6" scale="0" />
+      </property>  
+      <property name="tipoDireccion" type="java.lang.Integer">
+            <column name="tipoDireccion" precision="6" scale="0"  />
+      </property>  
+      <property name="swDefault" type="java.lang.Integer">
+            <column name="swDefault" precision="6" scale="0" />
+      </property>  
+      <property name="estadoNormal" type="java.lang.String">
+            <column name="estadoNormal" length="200"  />
+      </property>  
+      <property name="delegMunicipio" type="java.lang.String">
+            <column name="delegMunicipio" length="200"/>
+      </property>  
+      <property name="ciudadPoblacion" type="java.lang.String">
+            <column name="ciudadPoblacion" length="200" />
+      </property>  
+      <property name="colonia" type="java.lang.String">
+            <column name="colonia" length="200" />
+      </property>  
+      <property name="codigoPostal" type="java.lang.String">
+            <column name="codigoPostal" length="200" />
+      </property>  
+      <property name="calle" type="java.lang.String">
+            <column name="calle" length="200" />
+      </property>  
+      <property name="numeroInterior" type="java.lang.String">
+            <column name="numeroInterior" length="200" />
+      </property>  
+      <property name="numeroExterior" type="java.lang.String">
+            <column name="numeroExterior" length="200" />
+      </property>  
+      <property name="cvePaisDomicilio" type="java.lang.Integer">
+            <column name="cvePaisDomicilio" precision="6" scale="0"  />
+      </property>  
+      <property name="arraigo" type="java.lang.Integer">
+            <column name="arraigo" precision="6" scale="0"  />
+      </property>  
+      <property name="arraigomeses" type="java.lang.Integer">
+            <column name="arraigomeses" precision="6" scale="0"  />
+      </property>  
+      <property name="visitado" type="java.lang.Integer">
+            <column name="visitado" precision="6" scale="0"  />
+      </property>  
+      <property name="estadostr" type="java.lang.String">
+            <column name="estadostr" length="200" />
+      </property>  
+      <property name="tipoinmueble" type="java.lang.Integer">
+            <column name="tipoinmueble" precision="6" scale="0"/>
+      </property>  
+      <property name="idDomi" type="java.lang.Integer">
+            <column name="id_domi" precision="6" scale="0"/>
+      </property>  
+      
+      <property name="nacional_empl" type="java.lang.Integer">
+            <column name="nacional_empl" precision="6" scale="0" />
+      </property>  
+      <property name="tipoDireccion_empl" type="java.lang.Integer">
+            <column name="tipoDireccion_empl" precision="6" scale="0"  />
+      </property>  
+      <property name="swDefaultEmpl" type="java.lang.Integer">
+            <column name="swDefault_empl" precision="6" scale="0" />
+      </property>  
+      <property name="estado_empl" type="java.lang.String">
+            <column name="estado_empl" length="200"   />
+      </property>  
+      <property name="ciudad_empl" type="java.lang.String">
+            <column name="ciudad_empl" length="200" />
+      </property>  
+      <property name="ciudadPoblacion_empl" type="java.lang.String">
+            <column name="ciudadPoblacion_empl" length="200" />
+      </property>  
+      <property name="colonia_empl" type="java.lang.String">
+            <column name="colonia_empl" length="200" />
+      </property>  
+      <property name="cp_empl" type="java.lang.String">
+            <column name="cp_empl" length="200" />
+      </property>  
+      <property name="calle_empl" type="java.lang.String">
+            <column name="calle_empl" length="200" />
+      </property>  
+      <property name="numeroInt_empl" type="java.lang.String">
+            <column name="numero_int_empl" length="200" />
+      </property>  
+      <property name="numeroExt_empl" type="java.lang.String">
+            <column name="numero_ext_empl" length="200" />
+      </property>  
+      <property name="cvePaisDomicilio_empl" type="java.lang.Integer">
+            <column name="cvePaisDomicilio_empl" precision="6" scale="0"  />
+      </property>  
+      <property name="anios_residencia_empl" type="java.lang.Integer">
+            <column name="anios_residencia_empl" precision="6" scale="0"  />
+      </property>  
+      <property name="meses_residencia_empl" type="java.lang.Integer">
+            <column name="meses_residencia_empl" precision="6" scale="0"  />
+      </property>  
+      <property name="visitado_empl" type="java.lang.Integer">
+            <column name="visitado_empl" precision="6" scale="0"  />
+      </property>  
+      <property name="estadostr_empl" type="java.lang.String">
+            <column name="estadostr_empl" length="200" />
+      </property>  
+      <property name="tipoinmueble_empl" type="java.lang.Integer">
+            <column name="tipoinmueble_empl" precision="6" scale="0"/>
+      </property>  
+      <property name="idDomi_empl" type="java.lang.Integer">
+            <column name="id_domi_empl" precision="6" scale="0"/>
+      </property>  
+      
+      
+      <property name="empresa" type="java.lang.String">
+            <column name="empresa" length="200" />
+      </property>  
+      <property name="encigrupo" type="java.lang.Integer">
+            <column name="encigrupo" precision="6" scale="0" />
+      </property>  
+      <property name="puesto" type="java.lang.String">
+            <column name="puesto" length="200" />
+      </property>  
+      <property name="antiguedad" type="java.lang.Integer">
+            <column name="antiguedad" precision="6" scale="0" />
+      </property>  
+      <property name="antmeses" type="java.lang.Integer">
+            <column name="antmeses" precision="6" scale="0" />
+      </property>  
+      <property name="idactvcnbv" type="java.lang.Integer">
+            <column name="idactvcnbv" precision="6" scale="0" />
+      </property>  
+      <property name="idsector" type="java.lang.Integer">
+            <column name="idsector" precision="6" scale="0" />
+      </property>  
+      <property name="idindustria" type="java.lang.Integer">
+            <column name="idindustria" precision="6" scale="0"/>
+      </property>  
+      <property name="numcontactoCorreoTitular" type="java.lang.Integer">
+            <column name="numcontacto_correo_titular" precision="6" scale="0" />
+      </property>  
+      <property name="email" type="java.lang.String">
+            <column name="email" length="200" />
+      </property>  
+      <property name="tipo_email" type="java.lang.Integer">
+            <column name="tipo_email" precision="6" scale="0" />
+      </property>  
+      <property name="numContactoTelefonoTitular" type="java.lang.Integer">
+            <column name="num_contacto_telefono_titular" precision="6" scale="0" />
+      </property> 
+      <property name="telefono" type="java.lang.String">
+            <column name="telefono" length="200" />
+      </property>  
+      <property name="tipo_telefono" type="java.lang.Integer">
+            <column name="tipo_telefono" precision="6" scale="0" />
+      </property>  
+      <property name="extension" type="java.lang.String">
+            <column name="extension" length="200" />
+      </property>  
+      <property name="lada" type="java.lang.String">
+            <column name="lada" length="200" />
+      </property>  
+      <property name="tipo_solicitante" type="java.lang.String">
+            <column name="tipo_solicitante" length="200" />
+      </property>  
+      <property name="numContactoPaginaTitular" type="java.lang.Integer">
+            <column name="num_contacto_pagina_titular" precision="6" scale="0" />
+      </property>  
+      <property name="pagina_web" type="java.lang.String">
+            <column name="pagina_web" length="200" />
+      </property>  
+      <property name="espep" type="java.lang.Integer">
+            <column name="espep" precision="6" scale="0"/>
+      </property>  
+      <property name="idcargopep" type="java.lang.Integer">
+            <column name="idcargopep" precision="6" scale="0" />
+      </property>  
+      <property name="espepextr" type="java.lang.Integer">
+            <column name="espepextr" precision="6" scale="0" />
+      </property>  
+      <property name="idcargopepextr" type="java.lang.Integer">
+            <column name="idcargopepextr" precision="6" scale="0" />
+      </property>  
+      <property name="tienenrelpep" type="java.lang.Integer">
+            <column name="tienenrelpep" precision="6" scale="0"/>
+      </property>  
+
+      <property name="secuencialrelsWeb" type="java.lang.Integer">
+            <column name="secuencialrelsWeb" precision="6" scale="0" />
+      </property>  
+      <property name="nombrerelrelsWeb" type="java.lang.String">
+            <column name="nombrerelrelsWeb" length="200" />
+      </property>  
+      <property name="apaternorelrelsWeb" type="java.lang.String">
+            <column name="apaternorelrelsWeb" length="200" />
+      </property>  
+
+	  
+      <property name="apmaternorelrelsWeb" type="java.lang.String">
+            <column name="apmaternorelrelsWeb" length="200" />
+      </property>  
+      <property name="idcargorelpeprelsWeb" type="java.lang.Integer">
+            <column name="idcargorelpeprelsWeb" precision="6" scale="0"  />
+      </property>  
+      <property name="relacionrelsWeb" type="java.lang.Integer">
+            <column name="relacionrelsWeb" precision="6" scale="0"  />
+      </property>  
+      <property name="espepextrrelsWeb" type="java.lang.Integer">
+            <column name="espepextrrelsWeb" precision="6" scale="0" />
+      </property>  
+      <property name="idcargopepextrrelsWeb" type="java.lang.Integer">
+            <column name="idcargopepextrrelsWeb" precision="6" scale="0" />
+      </property>  
+      <property name="relacionextrrelsWeb" type="java.lang.String">
+            <column name="relacionextrrelsWeb" length="200" />
+      </property>  
+      <property name="listanegrarelsWeb" type="java.lang.String">
+            <column name="listanegrarelsWeb" length="200" />
+      </property>  
+      <property name="fchconslnegrarelsWeb" type="java.lang.String">
+            <column name="fchconslnegrarelsWeb" length="200" />
+      </property>  
+      <property name="origenlnegrarelsWeb" type="java.lang.String">
+            <column name="origenlnegrarelsWeb" length="200" />
+      </property>  
+      <property name="tipoasociadoTerceros" type="java.lang.String">
+            <column name="tipoasociadoTerceros" length="200" />
+      </property>  
+      <property name="actuaxctapropiaTerceros" type="java.lang.Integer">
+            <column name="actuaxctapropiaTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="secuencialTerceros" type="java.lang.Integer">
+            <column name="secuencialTerceros" precision="6" scale="0" />
+      </property>  
+      <property name="apellPaternoTerceros" type="java.lang.String">
+            <column name="apellPaternoTerceros" length="200" />
+      </property>  
+      <property name="apellMaternoTerceros" type="java.lang.String">
+            <column name="apellMaternoTerceros" length="200" />
+      </property>  
+      <property name="nombreTerceros" type="java.lang.String">
+            <column name="nombreTerceros" length="200" />
+      </property>  
+      <property name="idgeneroTerceros" type="java.lang.Integer">
+            <column name="idgeneroTerceros" precision="6" scale="0" />
+      </property>  
+      <property name="fchnacTerceros" type="java.lang.String">
+            <column name="fchnacTerceros" length="200" />
+      </property>  
+      <property name="idpaisTerceros" type="java.lang.Integer">
+            <column name="idpaisTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="idpaisnacionalidadTerceros" type="java.lang.Integer">
+            <column name="idpaisnacionalidadTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="idestadoTerceros" type="java.lang.Integer">
+            <column name="idestadoTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="rfcTerceros" type="java.lang.String">
+            <column name="rfcTerceros" length="200" />
+      </property>  
+      <property name="numidentiffiscalTerceros" type="java.lang.String">
+            <column name="numidentiffiscalTerceros" length="200" />
+      </property>  
+      <property name="curpTerceros" type="java.lang.String">
+            <column name="curpTerceros" length="200" />
+      </property>  
+      <property name="fielTerceros" type="java.lang.String">
+            <column name="fielTerceros" length="200" />
+      </property>  
+      <property name="numpasaporteTerceros" type="java.lang.String">
+            <column name="numpasaporteTerceros" length="200" />
+      </property>  
+      <property name="numdocmigratorioTerceros" type="java.lang.String">
+            <column name="numdocmigratorioTerceros" length="200" />
+      </property>  
+      <property name="residenciaenelpaisTerceros" type="java.lang.Integer">
+            <column name="residenciaenelpaisTerceros" precision="6" scale="0" />
+      </property>  
+      <property name="residenciapermtemporalTerceros" type="java.lang.Integer">
+            <column name="residenciapermtemporalTerceros" precision="6" scale="0" />
+      </property>  
+      <property name="aniosresidenpaisTerceros" type="java.lang.Integer">
+            <column name="aniosresidenpaisTerceros" precision="6" scale="0" />
+      </property>  
+      <property name="idocupacionTerceros" type="java.lang.Integer">
+            <column name="idocupacionTerceros" precision="6" scale="0" />
+      </property>  
+      <property name="cveActividadCnbvTerceros" type="java.lang.Integer">
+            <column name="cveActividadCnbvTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="listanegraTerceros" type="java.lang.String">
+            <column name="listanegraTerceros" length="200" />
+      </property>  
+      <property name="fchconslnegraTerceros" type="java.lang.String">
+            <column name="fchconslnegraTerceros" length="200" />
+      </property>  
+      <property name="origenlnegraTerceros" type="java.lang.String">
+            <column name="origenlnegraTerceros" length="200" />
+      </property>  
+      <property name="idNacExtTerceros" type="java.lang.Integer">
+            <column name="idNacExtTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="idparentescoTerceros" type="java.lang.Integer">
+            <column name="idparentescoTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="estadoextrTerceros" type="java.lang.String">
+            <column name="estadoextrTerceros" length="200" />
+      </property>  
+      <property name="porcentajeTerceros" type="java.lang.Integer">
+            <column name="porcentajeTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="tipopersonaTerceros" type="java.lang.Integer">
+            <column name="tipopersonaTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="tiposociedadTerceros" type="java.lang.Integer">
+            <column name="tiposociedadTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="consideraproveedorTerceros" type="java.lang.String">
+            <column name="consideraproveedorTerceros" length="200" />
+      </property>  
+      <property name="idTerceros" type="java.lang.Integer">
+            <column name="id_Terceros" precision="6" scale="0"  />
+      </property> 
+      <property name="numDireccionTerceros" type="java.lang.Integer">
+            <column name="numDireccionTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="nacionalTerceros" type="java.lang.Integer">
+            <column name="nacionalTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="tipoDireccionTerceros" type="java.lang.Integer">
+            <column name="tipoDireccionTerceros" precision="6" scale="0" />
+      </property>  
+      <property name="swDefaultTerceros" type="java.lang.Integer">
+            <column name="swDefaultTerceros" precision="6" scale="0" />
+      </property>  
+      <property name="estadoTerceros" type="java.lang.String">
+            <column name="estadoTerceros" length="200" />
+      </property>  
+      <property name="delegMunicipioTerceros" type="java.lang.String">
+            <column name="delegMunicipioTerceros" length="200" />
+      </property>  
+      <property name="ciudadPoblacionTerceros" type="java.lang.String">
+            <column name="ciudadPoblacionTerceros" length="200" />
+      </property>  
+      <property name="coloniaTerceros" type="java.lang.String">
+            <column name="coloniaTerceros" length="200" />
+      </property>  
+      <property name="codigoPostalTerceros" type="java.lang.String">
+            <column name="codigoPostalTerceros" length="200" />
+      </property>  
+      <property name="calleTerceros" type="java.lang.String">
+            <column name="calleTerceros" length="200" />
+      </property>  
+      <property name="numeroInteriorTerceros" type="java.lang.String">
+            <column name="numeroInteriorTerceros" length="200" />
+      </property>  
+      <property name="numeroExteriorTerceros" type="java.lang.String">
+            <column name="numeroExteriorTerceros" length="200" />
+      </property>  
+      <property name="cvePaisTerceros" type="java.lang.Integer">
+            <column name="cvePaisTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="arraigoTerceros" type="java.lang.Integer">
+            <column name="arraigoTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="arraigomesesTerceros" type="java.lang.Integer">
+            <column name="arraigomesesTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="visitadoTerceros" type="java.lang.Integer">
+            <column name="visitadoTerceros" precision="6" scale="0" />
+      </property>  
+      <property name="estadostrTerceros" type="java.lang.String">
+            <column name="estadostrTerceros" length="200" />
+      </property>  
+      <property name="tipoinmuebleTerceros" type="java.lang.Integer">
+            <column name="tipoinmuebleTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="idTercerosDomi" type="java.lang.Integer">
+            <column name="id_Terceros_domi" precision="6" scale="0" />
+      </property>  
+      <property name="numcontactoTelefonosTerceros" type="java.lang.Integer">
+            <column name="numcontacto_Telefonos_Terceros" precision="6" scale="0"  />
+      </property>  
+      <property name="telefonoTerceros" type="java.lang.String">
+            <column name="telefonoTerceros" length="200" />
+      </property>  
+      <property name="tipotelefonoTerceros" type="java.lang.Integer">
+            <column name="tipotelefonoTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="extensionTerceros" type="java.lang.String">
+            <column name="extensionTerceros" length="200" />
+      </property>  
+      <property name="ladaTerceros" type="java.lang.String">
+            <column name="ladaTerceros" length="200" />
+      </property>  
+      
+      <property name="emailTerceros" type="java.lang.String">
+            <column name="emailTerceros" length="200" />
+      </property>  
+      <property name="tipoemailTerceros" type="java.lang.Integer">
+            <column name="tipoemailTerceros" precision="6" scale="0"  />
+      </property>  
+      <property name="idproductoperfilTrnsac" type="java.lang.Integer">
+            <column name="idproductoperfilTrnsac" precision="6" scale="0"  />
+      </property>  
+      <property name="secuenciaperfilTrnsac" type="java.lang.Integer">
+            <column name="secuenciaperfilTrnsac" precision="6" scale="0" />
+      </property>  
+      <property name="montoperfilTrnsac" type="java.lang.Integer">
+            <column name="montoperfilTrnsac" precision="6" scale="0" />
+      </property>  
+ 
+      <property name="idAsentaCpconsAval" type="java.lang.String">
+            <column name="id_asenta_cpcons_aval" length="200" />
+      </property>  
+      <property name="idAsentaCpconsEmpleo" type="java.lang.String">
+            <column name="id_asenta_cpcons_empleo" length="200" />
+      </property>  
+      <property name="idAsentaCpconsParticular" type="java.lang.String">
+            <column name="id_asenta_cpcons_particular" length="200" />
+      </property>  
+	  <property name="idDomicilioTitularEmpleo" type="java.lang.Integer">
+            <column name="id_domicilio_titular_empleo" precision="6" scale="0" />
+      </property>  
+      <property name="idDomicilioTitularNormal" type="java.lang.Integer">
+            <column name="id_domicilio_titular_normal" precision="6" scale="0" />
+      </property>  
+      <property name="idDomicilioAvalNormal" type="java.lang.Integer">
+            <column name="id_domicilio_aval_normal" precision="6" scale="0" />
+      </property>  
+      <property name="plazo" type="java.lang.Integer">
+            <column name="plazo" precision="6" scale="0" />
+      </property>  
+      <property name="codRegionS" type="java.lang.String">
+            <column name="cod_region_s" length="200" />
+      </property>  
+      <property name="numeroIdentificacion" type="java.lang.String">
+            <column name="numero_Identificacion" length="200" />
+      </property>  
+      <property name="fechaIdentificacionExpirada" type="java.lang.String">
+            <column name="fecha_Identificacion_Expirada" length="200" />
+      </property>  
+      <property name="tipoDocumento" type="java.lang.Integer">
+            <column name="tipo_documento" precision="6" scale="0" />
+      </property>  
+      
+      <property name="TIPO_COMPROBANTE_DOMICILIO_TITULAR" type="java.lang.Integer">
+            <column name="id_tipo_comprobante_domicilio_titular" precision="6"/>
+      </property>  
+      <property name="TIPO_COMPROBANTE_DOMICILIO_AVAL" type="java.lang.Integer">
+            <column name="id_tipo_comprobante_domicilio_aval1" precision="6" />
+      </property>  
+      <property name="TIPO_IDENTIFICACION_DOCUMENTO_TITULAR" type="java.lang.Integer">
+            <column name="TIPO_IDENTIFICACION_DOCUMENTO_TITULAR" precision="6"/>
+      </property>  
+      <property name="TIPO_IDENTIFICACION_DOCUMENTO_AVAL" type="java.lang.Integer">
+            <column name="TIPO_IDENTIFICACION_DOCUMENTO_AVAL" precision="6"/>
+      </property>  
+      
+      
+      
+    </class>
+</hibernate-mapping>

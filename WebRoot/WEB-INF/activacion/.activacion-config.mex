@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/MenuActiva.do" location="0,0" dimension="327,96" />
+  <StrutsActivity path="/SegRepresenta.do" location="350,250" dimension="289,96" />
+  <StrutsActivity path="/activacion/menuActivaciones.jsp" location="58,196" dimension="210,51" />
+  <StrutsActivity path="/activacion/cargoArchivo.jsp" location="950,250" dimension="183,51" />
+  <StrutsActivity path="/activacion/subeArchivo.jsp" location="50,350" dimension="178,51" />
+  <StrutsActivity path="/activacion/alterRepresentante.jsp" location="350,450" dimension="210,51" />
+  <StrutsActivity path="/activacion/SubeArchivo.do" location="650,50" dimension="307,96" />
+  <StrutsTransition id="/activacion/SubeArchivo.do,EXITO,/activacion/cargoArchivo.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="957,98" />
+      <AbsolutePoint location="1041,98" />
+      <AbsolutePoint location="1041,250" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SegRepresenta.do,EXITO,/activacion/alterRepresentante.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="455,346" />
+      <AbsolutePoint location="455,450" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/.do,EXITO,/activacion/cargoArchivo.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="957,498" />
+      <AbsolutePoint location="1041,498" />
+      <AbsolutePoint location="1041,301" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/.do,FALLA,/activacion/subeArchivo.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,516" />
+      <AbsolutePoint location="139,516" />
+      <AbsolutePoint location="139,401" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/MenuActiva.do,EXITO,/activacion/menuActivaciones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="163,96" />
+      <AbsolutePoint location="163,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/activacion/menuActivaciones.jsp,null,/MenuActiva.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="133,196" />
+      <AbsolutePoint location="133,96" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/MenuActiva.do,FALLA,/activacion/menuActivaciones.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="193,96" />
+      <AbsolutePoint location="193,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/activacion/subeArchivo.jsp,null,/activacion/SubeArchivo.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="228,375" />
+      <AbsolutePoint location="803,375" />
+      <AbsolutePoint location="803,146" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/activacion/subeArchivo.jsp,null,/.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="228,375" />
+      <AbsolutePoint location="803,375" />
+      <AbsolutePoint location="803,450" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/activacion/alterRepresentante.jsp,null,/SegRepresenta.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="524,450" />
+      <AbsolutePoint location="524,346" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SegRepresenta.do,FALLA,/activacion/alterRepresentante.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="494,346" />
+      <AbsolutePoint location="494,450" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/activacion/SubeArchivo.do,FALLA,/activacion/subeArchivo.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,111" />
+      <AbsolutePoint location="-75,111" />
+      <AbsolutePoint location="-75,375" />
+      <AbsolutePoint location="50,375" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

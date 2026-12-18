@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlCarteraDatos" mutable="false">
+
+		<id name="idOper" column="id_oper" type="java.lang.Long"/>	
+		
+		<property name="tipoCartera" column="TIPO_CARTERA" type="java.lang.String"/>
+		<property name="tipoPersona" column="TIPO_PERSONA" type="java.lang.String"/>
+		<property name="propietario" column="ENTIDAD" type="java.lang.String"/>
+		<property name="numContrato" column="NUMERO_CONTRATO" type="java.lang.String"/>
+		<property name="fechaFirma"	column="FCH_FIRMA" type="java.util.Date"/>
+		<property name="fechaActivacion" column="FCH_ACTIVACION" type="java.util.Date"/>		
+		<property name="fechaVencimiento" column="FCH_VENCIMIENTO" type="java.util.Date"/>
+		<property name="fechaVencimientoAct" column="FCH_VENCIMIENTO_ACT" type="java.util.Date"/>
+		<property name="rfc" column="C_RFC" type="java.lang.String"/>
+		<property name="titular" column="Titular" type="java.lang.String"/>
+		<property name="estatusContrato" column="estatus_contrato" type="java.lang.String"/>
+		<property name="estatusCartera" column="estatus_cartera" type="java.lang.String"/>
+		
+		<property name="plazo" column="Plazo" type="java.lang.Integer"/>
+		<property name="tasaIVA" column="Tasa_IVA" type="java.lang.Double"/>
+		<property name="tasaAnual" column="Tasa_Anual" type="java.lang.Double"/>
+		
+		<property name="comisionApertura" column="com_aper_x_dev" type="java.math.BigDecimal"/>
+		<property name="ivaComAper" column="iva_com_aper_x_dev" type="java.math.BigDecimal"/>
+		
+		<property name="capitalVigExig" column="cap_vig_ex" type="java.math.BigDecimal"/>
+		<property name="capitalVigNoExig" column="cap_vig_no_ex" type="java.math.BigDecimal"/>
+		<property name="capitalVencExig" column="cap_ven_ex" type="java.math.BigDecimal"/>
+		<property name="capitalVencNoExig" column="cap_ven_no_ex" type="java.math.BigDecimal"/>
+		
+		<property name="interesVigExig" column="int_vig_ex" type="java.math.BigDecimal"/>
+		<property name="interesVigNoExig" column="int_vig_no_ex" type="java.math.BigDecimal"/>
+		<property name="interesVencExig" column="int_ven_ex" type="java.math.BigDecimal"/>
+		<property name="interesVencNoExig" column="int_ven_no_ex" type="java.math.BigDecimal"/>
+		
+		<property name="ivaVigExig" column="iva_vig_ex" type="java.math.BigDecimal"/>
+		<property name="ivaVigNoExig" column="iva_vig_no_ex" type="java.math.BigDecimal"/>
+		<property name="ivaVencExig" column="iva_ven_ex" type="java.math.BigDecimal"/>
+		<property name="ivaVencNoExig" column="iva_ven_no_ex" type="java.math.BigDecimal"/>
+		
+		<property name="cuentaOrden" column="cuenta_orden" type="java.math.BigDecimal"/>
+		<property name="cuentaOrden2" column="cuenta_orden2" type="java.math.BigDecimal"/>
+		<property name="provisionEsp" column="prov_esp" type="java.math.BigDecimal"/>
+		<property name="fondoProv" column="fondo_prov" type="java.math.BigDecimal"/>
+		
+		<property name="fechaUltImp" column="fch_ult_imp" type="java.util.Date"/>
+		<property name="recibosImp" column="recibos_imp" type="java.math.BigDecimal"/>
+		<property name="saldoImp" column="saldo_imp" type="java.math.BigDecimal"/>
+		
+	</class>
+</hibernate-mapping>		

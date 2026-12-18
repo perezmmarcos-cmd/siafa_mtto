@@ -1,0 +1,76 @@
+
+
+#submenuRojo ul#primary {		
+	width: 100%;	
+	list-style-type: none;
+}
+
+#submenuRojo ul#primary li {
+	float: left;
+	width: auto;	
+	margin-top: 2px;	
+}
+
+#submenuRojo ul#primary li #submenuRojo_no_selecc {
+	display: block;	
+	text-decoration: none;
+	font-family: verdana, sans-serif;
+	font-size: x-small;
+	font-weight: bolder; 	
+	color:#000000;
+	background-color: #b28b8b;			
+	border-top: 1px solid #737373;
+	border-bottom: 1px solid #737373;
+	padding: 5px 20px 5px 20px;
+	white-space: nowrap;
+	text-align: center;	
+	position: relative;
+}
+
+#submenuRojo ul#primary li #submenuRojo_no_selecc:hover  {
+	display: block;	
+	text-decoration: none;
+	font-family: verdana, sans-serif;
+	font-size: x-small;	
+	color:#990000;
+	background-color: #b28b8b;		
+	border-top: 1px solid #737373;
+	border-bottom: 1px solid #737373;
+	padding: 5px 20px 5px 20px;
+	white-space: nowrap;
+	text-align: center;	
+	position: relative;	
+}
+
+#submenuRojo ul#primary li #submenuRojo_no_sele_2 {
+	display: block;	
+	text-decoration: none;
+	font-family: verdana, sans-serif;
+	font-size: x-small;
+	font-weight: bolder; 	
+	color:#000000;
+	background-color: #b28b8b;			
+	border-top: 1px solid #737373;
+	border-bottom: 1px solid #737373;
+	padding: 5px 20px 5px 20px;
+	white-space: nowrap;
+	text-align: center;	
+	position: relative;
+}
+
+#submenuRojo ul#primary li #submenuRojo_selecc {
+	display: block;	
+	text-decoration: none;
+	font-family: verdana, sans-serif;
+	font-size: x-small;
+	font-weight: bolder; 	
+	color:#ffffff;
+	background-color: #990000;		
+	border-top: 1px solid #737373;
+	border-bottom: 1px solid #737373;
+	padding: 5px 20px 5px 20px;
+	white-space: nowrap;
+	text-align: center;	
+	position: relative;
+}
+

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlConsultaListasNegras">
+        <id name="idListasNegras" type="java.lang.Long">
+            <column name="id_listas_negras" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <property name="idProsOper" type="java.lang.Long">
+            <column name="id_pros_oper" precision="10" scale="0"/>
+        </property>
+        <property name="rfc" type="java.lang.String">
+            <column name="rfc" length="20" />
+        </property>
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="100" />
+        </property>
+        <property name="paterno" type="java.lang.String">
+            <column name="paterno" length="100" />
+        </property>
+        <property name="materno" type="java.lang.String">
+            <column name="materno" length="100" />
+        </property>
+        <property name="rol" type="java.lang.String">
+            <column name="rol" precision="6" length="100"/>
+        </property>
+        <property name="tipoCarga" type="java.lang.String">
+            <column name="tipo_carga" precision="6" length="100"/>
+        </property>
+        <property name="institucionBancaria" type="java.lang.String">
+            <column name="institucion_bancaria" length="100" />
+        </property>
+        <property name="identificacion" type="java.lang.String">
+            <column name="identificacion" length="100" />
+        </property>
+        <property name="comprobanteIngresos" type="java.lang.String">
+            <column name="comprobante_de_ingresos" length="100" />
+        </property>
+        <property name="comprobanteDomicilio" type="java.lang.String">
+            <column name="comprobante_de_domicilio" length="100" />
+        </property>
+        <property name="estudioVisita" type="java.lang.String">
+            <column name="estudio_o_visita" length="100" />
+        </property>
+        <property name="comentariosRelevantes" type="java.lang.String">
+            <column name="comentarios_relevantes" length="100" />
+        </property>
+        <property name="presuntamente" type="java.lang.String">
+            <column name="presuntamente" length="100"/>
+        </property>
+        <property name="fecha" type="java.util.Date">
+            <column name="fecha" length="7" />
+        </property>
+        <property name="tipoBusqueda" type="java.lang.String">
+            <column name="tipo_busqueda" length="100"/>
+        </property>
+        <property name="estatus" type="java.lang.String">
+            <column name="estatus" length="100"/>
+        </property>
+     </class>
+</hibernate-mapping>

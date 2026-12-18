@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.ReporteDetalleConta" mutable="false">
+		<composite-id name="id" class="finanmadrid.persistencia.pojo.reportes.RptDetalleContaId">
+			<key-property name="contrato" type="java.lang.String">
+				<column name="contrato" precision="6" scale="0" />
+			</key-property>
+			<key-property  name="numeroRecibo" type="java.lang.Integer">
+	            <column name="numero_recibo" precision="6" scale="0" />
+	        </key-property>
+	        <key-property name="idPeriodo" type="java.lang.Long">
+				<column name="id_periodo" precision="6" scale="0" />
+			</key-property>
+			<key-property name="interes" type="java.lang.Double">
+				<column name="interes" precision="6" scale="0" />
+			</key-property>
+			<key-property name="vencimiento" type="java.lang.String">
+            	<column name="vencimiento" precision="6" scale="0" />
+        	</key-property>
+        	<key-property name="idProceso" type="java.lang.Long">
+				<column name="id_proceso" precision="6" scale="0" />
+			</key-property>
+			<key-property name="reverso" type="java.lang.Long">
+				<column name="reverso" precision="6" scale="0" />
+			</key-property>
+			<key-property name="fechaContable" type="java.lang.String">
+				<column name="fecha_Contable" precision="6" scale="0" />
+			</key-property>
+        </composite-id>
+        <property name="c_14010309" type="java.lang.Double">
+			<column name="c_14010309" precision="6" scale="0" />
+		</property>
+		<property name="c_51400000" type="java.lang.Double">
+			<column name="c_51400000" precision="6" scale="0" />
+		</property>
+		<property name="c_13120200" type="java.lang.Double">
+			<column name="c_13120200" precision="6" scale="0" />
+		</property>
+		<property name="c_13120100" type="java.lang.Double">
+			<column name="c_13120100" precision="6" scale="0" />
+		</property>
+		<property name="c_13533200" type="java.lang.Double">
+			<column name="c_13533200" precision="6" scale="0" />
+		</property>
+		<property name="c_13530300" type="java.lang.Double">
+			<column name="c_13530300" precision="6" scale="0" />
+		</property>
+		<property name="c_13190800" type="java.lang.Double">
+			<column name="c_13190800" precision="6" scale="0" />
+		</property>
+		<property name="c_13190500" type="java.lang.Double">
+			<column name="c_13190500" precision="6" scale="0" />
+		</property>
+		<property name="c_13720100" type="java.lang.Double">
+			<column name="c_13720100" precision="6" scale="0" />
+		</property>
+		<property name="c_13720200" type="java.lang.Double">
+			<column name="c_13720200" precision="6" scale="0" />
+		</property>
+		<property name="c_14030002" type="java.lang.Double">
+			<column name="c_14030002" precision="6" scale="0" />
+		</property>
+		<property name="c_14030100" type="java.lang.Double">
+			<column name="c_14030100" precision="6" scale="0" />
+		</property>
+		<property name="c_14030200" type="java.lang.Double">
+			<column name="c_14030200" precision="6" scale="0" />
+		</property>
+		<property name="c_14040200" type="java.lang.Double">
+			<column name="c_14040200" precision="6" scale="0" />
+		</property>
+		
+		<property name="c_13720600" type="java.lang.Double">
+			<column name="c_13720600" precision="6" scale="0" />
+		</property>
+		<property name="c_13720500" type="java.lang.Double">
+			<column name="c_13720500" precision="6" scale="0" />
+		</property>
+		<property name="c_14080205" type="java.lang.Double">
+			<column name="c_14080205" precision="6" scale="0" />
+		</property>
+		<property name="c_14080206" type="java.lang.Double">
+			<column name="c_14080206" precision="6" scale="0" />
+		</property>
+		
+		<property name="c_13720800" type="java.lang.Double">
+			<column name="c_13720800" precision="6" scale="0" />
+		</property>
+		<property name="c_13720700" type="java.lang.Double">
+			<column name="c_13720700" precision="6" scale="0" />
+		</property>
+		<property name="c_14080207" type="java.lang.Double">
+			<column name="c_14080207" precision="6" scale="0" />
+		</property>
+		<property name="c_14080208" type="java.lang.Double">
+			<column name="c_14080208" precision="6" scale="0" />
+		</property>
+		
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop 
+			http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx 
+           	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	
+	<bean name="/ConsultaLayoutSci" class="finanmadrid.actions.contabilidad.ConsultaLayoutSciAction" parent="/siafaAction" scope="request" lazy-init="true">	
+		<property name="extraccionContableManejador" ref="extraccionContableManejador" />		
+	</bean>
+
+	<bean name="/extraccionContable" class="finanmadrid.actions.contabilidad.ExtraccionContableAction" parent="/siafaAction" scope="request">	
+		<property name="extraccionContableManejador" ref="extraccionContableManejador" />		
+		<property name="reportesContabilidadManejador" ref="reportesContabilidadManejador" />
+	</bean>	
+	
+	<bean name="/extraccionContableFMM" class="finanmadrid.actions.contabilidad.ExtraccionContableFMMAction" parent="/extraccionContable" scope="request">	
+		<property name="asientosTxtManejador" ref="asientosTxtManejador" />
+	</bean>	
+	
+	<bean name="/extraccionContableCI" class="finanmadrid.actions.contabilidad.ExtraccionContableCIAction" parent="/extraccionContable" scope="request">	
+		<property name="asientosTxtManejador" ref="asientosTxtManejador" />
+	</bean>	
+		
+	<bean name="/asientosContablesCierre" parent="/siafaAction" class="finanmadrid.actions.procesos.cierre.AsientosContablesAction" scope="request" lazy-init="true">	
+		<property name="asientosTxtManejador" ref="asientosTxtManejador" />		
+	</bean>
+	
+	<bean name="/procesos/contables/traspasosManuales" parent="/siafaAction" class="finanmadrid.actions.contabilidad.TraspasosManualesAction" scope="request" lazy-init="true">	
+		<property name="traspasosContablesManejador" ref="traspasosContablesManejador" />
+		<property name="catalogosService" ref="catalogosService" />
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+	</bean>
+	
+	<bean name="/amortizacionContable" class="finanmadrid.actions.contabilidad.AmortizacionContableAction" parent="/siafaBaseAction" scope="request" lazy-init="true">
+		<property name="amortizacionContableManejador" ref="amortizacionContableManejador" />
+	</bean>
+	
+</beans>

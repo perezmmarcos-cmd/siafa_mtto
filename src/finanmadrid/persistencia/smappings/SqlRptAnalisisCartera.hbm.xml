@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlRptAnalisisCartera">
+        <id name="solicitud" type="java.lang.Long">
+            <column name="solicitud" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <property name="oficina" type="java.lang.String">
+            <column name="oficina" precision="6" length="100"/>
+        </property>
+        <property name="asesor" type="java.lang.String">
+            <column name="asesor" precision="6" length="100"/>
+        </property>
+	    <property name="estatus" type="java.lang.String">
+            <column name="estatus" precision="6" length="100"/>
+        </property>
+        <property name="fecha_captura" type="java.lang.String">
+            <column name="fecha_captura" length="100"/>
+        </property>
+	    <property name="fecha_activacion" type="java.lang.String">
+            <column name="fecha_activacion" length="100"/>
+        </property>
+	    <property name="PERSONALIDAD_JURIDICA" type="java.lang.String">
+            <column name="PERSONALIDAD_JURIDICA" length="100"/>
+        </property>
+	    <property name="nombre_titular" type="java.lang.String">
+            <column name="nombre_titular" length="100"/>
+        </property>
+	    <property name="rfc" type="java.lang.String">
+            <column name="rfc" length="100"/>
+        </property>
+	    <property name="genero" type="java.lang.String">
+            <column name="genero" length="100"/>
+        </property>
+	    <property name="estado_civil" type="java.lang.String">
+            <column name="estado_civil" length="100"/>
+        </property>
+        <property name="edad" type="java.lang.Long">
+            <column name="edad" precision="6" scale="0"/>
+        </property>
+	    <property name="RFC_AVAL" type="java.lang.String">
+            <column name="RFC_AVAL" length="100"/>
+        </property>
+	    <property name="identificacion_titular" type="java.lang.String">
+            <column name="identificacion_titular" length="100"/>
+        </property>
+	    <property name="identificacion_aval" type="java.lang.String">
+            <column name="identificacion_aval" length="100"/>
+        </property>
+	    <property name="tipo_domicilio" type="java.lang.String">
+            <column name="tipo_domicilio" length="100"/>
+        </property>
+	    <property name="arraigo_anios" type="java.lang.Long">
+            <column name="arraigo_anios" precision="3" scale="0"/>
+        </property>
+	    <property name="arraigo_meses" type="java.lang.Long">
+            <column name="arraigo_meses" precision="3" scale="0"/>
+        </property>
+	    <property name="ciudad" type="java.lang.String">
+            <column name="ciudad" length="100"/>
+        </property>
+    	    <property name="estado" type="java.lang.String">
+            <column name="estado" length="100"/>
+        </property>
+  	    <property name="arraigo_laboral_anios" type="java.lang.Long">
+            <column name="arraigo_laboral_anios" precision="3" scale="0"/>
+        </property>
+  	    <property name="arraigo_laboreal_meses" type="java.lang.Long">
+            <column name="arraigo_laboreal_meses" precision="3" scale="0"/>
+        </property>
+  	    <property name="puesto_titular" type="java.lang.String">
+            <column name="puesto_titular" length="100"/>
+        </property>
+  	    <property name="tipo_contrato" type="java.lang.String">
+            <column name="tipo_contrato" length="100"/>
+        </property>
+  	    <property name="nombre_empresa" type="java.lang.String">
+            <column name="nombre_empresa" length="100"/>
+        </property>
+  	    <property name="arraigo_empleo_anios_aval" type="java.lang.Long">
+            <column name="arraigo_empleo_anios_aval" precision="3" scale="0"/>
+        </property>
+  	    <property name="arraigo_empleo_meses_aval" type="java.lang.Long">
+            <column name="arraigo_empleo_meses_aval" precision="3" scale="0"/>
+        </property>
+  	    <property name="estado_aval" type="java.lang.String">
+            <column name="estado_aval" length="100"/>
+        </property>
+  	    <property name="ciudad_aval" type="java.lang.String">
+            <column name="ciudad_aval" length="100"/>
+        </property>
+  	    <property name="ingreso_fijo" type="java.lang.Double">
+            <column name="ingreso_fijo" precision="3" scale="0" />
+        </property>
+  	    <property name="ingreso_bien_raiz" type="java.lang.Double">
+            <column name="ingreso_bien_raiz" precision="3" scale="0" />
+        </property>
+  	    
+  	    
+  	    <property name="otro_ingreso" type="java.lang.Double">
+            <column name="otro_ingreso" precision="3" scale="0" />
+        </property>
+  	    <property name="patrimonio" type="java.lang.Double">
+            <column name="patrimonio" precision="3" scale="0" />
+        </property>
+  	    <property name="ingreso_bruto" type="java.lang.Double">
+            <column name="ingreso_bruto" precision="3" scale="0" />
+        </property>
+        
+        <property name="total_ingresos" type="java.lang.Double">
+            <column name="total_ingresos" precision="3" scale="0" />
+        </property>
+        
+        
+        
+  	    <property name="CAPACIDAD_PAGO_TITULAR" type="java.lang.Double">
+            <column name="CAPACIDAD_PAGO_TITULAR" precision="3" scale="0" />
+        </property>
+        <property name="puesto_aval" type="java.lang.String">
+            <column name="puesto_aval" length="100"/>
+        </property>
+        <property name="ingreso_fijo_aval" type="java.lang.Double">
+            <column name="ingreso_fijo_aval" precision="3" scale="0"/>
+        </property>
+  	    <property name="ingreso_bien_raiz_aval" type="java.lang.Double">
+            <column name="ingreso_bien_raiz_aval" precision="3" scale="0"/>
+        </property>
+        
+        
+        
+  	    <property name="otro_ingreso_aval" type="java.lang.Double">
+            <column name="otro_ingreso_aval" precision="3" scale="0"/>
+        </property>
+  	    <property name="patrimonio_aval" type="java.lang.Double">
+            <column name="patrimonio_aval" precision="3" scale="0"/>
+        </property>
+  	    <property name="ingreso_bruto_aval" type="java.lang.Double">
+            <column name="ingreso_bruto_aval" precision="3" scale="0"/>
+        </property>
+        
+  	    <property name="total_ingresos_aval" type="java.lang.Double">
+            <column name="total_ingresos_aval" precision="3" scale="0"/>
+        </property>
+        
+        
+        
+  	    <property name="CAPACIDAD_PAGO_AVAL" type="java.lang.Double">
+            <column name="CAPACIDAD_PAGO_AVAL" precision="3" scale="0"/>
+        </property>
+  	    <property name="ingresos_mancomunados" type="java.lang.Double">
+            <column name="ingresos_mancomunados" precision="3" scale="0"/>
+        </property>
+  	    <property name="marca" type="java.lang.String">
+            <column name="marca" precision="6" length="100"/>
+        </property>
+  	    <property name="modelo" type="java.lang.String">
+            <column name="modelo" precision="6" length="100"/>
+        </property>
+	    <property name="usado" type="java.lang.String">
+            <column name="usado" precision="6" length="100"/>
+        </property>
+  	    <property name="nombre_proveedor" type="java.lang.String">
+            <column name="nombre_proveedor" precision="6" length="100"/>
+        </property>
+  	    <property name="valor_vehiculo" type="java.lang.Double">
+            <column name="valor_vehiculo" precision="3" scale="0"/>
+        </property>
+  	    <property name="monto" type="java.lang.Double">
+            <column name="monto" precision="3" scale="0"/>
+        </property>
+  	    <property name="porcentaje_enganche" type="java.lang.String">
+            <column name="porcentaje_enganche" length="100"/>
+        </property>
+  	    <property name="mensualidad" type="java.lang.Double">
+            <column name="mensualidad" precision="3" scale="0"/>
+        </property>
+  	    <property name="tarifa" type="java.lang.String">
+            <column name="tarifa" length="100"/>
+        </property>
+  	    <property name="TASA_BASE" type="java.lang.Double">
+            <column name="TASA_BASE" precision="3" scale="0"/>
+        </property>
+  	    <property name="plazo" type="java.lang.Long">
+            <column name="plazo" precision="3" scale="0" />
+        </property>
+  	    <property name="localizador" type="java.lang.String">
+            <column name="localizador" length="100"/>
+        </property>
+  	    <property name="Uso_de_la_Unidad" type="java.lang.String">
+            <column name="Uso_de_la_Unidad" length="100"/>
+        </property>
+  	    <property name="BC_Score_menor_612" type="java.lang.String">
+            <column name="BC_Score_menor_612" length="100"/>
+        </property>
+  	    <property name="Cap_de_Pago_menor_2_5" type="java.lang.String">
+            <column name="Cap_de_Pago_menor_2_5" precision="6" length="100"/>
+        </property>
+  	    <property name="Ant_Empleo_menor_1_ANIO" type="java.lang.String">
+            <column name="Ant_Empleo_menor_1_ANIO" length="100"/>
+        </property>
+  	    <property name="Ant_Domicilio_menor_1_ANIO" type="java.lang.String">
+            <column name="Ant_Domicilio_menor_1_ANIO" length="100"/>
+        </property>
+  	    <property name="Accesorios_menor_20" type="java.lang.String">
+            <column name="Accesorios_menor_20" length="100"/>
+        </property>
+  	    <property name="Historial_Crediticio" type="java.lang.String">
+            <column name="Historial_Crediticio" length="100"/>
+        </property>
+  	    <property name="dictamen_titular_inicial" type="java.lang.String">
+            <column name="dictamen_titular_inicial" length="100"/>
+        </property>
+  	    <property name="dictamen_aval_inicial" type="java.lang.String">
+            <column name="dictamen_aval_inicial" length="100"/>
+        </property>
+  	    <property name="dictamen_titular_final" type="java.lang.String">
+            <column name="dictamen_titular_final" length="100"/>
+        </property>
+  	    <property name="dictamen_aval_final" type="java.lang.String">
+            <column name="dictamen_aval_final" length="100"/>
+        </property>
+  	    <property name="dictamen_operacion" type="java.lang.String">
+            <column name="dictamen_operacion" length="100"/>
+        </property>
+  	    <property name="numero_contrato" type="java.lang.String">
+            <column name="numero_contrato" length="100"/>
+        </property>
+  	    <property name="estatus_credito" type="java.lang.String">
+            <column name="estatus_credito" length="100"/>
+        </property>
+  	    <property name="cartera_actual" type="java.lang.String">
+            <column name="cartera_actual" length="100"/>
+        </property>
+  	    <property name="usuario" type="java.lang.String">
+            <column name="usuario" length="100"/>
+        </property>
+  	    <property name="firma_facultada" type="java.lang.String">
+            <column name="firma_facultada" length="100"/>
+        </property>
+  	    <property name="nombre_funcionario" type="java.lang.String">
+            <column name="nombre_funcionario" length="100"/>
+        </property>
+     </class>
+</hibernate-mapping>

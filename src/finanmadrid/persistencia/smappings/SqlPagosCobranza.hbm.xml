@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlPagosCobranza">
+		<composite-id name="id" class="finanmadrid.persistencia.pojo.SqlPagosCobranzaId">
+			<key-many-to-one name="operacion" class="finanmadrid.persistencia.pojo.Operaciones" lazy="false">
+                <column name="ID_OPER" precision="6" scale="0" />
+            </key-many-to-one>
+            <key-many-to-one name="detalleCobro" class="finanmadrid.persistencia.pojo.DetCobros" lazy="false">
+            	<column name="id_det_cobro" precision="16" scale="0" />
+            </key-many-to-one>
+		</composite-id>
+		<property name="vencido" type="java.lang.Double">
+			<column name="vencido" precision="14"/>
+		</property>
+		<property name="usuario" type="java.lang.String">
+			<column name="USUARIO" length="30"/>
+		</property>
+	</class>
+</hibernate-mapping>

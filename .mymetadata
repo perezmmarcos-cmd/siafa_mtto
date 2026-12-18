@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-module
+  type="WEB"
+  name="siafa"
+  id="myeclipse.1194392540762"
+  context-root="/siafa"
+  j2ee-spec="5.0"
+  archive="siafa.war">
+  <attributes>
+    <attribute name="webrootdir" value="/WebRoot" />
+  </attributes>
+</project-module>
+

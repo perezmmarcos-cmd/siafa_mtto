@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/ProcesosContables.do" location="0,0" dimension="308,88" />
+  <StrutsActivity path="/procesos/procesoCierre.do" location="353,0" dimension="308,88" />
+  <StrutsActivity path="/procesos/contables/traspasosManuales.do" location="0,282" dimension="308,88" />
+  <StrutsActivity path="/amortizacionContable.do" location="353,282" dimension="308,88" />
+  <StrutsActivity path="/mdoProcesos/contables/procesosContables.jsp" location="24,188" dimension="259,49" />
+  <StrutsActivity path="/mdoProcesos/cierre/procesoCierre.jsp" location="399,188" dimension="216,49" />
+  <StrutsActivity path="contables.traspasosManuales" location="68,470" dimension="171,49" />
+  <StrutsActivity path="/mdoProcesos/contables/amortizacionContable.jsp" location="371,470" dimension="271,49" />
+  <StrutsTransition id="/amortizacionContable.do,FALLA,/mdoProcesos/contables/amortizacionContable.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="584,370" />
+      <AbsolutePoint location="584,420" />
+      <AbsolutePoint location="574,420" />
+      <AbsolutePoint location="574,470" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cierre/procesoCierre.jsp,null,/procesos/procesoCierre.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="579,188" />
+      <AbsolutePoint location="579,138" />
+      <AbsolutePoint location="609,138" />
+      <AbsolutePoint location="609,88" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/procesoCierre.do,EXITO,/mdoProcesos/cierre/procesoCierre.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="404,88" />
+      <AbsolutePoint location="404,138" />
+      <AbsolutePoint location="435,138" />
+      <AbsolutePoint location="435,188" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/amortizacionContable.do,EXITO,/mdoProcesos/contables/amortizacionContable.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="430,370" />
+      <AbsolutePoint location="430,420" />
+      <AbsolutePoint location="439,420" />
+      <AbsolutePoint location="439,470" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/contables/procesosContables.jsp,null,/ProcesosContables.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="240,188" />
+      <AbsolutePoint location="240,138" />
+      <AbsolutePoint location="256,138" />
+      <AbsolutePoint location="256,88" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ProcesosContables.do,EXITO,/mdoProcesos/contables/procesosContables.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="51,88" />
+      <AbsolutePoint location="51,138" />
+      <AbsolutePoint location="67,138" />
+      <AbsolutePoint location="67,188" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/contables/traspasosManuales.do,traspasosManuales,contables.traspasosManuales,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="154,370" />
+      <AbsolutePoint location="154,470" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/procesoCierre.do,FALLA,/mdoProcesos/cierre/procesoCierre.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="507,88" />
+      <AbsolutePoint location="507,188" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ProcesosContables.do,FALLA,/mdoProcesos/contables/procesosContables.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="154,88" />
+      <AbsolutePoint location="154,188" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

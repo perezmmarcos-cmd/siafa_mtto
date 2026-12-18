@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ <!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+<tiles-definitions>
+
+	<definition name="contables.traspasosManuales" extends="siafaTemplate">
+		<put name="titulo" value="Traspasos Manuales" type="string" />
+		<put name="body" value="/mdoProcesos/contables/traspasosManuales.jsp" />
+	</definition>
+    
+    <definition  name="extraccion.template" path="/contabilidad/extraccionTemplate.jsp">				
+		<put name="menu"  value="/menus/menuDespleglable.jsp"/>
+	</definition>
+
+
+	<definition name="contables.extranccion.fmm" extends="extraccion.template">
+		<put name="titulo" value="Extraccion Contable Finanmadrid" type="string" />
+		<put name="body" value="/contabilidad/extraccionContableFMM.jsp" />
+	</definition>
+
+	<definition name="contables.extranccion.ci" extends="extraccion.template">
+		<put name="titulo" value="Extraccion Contable CIBANCO" type="string" />
+		<put name="body" value="/contabilidad/extraccionContableCI.jsp" />
+	</definition>
+
+</tiles-definitions>

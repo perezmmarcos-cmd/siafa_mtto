@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlComisionAperturaProvisionTot" mutable="false">
+    
+        <id name="idOper" type="java.lang.Long">
+			<column name="id_periodo" precision="6" scale="0" />            
+        </id>
+        <property name="idPeriodo" type="java.lang.Long">
+			<column name="ID_OPER" precision="6" scale="0" />
+		</property>
+        <property name="idTransaccion" type="java.lang.Long">
+        	<column name="id_transaccion" precision="6" scale="0" />
+		</property>
+		
+        <property name="pendiente" type="java.lang.Double">
+        	<column name="pendiente" precision="22" scale="0" />
+		</property>
+		<property name="ivaPendiente" type="java.lang.Double">
+        	<column name="iva_pendiente" precision="22" scale="0" />
+		</property>
+		<property name="fechaInicial" type="java.util.Date">
+        	<column name="fecha_inicial"  />
+		</property>
+		<property name="fechaFinal" type="java.util.Date">
+        	<column name="fecha_final" />
+		</property>
+    </class>
+</hibernate-mapping>

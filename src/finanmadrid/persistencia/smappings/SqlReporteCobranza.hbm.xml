@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.ReporteCobranza" mutable="false">
+		<id name="numeroContrato" type="java.lang.Long">
+			<column name="numero_Contrato" precision="6" scale="0" />
+		</id>
+		<property name="nombreCliente" type="java.lang.String">
+			<column name="nombre_Cliente" precision="6" scale="0" />
+		</property>
+		<property name="claveCliente" type="java.lang.String">
+			<column name="clave_Cliente" precision="6" scale="0"></column>
+		</property>
+		<property name="sdoCapitalIniPeriodo" type="java.lang.Double">
+			<column name="sdo_Capital_Ini_Periodo" precision="6" scale="0" />
+		</property>
+		<property name="cobroTotalPrincipal" type="java.lang.Double">
+			<column name="cobro_Total_Principal" precision="6" scale="0" />
+		</property>
+		<property name="cobroCapital" type="java.lang.Double">
+			<column name="cobro_Capital" precision="6" scale="0" />
+		</property>
+		<property name="cobroComision" type="java.lang.Double">
+			<column name="cobro_Comision" precision="6" scale="0" />
+		</property>
+		<property name="saldoCapitalCierrePer" type="java.lang.Double">
+			<column name="saldo_capital_cierre_per" precision="6" scale="0" />
+		</property>
+		<property name="sdoInteresIniPeriodo" type="java.lang.Double">
+			<column name="sdo_interes_ini_periodo" precision="6" scale="0" />
+		</property>
+		<property name="interesesDevengados" type="java.lang.Double">
+			<column name="intereses_Devengados" precision="6" scale="0" />
+		</property>
+		<property name="interesCobrados" type="java.lang.Double">
+			<column name="interes_Cobrados" precision="8" scale="0" />
+		</property>		
+		<property name="totalInteresesDevNocCob" type="java.lang.Double">
+			<column name="total_intereses_dev_noc_cob" precision="6" scale="0" />
+		</property>		
+		
+		<property name="ajusteIntereses" type="java.lang.Double">
+			<column name="ajuste_intereses" precision="6" scale="0" />
+		</property>				
+		
+		<property name="cierreCartera" type="java.lang.Double">
+			<column name="cierre_Cartera" precision="6" scale="0" />
+		</property>								
+	</class>
+</hibernate-mapping>

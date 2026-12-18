@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportesCIBanco.ReservasBIBM">
+		
+        <composite-id name="id" class="finanmadrid.persistencia.pojo.reportesCIBanco.ReservasBIBMId">
+            <key-property name="folio" type="java.lang.String">
+                <column name="folio" precision="6" scale="0" />
+            </key-property>
+            <key-property name="tipoGarantia" type="java.lang.String">
+                <column name="tipo_garantia" precision="6" scale="0" />
+            </key-property> 
+        </composite-id>		
+		
+		<property name="tipoGarantiaReal" type="java.lang.String">
+			<column name="tipo_garantia_real" precision="6" scale="0" />
+		</property>
+		<property name="importeGarantia" type="java.lang.String">
+			<column name="importe_garantia" precision="6" scale="0" />
+		</property>
+		<property  name="piAcreditado" type="java.lang.String">
+            <column name="pi_acreditado" precision="6" scale="0" />
+        </property>
+		<property name="piGarante" type="java.lang.String">
+			<column name="pi_garante" precision="6" scale="0" />
+		</property>
+		<property name="spCubierto" type="java.lang.String">
+			<column name="sp_cubierto" precision="6" scale="0" />
+		</property>
+		<property name="spGarante" type="java.lang.String">
+			<column name="sp_garante" precision="6" scale="0" />
+		</property>		
+		<property name="spAjustada" type="java.lang.String">
+			<column name="sp_ajustada" precision="6" scale="0" />
+		</property>
+		<property  name="factorAjusteGr" type="java.lang.String">
+            <column name="factor_ajuste_gr" precision="6" scale="0" />
+        </property>
+		<property name="factorAjusteMd" type="java.lang.String">
+			<column name="factor_ajuste_md" precision="6" scale="0" />
+		</property>
+		<property name="porcentajeCobertura" type="java.lang.String">
+			<column name="porcentaje_cobertura" precision="6" scale="0" />
+		</property>
+		<property name="ei" type="java.lang.String">
+			<column name="ei" precision="6" scale="0" />
+		</property>
+		<property name="eiAjustada" type="java.lang.String">
+			<column name="ei_ajustada" precision="6" scale="0" />
+		</property>
+		<property  name="reservasConstituir" type="java.lang.String">
+            <column name="reservas_constituir" precision="6" scale="0" />
+        </property>
+		<property name="reservasTotalesConstituir" type="java.lang.String">
+			<column name="reservas_totales_constituir" precision="6" scale="0" />
+		</property>
+		<property name="rugm" type="java.lang.String">
+			<column name="rugm" precision="6" scale="0" />
+		</property>
+		<property name="claveGarante" type="java.lang.String">
+			<column name="clave_garante" precision="6" scale="0" />
+		</property>		
+		<property name="idPortafolio" type="java.lang.String">
+			<column name="id_portafolio" precision="6" scale="0" />
+		</property>
+		
+	</class>
+</hibernate-mapping>

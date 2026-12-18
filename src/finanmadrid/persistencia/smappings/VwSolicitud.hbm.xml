@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.VwSolicitud" table="fmatf_v_solicitud" schema="DFM_FINANALPHA">
+	    <id name="idProsOper" column="ID_PROS_OPER" />
+	    	
+	    <many-to-one name="prospectoOperacion" class="finanmadrid.persistencia.pojo.ProspectoOperaciones" insert="false" update="false">
+	    	<column name="ID_PROS_OPER" precision="14" scale="0" />
+	    </many-to-one>		    	
+        <many-to-one name="cotizacion" class="finanmadrid.persistencia.pojo.Cotizaciones" insert="false" update="false">
+             <column name="ID_COTIZACION" precision="16" scale="0" />
+        </many-to-one>
+		<many-to-one name="vehiculo" class="finanmadrid.persistencia.pojo.Vehiculos" insert="false" update="false">
+             <column name="ID_VEHICULO" precision="18" scale="0" />
+        </many-to-one>
+        <many-to-one name="depositario" class="finanmadrid.persistencia.pojo.Fisicas" insert="false" update="false">
+             <column name="ID_DEPOSITARIO" precision="14" scale="0" />
+        </many-to-one>
+	</class>
+</hibernate-mapping>

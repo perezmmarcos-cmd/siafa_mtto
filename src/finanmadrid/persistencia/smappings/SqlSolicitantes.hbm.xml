@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlSolicitantes">
+	    
+	    <composite-id class="finanmadrid.persistencia.pojo.SqlSolicitantesId" name="id">
+	    	<key-property name="rfc" column="RFC"></key-property>	
+	    	<key-property name="tipoSolicitante" column="TIPO_SOLICITANTE"></key-property>
+	    </composite-id>
+	    <property name="idPersona" column="ID_PERSONA"></property>
+	    
+	    <property name="tipoPersona" column="TIPO_PERSONA"></property>
+	        
+		<property name="nombre" column="NOMBRE"></property>
+		
+		<property name="paterno" column="PATERNO"></property>
+		
+		<property name="materno" column="MATERNO"></property>
+		
+		<property name="idAccesorio" column="ID_ACCESORIO"></property>
+		
+		<property name="relacionConTitular" column="RELACION_CON_TITULAR"></property>
+		
+		  <property name="cargoPublico" type="java.lang.String">
+            <column name="CARGO_PUBLICO" length="80" />
+        </property>
+		
+		<property name="participacionPorcentaje" type="java.lang.Long">
+            <column name="PARTICIPACION_PORCENTAJE" precision="3" scale="0" />
+        </property>
+		
+		<property name="estatus" type="java.lang.String">
+            <column name="ESTATUS" length="8" />
+        </property>
+	</class>
+</hibernate-mapping>

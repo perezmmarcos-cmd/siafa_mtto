@@ -1,0 +1,796 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/catalogoProveedores.do" location="1807,488" dimension="331,96" />
+  <StrutsActivity path="/changeSelectionSistemaAjaxAction.do" location="870,1686" dimension="389,96" />
+  <StrutsActivity path="/changeSelectionModuloAjaxAction.do" location="0,1686" dimension="390,96" />
+  <StrutsActivity path="/changeSelectionPantallaAjaxAction.do" location="435,1686" dimension="390,96" />
+  <StrutsActivity path="/catalogos/consultaUsuarios.do" location="289,0" dimension="329,96" />
+  <StrutsActivity path="/catalogos/catNiveles.do" location="1823,1394" dimension="293,96" />
+  <StrutsActivity path="/incumplimientos.do" location="1128,1394" dimension="309,96" />
+  <StrutsActivity path="/catalogos/catUsuario.do" location="0,196" dimension="295,96" />
+  <StrutsActivity path="/catalogos/catTarifas.do" location="0,810" dimension="331,96" />
+  <StrutsActivity path="/catalogos/catPerfiles.do" location="763,488" dimension="293,96" />
+  <StrutsActivity path="/catalogos/catCanales.do" location="1482,1394" dimension="296,96" />
+  <StrutsActivity path="/catalogos/controlDesbloqueo.do" location="376,810" dimension="331,96" />
+  <StrutsActivity path="/SesionesUsuariosAction.do" location="752,810" dimension="331,96" />
+  <StrutsActivity path="/catalogos/seguridadLogica.do" location="1128,810" dimension="331,96" />
+  <StrutsActivity path="/catalogos/indicadoresFinancieros.do" location="1504,810" dimension="331,96" />
+  <StrutsActivity path="/catalogos/indicadoresFinancierosNuevo.do" location="0,1102" dimension="331,96" />
+  <StrutsActivity path="/catalogos/consultaFormatoPago.do" location="1364,30" dimension="331,96" />
+  <StrutsActivity path="/rechazadosSHCP.do" location="376,1102" dimension="331,96" />
+  <StrutsActivity path="/rechazadosSHCPEdicion.do" location="752,1102" dimension="331,96" />
+  <StrutsActivity path="/rechazadosSHCPCarga.do" location="1128,1102" dimension="331,96" />
+  <StrutsActivity path="/catalogos/consultaFormatoPagoTesoreria.do" location="1131,518" dimension="404,96" />
+  <StrutsActivity path="/catalogos/logger.do" location="1504,1102" dimension="331,96" />
+  <StrutsActivity path="/catalogos/logger/procesos.do" location="0,1394" dimension="331,96" />
+  <StrutsActivity path="/catalogos/logger/paquetes.do" location="376,1394" dimension="331,96" />
+  <StrutsActivity path="/GeneradorDetalleAmortizacion.do" location="752,1394" dimension="331,96" />
+  <StrutsActivity path="/catalogos/consultaLocalizadores.do" location="207,518" dimension="331,96" />
+  <StrutsActivity path="/catalogos/codigoPostal.do" location="1550,1750" dimension="331,96" />
+  <StrutsActivity path="/catalogos/codigoPostalEdicion.do" location="50,1850" dimension="331,96" />
+  <StrutsActivity path="/catalogos/tarifas.do" location="2150,850" dimension="331,96" />
+  <StrutsActivity path="/catalogos/tarifaEdicion.do" location="2150,1050" dimension="331,96" />
+  <StrutsActivity path="/catalogos/tarifaPlazos.do" location="2150,1750" dimension="331,96" />
+  <StrutsActivity path="/catalogos/tarifaPlazosEdicion.do" location="350,2050" dimension="331,96" />
+  <StrutsActivity path="/catalogos/tarifaCanales.do" location="1250,1950" dimension="331,96" />
+  <StrutsActivity path="/catalogos/tarifaAutorizacion.do" location="1850,1950" dimension="331,96" />
+  <StrutsActivity path="/catalogos/canalTarifas.do" location="650,1850" dimension="331,96" />
+  <StrutsActivity path="/catalogos/editarCatalogoProveedores.jsp" location="1580,684" dimension="252,51" />
+  <StrutsActivity path="/catalogos/CatProveedores.jsp" location="1932,684" dimension="192,51" />
+  <StrutsActivity path="/catalogos/ConsultaUsuarios.jsp" location="395,218" dimension="201,51" />
+  <StrutsActivity path="/catalogos/CatNiveles.jsp" location="1887,1590" dimension="165,51" />
+  <StrutsActivity path="/catalogos/detalleIncumplimiento.jsp" location="1168,1590" dimension="229,51" />
+  <StrutsActivity path="/catalogos/CatUsuario.jsp" location="64,392" dimension="167,51" />
+  <StrutsActivity path="/catalogos/CatTarifas.jsp" location="84,1006" dimension="162,51" />
+  <StrutsActivity path="/ReportePerfilesAction.do" location="588,684" dimension="176,81" />
+  <StrutsActivity path="/catalogos/CatPerfiles.jsp" location="864,699" dimension="165,51" />
+  <StrutsActivity path="/catalogos/CatCanales.jsp" location="1546,1590" dimension="168,51" />
+  <StrutsActivity path="/catalogos/controlDesbloqueoUsuarios.jsp" location="414,1006" dimension="255,51" />
+  <StrutsActivity path="/catalogos/sesionesUsuarios.jsp" location="818,1006" dimension="198,51" />
+  <StrutsActivity path="/catalogos/seguridadLogica.jsp" location="1195,1006" dimension="196,51" />
+  <StrutsActivity path="cat.indicadoresFinancieros" location="1584,1006" dimension="170,51" />
+  <StrutsActivity path="cat.indicadoresFinancieros.nuevo" location="62,1298" dimension="206,51" />
+  <StrutsActivity path="/consultas/ConsultaD.do" location="663,276" dimension="172,81" />
+  <StrutsActivity path="/catalogos/editarFormatoPago.jsp" location="935,291" dimension="211,51" />
+  <StrutsActivity path="/catalogos/mostrarFormatoPago.jsp" location="1246,291" dimension="222,51" />
+  <StrutsActivity path="/seguimiento/seguimientoOperaciones.do" location="1568,276" dimension="265,81" />
+  <StrutsActivity path="/catalogos/ConsultaFormatoPago.jsp" location="1933,291" dimension="228,51" />
+  <StrutsActivity path="rechazadosSHCP" location="482,1298" dimension="119,51" />
+  <StrutsActivity path="rechazadosSHCP.edicion" location="837,1298" dimension="161,51" />
+  <StrutsActivity path="rechazadosSHCP.carga" location="1218,1298" dimension="151,51" />
+  <StrutsActivity path="/catalogos/ConsultaFormatoPagoTesoreria.jsp" location="1195,714" dimension="276,51" />
+  <StrutsActivity path="logger" location="1637,1298" dimension="64,51" />
+  <StrutsActivity path="logger.procesos" location="108,1590" dimension="114,51" />
+  <StrutsActivity path="logger.paquetes" location="484,1590" dimension="115,51" />
+  <StrutsActivity path="generador.amortiza" location="851,1590" dimension="133,51" />
+  <StrutsActivity path="/catalogos/DetalleLocalizadores.jsp" location="0,714" dimension="216,51" />
+  <StrutsActivity path="/catalogos/ConsultaLocalizadores.jsp" location="316,714" dimension="227,51" />
+  <StrutsActivity path="codigoPostal" location="350,2250" dimension="99,51" />
+  <StrutsActivity path="codigoPostal.edicion" location="1850,1250" dimension="141,51" />
+  <StrutsActivity path="tarifas" location="350,1550" dimension="62,51" />
+  <StrutsActivity path="tarifa" location="650,1550" dimension="57,51" />
+  <StrutsActivity path="tarifa.edicion" location="2150,1550" dimension="99,51" />
+  <StrutsActivity path="tarifa.plazos" location="950,2250" dimension="93,51" />
+  <StrutsActivity path="tarifa.plazos.edicion" location="950,2050" dimension="135,51" />
+  <StrutsActivity path="tarifa.canales" location="650,2450" dimension="99,51" />
+  <StrutsActivity path="tarifa.autorizacion" location="50,2050" dimension="125,51" />
+  <StrutsActivity path="canal.tarifas" location="2150,2250" dimension="93,51" />
+  <StrutsActivity path="/catalogos/tarifaEdicion" location="2150,1250" dimension="157,51" />
+  <StrutsActivity path="/catalogos/tarifaCondiciones.do" location="1250,2150" dimension="331,96" />
+  <StrutsActivity path="tarifa.condiciones" location="1850,2150" dimension="124,51" />
+  <StrutsActivity path="/catalogos/tarifaCondicionEdicion.do" />
+  <StrutsActivity path="tarifa.condicion.edicion" />
+  <StrutsTransition id="/catalogos/tarifaCondiciones.do,REGRESAR,/catalogos/tarifas.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1581,2216" />
+      <AbsolutePoint location="2646,2216" />
+      <AbsolutePoint location="2646,868" />
+      <AbsolutePoint location="2481,868" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/incumplimientos.do,detalle,/catalogos/detalleIncumplimiento.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1282,1490" />
+      <AbsolutePoint location="1282,1590" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/ConsultaLocalizadores.jsp,null,/catalogos/consultaLocalizadores.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="486,714" />
+      <AbsolutePoint location="486,664" />
+      <AbsolutePoint location="483,664" />
+      <AbsolutePoint location="483,614" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/canalTarifas.do,FALLA,canal.tarifas,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaFormatoPago.do,REGRESARCREDITO,/catalogos/editarFormatoPago.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1467,126" />
+      <AbsolutePoint location="1467,216" />
+      <AbsolutePoint location="1094,216" />
+      <AbsolutePoint location="1094,291" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catNiveles.do,EXITO,/catalogos/CatNiveles.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1871,1490" />
+      <AbsolutePoint location="1871,1540" />
+      <AbsolutePoint location="1914,1540" />
+      <AbsolutePoint location="1914,1590" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/indicadoresFinancierosNuevo.do,FALLA,cat.indicadoresFinancieros.nuevo,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="248,1198" />
+      <AbsolutePoint location="248,1248" />
+      <AbsolutePoint location="217,1248" />
+      <AbsolutePoint location="217,1298" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/ConsultaUsuarios.jsp,null,/catalogos/consultaUsuarios.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="562,218" />
+      <AbsolutePoint location="562,146" />
+      <AbsolutePoint location="577,146" />
+      <AbsolutePoint location="577,96" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaPlazosEdicion.do,EXITO,tarifa.plazos.edicion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="681,2075" />
+      <AbsolutePoint location="950,2075" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/logger/paquetes.do,FALLA,logger.paquetes,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="624,1490" />
+      <AbsolutePoint location="624,1540" />
+      <AbsolutePoint location="570,1540" />
+      <AbsolutePoint location="570,1590" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rechazadosSHCP.do,EXITO,rechazadosSHCP,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="458,1198" />
+      <AbsolutePoint location="458,1248" />
+      <AbsolutePoint location="511,1248" />
+      <AbsolutePoint location="511,1298" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catTarifas.do,EXITO,/catalogos/CatTarifas.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="55,906" />
+      <AbsolutePoint location="55,956" />
+      <AbsolutePoint location="111,956" />
+      <AbsolutePoint location="111,1006" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatPerfiles.jsp,null,/catalogos/catPerfiles.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1001,699" />
+      <AbsolutePoint location="1001,634" />
+      <AbsolutePoint location="1019,634" />
+      <AbsolutePoint location="1019,584" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatNiveles.jsp,null,/catalogos/catNiveles.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2024,1590" />
+      <AbsolutePoint location="2024,1540" />
+      <AbsolutePoint location="2067,1540" />
+      <AbsolutePoint location="2067,1490" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaPlazosEdicion.do,FALLA,tarifa.plazos.edicion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="515,2146" />
+      <AbsolutePoint location="515,2206" />
+      <AbsolutePoint location="1017,2206" />
+      <AbsolutePoint location="1017,2101" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rechazadosSHCPEdicion.do,EXITO,rechazadosSHCP.edicion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="834,1198" />
+      <AbsolutePoint location="834,1248" />
+      <AbsolutePoint location="877,1248" />
+      <AbsolutePoint location="877,1298" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogoProveedores.do,EXITO,/catalogos/CatProveedores.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1973,584" />
+      <AbsolutePoint location="1973,634" />
+      <AbsolutePoint location="1980,634" />
+      <AbsolutePoint location="1980,684" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catUsuario.do,FALLA,/catalogos/CatUsuario.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="147,292" />
+      <AbsolutePoint location="147,392" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaEdicion.do,EXITO,tarifa.edicion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/codigoPostal.do,FALLA,codigoPostal,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/seguridadLogica.do,FALLA,/catalogos/seguridadLogica.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1293,906" />
+      <AbsolutePoint location="1293,1006" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaLocalizadores.do,EXITO,/catalogos/ConsultaLocalizadores.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="372,614" />
+      <AbsolutePoint location="372,714" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/GeneradorDetalleAmortizacion.do,FALLA,generador.amortiza,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1000,1490" />
+      <AbsolutePoint location="1000,1540" />
+      <AbsolutePoint location="950,1540" />
+      <AbsolutePoint location="950,1590" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rechazadosSHCP.do,FALLA,rechazadosSHCP,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="624,1198" />
+      <AbsolutePoint location="624,1248" />
+      <AbsolutePoint location="571,1248" />
+      <AbsolutePoint location="571,1298" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catCanales.do,FALLA,/catalogos/CatCanales.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1630,1490" />
+      <AbsolutePoint location="1630,1590" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/indicadoresFinancieros.do,EXITO,cat.indicadoresFinancieros,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1586,906" />
+      <AbsolutePoint location="1586,956" />
+      <AbsolutePoint location="1627,956" />
+      <AbsolutePoint location="1627,1006" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaCondiciones.do,FALLA,tarifa.condiciones,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1415,2150" />
+      <AbsolutePoint location="1415,2065" />
+      <AbsolutePoint location="1912,2065" />
+      <AbsolutePoint location="1912,2150" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/logger/procesos.do,EXITO,logger.procesos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="82,1490" />
+      <AbsolutePoint location="82,1540" />
+      <AbsolutePoint location="137,1540" />
+      <AbsolutePoint location="137,1590" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SesionesUsuariosAction.do,FALLA,/catalogos/sesionesUsuarios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="917,906" />
+      <AbsolutePoint location="917,1006" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/canalTarifas.do,EXITO,canal.tarifas,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaCanales.do,EXITO,tarifa.canales,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaFormatoPago.do,DETALLEOPERA,/consultas/ConsultaD.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1384,126" />
+      <AbsolutePoint location="1384,156" />
+      <AbsolutePoint location="749,156" />
+      <AbsolutePoint location="749,276" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaLocalizadores.do,REGRESAR,/catalogos/consultaLocalizadores.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="372,518" />
+      <AbsolutePoint location="372,488" />
+      <AbsolutePoint location="177,488" />
+      <AbsolutePoint location="177,566" />
+      <AbsolutePoint location="207,566" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaAutorizacion.do,EXITO,tarifa.autorizacion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2015,2046" />
+      <AbsolutePoint location="2015,2376" />
+      <AbsolutePoint location="142,2376" />
+      <AbsolutePoint location="142,2101" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaFormatoPagoTesoreria.do,FALLA,/catalogos/ConsultaFormatoPagoTesoreria.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1333,614" />
+      <AbsolutePoint location="1333,714" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatUsuario.jsp,null,/catalogos/catUsuario.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="203,392" />
+      <AbsolutePoint location="203,342" />
+      <AbsolutePoint location="245,342" />
+      <AbsolutePoint location="245,292" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaPlazos.do,FALLA,tarifa.plazos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/SesionesUsuariosAction.do,EXITO,/catalogos/sesionesUsuarios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="807,906" />
+      <AbsolutePoint location="807,956" />
+      <AbsolutePoint location="851,956" />
+      <AbsolutePoint location="851,1006" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaEdicion.do,FALLA,tarifa.edicion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifas.do,EDITAR,/catalogos/tarifaEdicion.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2315,898" />
+      <AbsolutePoint location="2315,1098" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/logger/procesos.do,FALLA,logger.procesos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="248,1490" />
+      <AbsolutePoint location="248,1540" />
+      <AbsolutePoint location="194,1540" />
+      <AbsolutePoint location="194,1590" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/indicadoresFinancieros.do,FALLA,cat.indicadoresFinancieros,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1752,906" />
+      <AbsolutePoint location="1752,956" />
+      <AbsolutePoint location="1712,956" />
+      <AbsolutePoint location="1712,1006" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaPlazos.do,EXITO,tarifa.plazos,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaUsuarios.do,EXITO,/catalogos/ConsultaUsuarios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="413,96" />
+      <AbsolutePoint location="413,146" />
+      <AbsolutePoint location="428,146" />
+      <AbsolutePoint location="428,218" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catUsuario.do,EXITO,/catalogos/CatUsuario.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="49,292" />
+      <AbsolutePoint location="49,342" />
+      <AbsolutePoint location="91,342" />
+      <AbsolutePoint location="91,392" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catTarifas.do,FALLA,/catalogos/CatTarifas.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="165,906" />
+      <AbsolutePoint location="165,1006" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaCondiciones.do,EXITO,tarifa.condiciones,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1581,2175" />
+      <AbsolutePoint location="1850,2175" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catCanales.do,EXITO,/catalogos/CatCanales.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1531,1490" />
+      <AbsolutePoint location="1531,1540" />
+      <AbsolutePoint location="1574,1540" />
+      <AbsolutePoint location="1574,1590" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catPerfiles.do,FALLA,/catalogos/CatPerfiles.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="946,584" />
+      <AbsolutePoint location="946,699" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/logger/paquetes.do,EXITO,logger.paquetes,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="458,1490" />
+      <AbsolutePoint location="458,1540" />
+      <AbsolutePoint location="512,1540" />
+      <AbsolutePoint location="512,1590" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rechazadosSHCPEdicion.do,FALLA,rechazadosSHCP.edicion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1000,1198" />
+      <AbsolutePoint location="1000,1248" />
+      <AbsolutePoint location="957,1248" />
+      <AbsolutePoint location="957,1298" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatTarifas.jsp,null,/catalogos/catTarifas.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="219,1006" />
+      <AbsolutePoint location="219,956" />
+      <AbsolutePoint location="275,956" />
+      <AbsolutePoint location="275,906" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatCanales.jsp,null,/catalogos/catCanales.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1686,1590" />
+      <AbsolutePoint location="1686,1540" />
+      <AbsolutePoint location="1728,1540" />
+      <AbsolutePoint location="1728,1490" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaFormatoPago.do,SEGUIMIENTO,/seguimiento/seguimientoOperaciones.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1550,126" />
+      <AbsolutePoint location="1550,246" />
+      <AbsolutePoint location="1701,246" />
+      <AbsolutePoint location="1701,276" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/codigoPostalEdicion.do,FALLA,codigoPostal.edicion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="50,1898" />
+      <AbsolutePoint location="-150,1898" />
+      <AbsolutePoint location="-150,1364" />
+      <AbsolutePoint location="1920,1364" />
+      <AbsolutePoint location="1920,1301" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catPerfiles.do,EXITO,/catalogos/CatPerfiles.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="873,584" />
+      <AbsolutePoint location="873,634" />
+      <AbsolutePoint location="891,634" />
+      <AbsolutePoint location="891,699" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaFormatoPago.do,DETALLE,/catalogos/consultaFormatoPago.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1529,30" />
+      <AbsolutePoint location="1529,0" />
+      <AbsolutePoint location="1334,0" />
+      <AbsolutePoint location="1334,78" />
+      <AbsolutePoint location="1364,78" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catNiveles.do,FALLA,/catalogos/CatNiveles.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1969,1490" />
+      <AbsolutePoint location="1969,1590" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaFormatoPago.do,REGRESAR,/catalogos/editarFormatoPago.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1426,126" />
+      <AbsolutePoint location="1426,186" />
+      <AbsolutePoint location="988,186" />
+      <AbsolutePoint location="988,291" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaCanales.do,REGRESAR,/catalogos/tarifas.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1250,1998" />
+      <AbsolutePoint location="-225,1998" />
+      <AbsolutePoint location="-225,921" />
+      <AbsolutePoint location="2150,921" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/ConsultaFormatoPagoTesoreria.jsp,null,/catalogos/consultaFormatoPagoTesoreria.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1425,714" />
+      <AbsolutePoint location="1425,664" />
+      <AbsolutePoint location="1468,664" />
+      <AbsolutePoint location="1468,614" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaAutorizacion.do,FALLA,tarifa.autorizacion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2045,2046" />
+      <AbsolutePoint location="2045,2576" />
+      <AbsolutePoint location="112,2576" />
+      <AbsolutePoint location="112,2101" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaLocalizadores.do,DETALLE,/catalogos/DetalleLocalizadores.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="262,614" />
+      <AbsolutePoint location="262,664" />
+      <AbsolutePoint location="108,664" />
+      <AbsolutePoint location="108,714" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaFormatoPagoTesoreria.do,EXITO,/catalogos/ConsultaFormatoPagoTesoreria.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1198,614" />
+      <AbsolutePoint location="1198,664" />
+      <AbsolutePoint location="1241,664" />
+      <AbsolutePoint location="1241,714" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaUsuarios.do,NUEVO,/catalogos/catUsuario.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="331,96" />
+      <AbsolutePoint location="331,146" />
+      <AbsolutePoint location="147,146" />
+      <AbsolutePoint location="147,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/controlDesbloqueo.do,FALLA,/catalogos/controlDesbloqueoUsuarios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="541,906" />
+      <AbsolutePoint location="541,1006" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/logger.do,FALLA,logger,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1752,1198" />
+      <AbsolutePoint location="1752,1248" />
+      <AbsolutePoint location="1685,1248" />
+      <AbsolutePoint location="1685,1298" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaAutorizacion.do,REGRESAR,/catalogos/tarifas.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2181,1998" />
+      <AbsolutePoint location="2496,1998" />
+      <AbsolutePoint location="2496,928" />
+      <AbsolutePoint location="2481,928" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaFormatoPago.do,EXITO,/catalogos/ConsultaFormatoPago.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1591,126" />
+      <AbsolutePoint location="1591,216" />
+      <AbsolutePoint location="1971,216" />
+      <AbsolutePoint location="1971,291" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/controlDesbloqueo.do,EXITO,/catalogos/controlDesbloqueoUsuarios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="431,906" />
+      <AbsolutePoint location="431,956" />
+      <AbsolutePoint location="456,956" />
+      <AbsolutePoint location="456,1006" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaFormatoPago.do,MOSTRAR,/catalogos/mostrarFormatoPago.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1508,126" />
+      <AbsolutePoint location="1508,246" />
+      <AbsolutePoint location="1357,246" />
+      <AbsolutePoint location="1357,291" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/GeneradorDetalleAmortizacion.do,EXITO,generador.amortiza,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="834,1490" />
+      <AbsolutePoint location="834,1540" />
+      <AbsolutePoint location="884,1540" />
+      <AbsolutePoint location="884,1590" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaCanales.do,FALLA,tarifa.canales,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/logger.do,EXITO,logger,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1586,1198" />
+      <AbsolutePoint location="1586,1248" />
+      <AbsolutePoint location="1653,1248" />
+      <AbsolutePoint location="1653,1298" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatProveedores.jsp,null,/catalogoProveedores.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2076,684" />
+      <AbsolutePoint location="2076,634" />
+      <AbsolutePoint location="2083,634" />
+      <AbsolutePoint location="2083,584" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaFormatoPagoTesoreria.do,DETALLE,/catalogos/consultaFormatoPagoTesoreria.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1333,518" />
+      <AbsolutePoint location="1333,488" />
+      <AbsolutePoint location="1101,488" />
+      <AbsolutePoint location="1101,566" />
+      <AbsolutePoint location="1131,566" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/seguridadLogica.jsp,null,/catalogos/seguridadLogica.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1358,1006" />
+      <AbsolutePoint location="1358,956" />
+      <AbsolutePoint location="1403,956" />
+      <AbsolutePoint location="1403,906" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/ConsultaFormatoPago.jsp,null,/catalogos/consultaFormatoPago.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2123,291" />
+      <AbsolutePoint location="2123,156" />
+      <AbsolutePoint location="1674,156" />
+      <AbsolutePoint location="1674,126" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifas.do,EXITO,tarifas,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rechazadosSHCPCarga.do,EXITO,rechazadosSHCP.carga,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1210,1198" />
+      <AbsolutePoint location="1210,1248" />
+      <AbsolutePoint location="1255,1248" />
+      <AbsolutePoint location="1255,1298" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaPlazos.do,REGRESAR,/catalogos/tarifas.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2481,1798" />
+      <AbsolutePoint location="2556,1798" />
+      <AbsolutePoint location="2556,898" />
+      <AbsolutePoint location="2481,898" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaCondicionEdicion.do,FALLA,tarifa.condicion.edicion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/sesionesUsuarios.jsp,null,/SesionesUsuariosAction.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="983,1006" />
+      <AbsolutePoint location="983,956" />
+      <AbsolutePoint location="1027,956" />
+      <AbsolutePoint location="1027,906" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/indicadoresFinancierosNuevo.do,EXITO,cat.indicadoresFinancieros.nuevo,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="82,1198" />
+      <AbsolutePoint location="82,1248" />
+      <AbsolutePoint location="114,1248" />
+      <AbsolutePoint location="114,1298" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catPerfiles.do,ReportePerfil,/ReportePerfilesAction.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="800,584" />
+      <AbsolutePoint location="800,634" />
+      <AbsolutePoint location="676,634" />
+      <AbsolutePoint location="676,684" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/seguridadLogica.do,EXITO,/catalogos/seguridadLogica.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1183,906" />
+      <AbsolutePoint location="1183,956" />
+      <AbsolutePoint location="1228,956" />
+      <AbsolutePoint location="1228,1006" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaEdicion.do,REGRESAR,/catalogos/tarifas.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="2345,1050" />
+      <AbsolutePoint location="2345,946" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifaCondicionEdicion.do,EXITO,tarifa.condicion.edicion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/controlDesbloqueoUsuarios.jsp,null,/catalogos/controlDesbloqueo.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="626,1006" />
+      <AbsolutePoint location="626,956" />
+      <AbsolutePoint location="651,956" />
+      <AbsolutePoint location="651,906" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogoProveedores.do,VENTANA,/catalogos/editarCatalogoProveedores.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1862,584" />
+      <AbsolutePoint location="1862,634" />
+      <AbsolutePoint location="1706,634" />
+      <AbsolutePoint location="1706,684" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/codigoPostal.do,EXITO,codigoPostal,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/rechazadosSHCPCarga.do,FALLA,rechazadosSHCP.carga,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1376,1198" />
+      <AbsolutePoint location="1376,1248" />
+      <AbsolutePoint location="1331,1248" />
+      <AbsolutePoint location="1331,1298" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/codigoPostalEdicion.do,EXITO,codigoPostal.edicion,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="50,1868" />
+      <AbsolutePoint location="-75,1868" />
+      <AbsolutePoint location="-75,1278" />
+      <AbsolutePoint location="1850,1278" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaFormatoPago.do,FALLA,/catalogos/ConsultaFormatoPago.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1633,126" />
+      <AbsolutePoint location="1633,186" />
+      <AbsolutePoint location="2047,186" />
+      <AbsolutePoint location="2047,291" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaUsuarios.do,FALLA,/catalogos/ConsultaUsuarios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="495,96" />
+      <AbsolutePoint location="495,218" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/tarifas.do,FALLA,tarifa,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="0,0" />
+      <AbsolutePoint location="0,0" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

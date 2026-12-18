@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" targetNamespace="http://www.finanmadrid.com.mx" xmlns:ns1="http://www.finanmadrid.com.mx">
+  <xs:element name="llamada">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="ns1:id_llamada"/>
+        <xs:element ref="ns1:contrato"/>
+        <xs:element ref="ns1:usuario"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="id_llamada" type="xs:integer"/>
+  <xs:element name="contrato" type="xs:string"/>
+  <xs:element name="usuario" type="xs:string"/>
+</xs:schema>

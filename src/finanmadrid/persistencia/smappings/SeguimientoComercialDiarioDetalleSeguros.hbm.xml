@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SeguimientoComercialDiarioDetalleSeguros" mutable="false">
+       
+	    <id name="solicitud" type="java.lang.Long">
+            <column name="SOLICITUD" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+		<property name="fechaActivacionContrato" type="java.lang.String">
+			<column name="FECHA_ACTIVACION_CONTRATO" />
+		</property>
+		<property name="contrato" type="java.lang.String">
+			<column name="CONTRATO" />
+		</property>
+		<property name="titular" type="java.lang.String">
+			<column name="TITULAR" />
+		</property>
+		<property name="oficina" type="java.lang.String">
+			<column name="OFICINA" />
+		</property>
+		<property name="asesorFmm" type="java.lang.String">
+			<column name="ASESOR_FMM" />
+		</property>
+		<property name="aseguradoraAuto" type="java.lang.String">
+			<column name="ASEGURADORA_AUTO_CERRO" />
+		</property>
+		<property name="seguroGratis" type="java.lang.String">
+			<column name="SEGURO_GRATIS" />
+		</property>
+		<property name="fpago" type="java.lang.String">
+			<column name="F_PAGO" />
+		</property>
+		<property name="seguroEspecial" type="java.lang.String">
+			<column name="SEGURO_ESPECIAL" />
+		</property>
+		<property name="origen" type="java.lang.String">
+			<column name="ORIGEN" />
+		</property>
+		<property name="tipoBroker" type="java.lang.String">
+			<column name="TIPO_BROKER" />
+		</property>
+		<property name="tipoPoliza" type="java.lang.String">
+			<column name="TIPO_POLIZA" />
+		</property>
+		<property name="montoSeguroFinanciadoAuto" type="java.lang.Double">
+			<column name="MONTO_SEGURO_FINANCIADO_AUTO" precision="14" scale="2" />
+		</property>
+		<property name="montoSeguroContado" type="java.lang.Double">
+			<column name="MONTO_SEGURO_CONTADO" precision="14" scale="2" />
+		</property>
+		<property name="polizaAuto" type="java.lang.String">
+			<column name="POLIZA_AUTO" />
+		</property>
+		<property name="fechaInicioPoliza" type="java.lang.String">
+			<column name="FECHA_INICIO_POLIZA" />
+		</property>
+		<property name="fechaVencimientoPoliza" type="java.lang.String">
+			<column name="FECHA_VENCIMIENTO_POLIZA" />
+		</property>
+		<property name="polizaVida" type="java.lang.String">
+			<column name="POLIZA_VIDA" />
+		</property>
+		<property name="montoSeguroVida" type="java.lang.Double">
+			<column name="MONTO_SEGURO_VIDA" precision="14" scale="2" />
+		</property>
+		<property name="importeFinanciado" type="java.lang.Double">
+			<column name="IMPORTE_FINANCIADO" precision="14" scale="2" />
+		</property>
+		<property name="plazo" type="java.lang.Long">
+			<column name="PLAZO" />
+		</property>		
+		<property name="producto" type="java.lang.String" >
+			<column name="PRODUCTO" length="10" />
+		</property>
+		<property name="valorFactura" type="java.lang.Double">
+			<column name="VALOR_FACTURA" precision="14" scale="2" />
+		</property>
+		<property name="paquete" type="java.lang.String" >
+			<column name="PAQUETE" length="10" />
+		</property>
+		<property name="fechaFinalContrato" type="java.lang.String" >
+			<column name="FECHA_FINAL_CONTRATO" length="10" />
+		</property>
+		<property name="serie" type="java.lang.String" >
+			<column name="SERIE" length="10" />
+		</property>
+		<property name="origen2" type="java.lang.String">
+			<column name="ORIGEN_2" />
+		</property>
+		<property name="tipoBroker2" type="java.lang.String">
+			<column name="TIPO_BROKER_2" />
+		</property>
+		
+		<property name="derechoPoliza" type="java.lang.Double">
+			<column name="DERECHO_POLIZA" precision="14" scale="2" />
+		</property>
+		<property name="primaNeta" type="java.lang.Double">
+			<column name="PRIMA_NETA" precision="14" scale="2" />
+		</property>
+		<property name="ivaPrimaNeta" type="java.lang.Double">
+			<column name="IVA_PRIMA_NETA" precision="14" scale="2" />
+		</property>
+		
+	
+	</class>
+</hibernate-mapping>

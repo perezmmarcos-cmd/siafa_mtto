@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.RptConciliacionSeguros" mutable="false">
+       
+	    <id name="solicitud" type="java.lang.Long">
+            <column name="SOLICITUD" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+		<property name="contrato" type="java.lang.String">
+			<column name="CONTRATO" />
+		</property>
+		<property name="fechaDisposicion" type="java.lang.String">
+			<column name="fecha_disposicion" />
+		</property>
+		<property name="titular" type="java.lang.String">
+			<column name="TITULAR" />
+		</property>
+		<property name="oficina" type="java.lang.String">
+			<column name="OFICINA" />
+		</property>
+		<property name="asesorFmm" type="java.lang.String">
+			<column name="ASESOR_FMM" />
+		</property>
+		<property name="aseguradoraAuto" type="java.lang.String">
+			<column name="ASEGURADORA_AUTO_CERRO" />
+		</property>
+		<property name="seguroGratis" type="java.lang.String">
+			<column name="SEGURO_GRATIS" />
+		</property>
+		<property name="fpago" type="java.lang.String">
+			<column name="F_PAGO" />
+		</property>
+		<property name="seguroEspecial" type="java.lang.String">
+			<column name="SEGURO_ESPECIAL" />
+		</property>
+		<property name="origen" type="java.lang.String">
+			<column name="ORIGEN" />
+		</property>
+		<property name="tipoBroker" type="java.lang.String">
+			<column name="TIPO_BROKER" />
+		</property>
+		<property name="origen2" type="java.lang.String">
+			<column name="ORIGEN_2" />
+		</property>
+		<property name="tipoBroker2" type="java.lang.String">
+			<column name="TIPO_BROKER_2" />
+		</property>
+		<property name="tipoPoliza" type="java.lang.String">
+			<column name="TIPO_POLIZA" />
+		</property>
+		<property name="seguroAutoMonto" type="java.lang.Double">
+			<column name="MONTO_SEGURO_FINANCIADO_AUTO" precision="14" scale="2" />
+		</property>
+		<property name="montoSeguroContado" type="java.lang.Double">
+			<column name="MONTO_SEGURO_CONTADO" precision="14" scale="2" />
+		</property>
+		
+		
+		
+		<property name="seguroAutoSinIva" type="java.lang.Double">
+			<column name="seguro_Auto_Sin_Iva" precision="14" scale="2" />
+		</property>
+		<property name="seguroAutoIva" type="java.lang.Double">
+			<column name="seguro_Auto_Iva" precision="14" scale="2" />
+		</property>
+		<property name="derechoPolizaAuto" type="java.lang.Double">
+			<column name="derecho_Poliza_Auto" precision="14" scale="2" />
+		</property>
+		<property name="importePrimaNeta" type="java.lang.Double">
+			<column name="importe_Prima_Neta" precision="14" scale="2" />
+		</property>
+		<property name="udiAuto" type="java.lang.Double">
+			<column name="udi_Auto" precision="14" scale="2" />
+		</property>
+		<property name="polizaAuto" type="java.lang.String">
+			<column name="POLIZA_AUTO" />
+		</property>
+		<property name="fechaInicioPoliza" type="java.lang.String">
+			<column name="FECHA_INICIO_POLIZA" />
+		</property>
+		<property name="fechaVencimientoPoliza" type="java.lang.String">
+			<column name="FECHA_VENCIMIENTO_POLIZA" />
+		</property>
+		<property name="polizaVida" type="java.lang.String">
+			<column name="POLIZA_VIDA" />
+		</property>
+		<property name="seguroVidaMonto" type="java.lang.Double">
+			<column name="seguro_vida_monto" precision="14" scale="2" />
+		</property>
+		<property name="comisionPorcentajeVida" type="java.lang.Double">
+			<column name="comision_porcentaje_vida" precision="14" scale="2" />
+		</property>
+		<property name="seguroVidaSinIva" type="java.lang.Double">
+			<column name="seguro_vida_sin_iva" precision="14" scale="2" />
+		</property>
+		<property name="segurovidaIva" type="java.lang.Double">
+			<column name="seguro_vida_iva" precision="14" scale="2" />
+		</property>
+		<property name="comisionNetaVida" type="java.lang.Double">
+			<column name="comision_neta_vida" precision="14" scale="2" />
+		</property>
+		<property name="importeFinanciado" type="java.lang.Double">
+			<column name="IMPORTE_FINANCIADO" precision="14" scale="2" />
+		</property>
+		
+		
+		<property name="plazo" type="java.lang.Long">
+			<column name="PLAZO" />
+		</property>		
+		<property name="producto" type="java.lang.String" >
+			<column name="PRODUCTO" length="10" />
+		</property>
+		<property name="valorFactura" type="java.lang.Double">
+			<column name="VALOR_FACTURA" precision="14" scale="2" />
+		</property>
+		<property name="paquete" type="java.lang.String" >
+			<column name="PAQUETE" length="10" />
+		</property>
+		<property name="fechaFinalContrato" type="java.lang.String" >
+			<column name="FECHA_FINAL_CONTRATO" length="10" />
+		</property>
+		<property name="serie" type="java.lang.String" >
+			<column name="SERIE" length="10" />
+		</property>
+		<property name="saldoTotal" type="java.lang.Double">
+			<column name="SALDO_TOTAL" precision="14" scale="2" />
+		</property>
+		<property name="mensualidad" type="java.lang.Double">
+			<column name="MENSUALIDAD" precision="14" scale="2" />
+		</property>
+		
+		<property name="montoBeneficia" type="java.lang.Double">
+			<column name="MONTO_BENEFICIA" precision="14" scale="2" />
+		</property>
+		<property name="ivaMontoBeneficia" type="java.lang.Double">
+			<column name="IVA_MONTO_BENEFICIA" precision="14" scale="2" />
+		</property>
+		<property name="importeSinIvaBeneficia" type="java.lang.Double">
+			<column name="importe_sin_iva_beneficia" precision="14" scale="2" />
+		</property>
+		<property name="comisionNetaBeneficia" type="java.lang.Double">
+			<column name="COMISION_NETA_MONTO_BENEFICIA" precision="14" scale="2" />
+		</property>
+		
+		
+		<property name="esteticaPrimaTotal" type="java.lang.Double">
+			<column name="ESTETICA_PRIMA_TOTAL" precision="14" scale="2" />
+		</property>
+		<property name="esteticaImporteNeto" type="java.lang.Double">
+			<column name="ESTETICA_IMPORTE_NETO" precision="14" scale="2" />
+		</property>
+		<property name="esteticaComisionNeta" type="java.lang.Double">
+			<column name="ESTETICA_COMISION_NETA" precision="14" scale="2" />
+		</property>
+		<property name="esteticaIvaComision" type="java.lang.Double">
+			<column name="ESTETICA_IVA_COMISION" precision="14" scale="2" />
+		</property>
+		
+		
+		<property name="rfc" type="java.lang.String" >
+			<column name="RFC" length="20" />
+		</property>
+		<property name="telefonoCasa" type="java.lang.String" >
+			<column name="TELEFONO" length="20" />
+		</property>
+		<property name="telefonoCelular" type="java.lang.String" >
+			<column name="CELULAR" length="20" />
+		</property>
+		<property name="correo" type="java.lang.String" >
+			<column name="CORREO_ELECTRONICO" length="100" />
+		</property>
+		<property name="estado" type="java.lang.String" >
+			<column name="ESTADO" length="100" />
+		</property>
+		<property name="municipio" type="java.lang.String" >
+			<column name="MUNICIPIO" length="100" />
+		</property>
+		<property name="cp" type="java.lang.String" >
+			<column name="CP" length="10" />
+		</property>
+		
+		<property name="keyPrimaTotal" type="java.lang.Double">
+			<column name="KEY_PRIMA_TOTAL" precision="14" scale="2" />
+		</property>
+		<property name="keyPrimaNeta" type="java.lang.Double">
+			<column name="KEY_PRIMA_NETA" precision="14" scale="2" />
+		</property>
+		<property name="keyIva" type="java.lang.Double">
+			<column name="KEY_IVA" precision="14" scale="2" />
+		</property>
+		<property name="keyComision" type="java.lang.Double">
+			<column name="KEY_COMISION" precision="14" scale="2" />
+		</property>
+		
+		<property name="importeCeroDeducible" type="java.lang.Double">
+			<column name="IMPORTE_CERO_DEDUCIBLE" precision="14" scale="2" />
+		</property>
+		<property name="importeSinIVACeroDeducible" type="java.lang.Double">
+			<column name="IMPORTE_SIN_IVA_CERO_DEDUCIBLE" precision="14" scale="2" />
+		</property>
+		<property name="ivaCeroDeducible" type="java.lang.Double">
+			<column name="IVA_CERO_DEDUCIBLE" precision="14" scale="2" />
+		</property>
+		<property name="comisionNetaCeroDeducible" type="java.lang.Double">
+			<column name="COMISION_NETA_CERO_DEDUCIBLE" precision="14" scale="2" />
+		</property>
+		
+		<property name="importeLocalizador" type="java.lang.Double">
+			<column name="IMPORTE_LOCALIZADOR" precision="14" scale="2" />
+		</property>
+		<property name="importeSinIVALocalizador" type="java.lang.Double">
+			<column name="IMPORTE_SIN_IVA_LOCALIZADOR" precision="14" scale="2" />
+		</property>
+		<property name="ivaLocalizador" type="java.lang.Double">
+			<column name="IVA_LOCALIZADOR" precision="14" scale="2" />
+		</property>
+		<property name="comisionNetaLocalizador" type="java.lang.Double">
+			<column name="COMISION_NETA_LOCALIZADOR" precision="14" scale="2" />
+		</property>
+		
+		<property name="montoLlantaRin" type="java.lang.Double">
+			<column name="MONTO_LLANTA_RIN" precision="14" scale="2" />
+		</property>
+		<property name="montoSinIvaLlantaRin" type="java.lang.Double">
+			<column name="MONTO_SIN_IVA_LLANTA_RIN" precision="14" scale="2" />
+		</property>
+		<property name="ivaLlantaRin" type="java.lang.Double">
+			<column name="IVA_LLANTA_RIN" precision="14" scale="2" />
+		</property>
+		<property name="comisionNetaLlantaRin" type="java.lang.Double">
+			<column name="COMISION_NETA_LLANTA_RIN" precision="14" scale="2" />
+		</property>
+			
+		<property name="montoAsistenciaFuneraria" type="java.lang.Double">
+			<column name="MONTO_ASISTENCIA_FUNERARIA" precision="14" scale="2" />
+		</property>
+		<property name="montoSinIvaAsistenciaFuneraria" type="java.lang.Double">
+			<column name="MONTO_SIN_IVA_ASISTENCIA_FUNERARIA" precision="14" scale="2" />
+		</property>
+		<property name="ivaAsistenciaFuneraria" type="java.lang.Double">
+			<column name="IVA_ASISTENCIA_FUNERARIA" precision="14" scale="2" />
+		</property>
+		<property name="comisionNetaAsistenciaFuneraria" type="java.lang.Double">
+			<column name="COMISION_NETA_ASISTENCIA_FUNERARIA" precision="14" scale="2" />
+		</property>
+		
+		<property name="montoCarCover" type="java.lang.Double">
+			<column name="MONTO_CARCOVER" precision="14" scale="2" />
+		</property>
+		<property name="montoSinIvaCarCover" type="java.lang.Double">
+			<column name="MONTO_SIN_IVA_CARCOVER" precision="14" scale="2" />
+		</property>
+		<property name="ivaCarCover" type="java.lang.Double">
+			<column name="IVA_CARCOVER" precision="14" scale="2" />
+		</property>
+		<property name="comisionNetaCarCover" type="java.lang.Double">
+			<column name="COMISION_NETA_CARCOVER" precision="14" scale="2" />
+		</property>		
+			
+		<property name="tipoPolizaNivelada" type="java.lang.String" >
+			<column name="tipo_poliza_nivelada" length="10" />
+		</property>		
+		<property name="modoRenovacionVida" type="java.lang.String" >
+			<column name="MODO_RENOVACION_VIDA" />
+		</property>	
+		<property name="modoRenovacionAuto" type="java.lang.String" >
+			<column name="MODO_RENOVACION_AUTO" />
+		</property>	
+		<property name="anualidadesAdelantadasAuto" type="java.lang.Long">
+			<column name="anualidades_adelantadas_auto" />
+		</property>	
+		<property name="anualidadesAdelantadasVida" type="java.lang.Long">
+			<column name="anualidades_adelantadas_vida" />
+		</property>	
+	</class>
+</hibernate-mapping>

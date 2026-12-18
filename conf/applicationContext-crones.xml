@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+		http://www.springframework.org/schema/aop 
+		http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+       	http://www.springframework.org/schema/tx 
+       	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	<bean   id="cancelacionesMasivasCron" class="finanmadrid.crones.CancelacionesMasivasCron">
+		<property name="cancelacionSolicitudesManejador" ref="cancelacionSolicitudesManejador"/>
+	</bean>
+	
+	<bean   id="terminoAplicacionCobrosCron" class="finanmadrid.crones.TerminoAplicacionCobrosCron">
+		<property name="consultaCobrosManejador" ref="consultaCobrosManejador"/>
+	</bean>
+	
+	<bean   id="insolvenciasCron" class="finanmadrid.crones.InsolvenciasCron">
+		<property name="insolvenciasManejador" ref="insolvenciasManejador" />
+	</bean>
+	<!-- 
+	<bean   id="asignaSolicitudesCron" class="finanmadrid.crones.AsignacionSolicitudesCron">
+		<property name="asignacionSolicitudesManejador" ref="asignacionSolicitudesManejador" />
+	</bean>
+	-->
+	<bean id="limpiarSesionesCron" class="finanmadrid.crones.LimpiarSesionesCron">
+		<property name="controlSesionesManejador" ref="controlSesionesManejador"/>
+	</bean>
+
+	<bean   id="tarifasVencidasCron" class="finanmadrid.crones.TarifasVencidasCron">
+		<property name="tarifasManejador" ref="tarifasManejador" />
+	</bean>
+
+	<!-- <bean id="vencimientoCampaniaCron" class="finanmadrid.crones.VencimientoCampaniaCron">
+		<property name="renovacionesSegurosManejador" ref="renovacionesSegurosManejador" />
+	</bean> -->
+	
+	
+	
+	
+		<!-- JOBS -->
+		
+		<bean id="jobCancelacionesMasivasCron" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+			<property name="targetObject" ref="cancelacionesMasivasCron"/>
+			<property name="targetMethod" value="ejecutarCancelaciones"/>
+		</bean> 
+
+		<bean id="jobTerminoAplicacionCobros" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+			<property name="targetObject" ref="terminoAplicacionCobrosCron"/>
+			<property name="targetMethod" value="ejecutarProceso"/>
+		</bean> 
+	
+		<bean id="jobInsolvencias" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+			<property name="targetObject" ref="insolvenciasCron"/>
+			<property name="targetMethod" value="ejecutarProceso"/>
+		</bean> 
+		
+		<bean id="jobTarifasVencidas" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+			<property name="targetObject" ref="tarifasVencidasCron"/>
+			<property name="targetMethod" value="ejecutarProceso"/>
+		</bean> 
+		
+		<bean id="jobSaldosAfavor" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="saldosAfavorEnvioCorreoCron"/>
+		  <property name="targetMethod" value="metodoSaldosCorreo"/>
+		</bean>
+
+		<bean id="jobCurrent" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="currentCron"/>
+		  <property name="targetMethod" value="metodoCurrent"/>
+		</bean>
+		
+	
+		<bean id="jobDetail" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="generacionArchivosPldCron"/>
+		  <property name="targetMethod" value="river"/>
+		</bean>
+		
+		 <!-- alerta --> 
+		<bean id="jobAlerta" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="alertaClientesAltoRiesgoPldCron"/>
+		  <property name="targetMethod" value="alerta"/>
+		</bean>
+		
+		<!-- alerta Oper --> 
+		<bean id="jobOper" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="alertaClientesAltoRiesgoPldCron"/>
+		  <property name="targetMethod" value="alertaOper"/>
+		</bean>
+			
+		<!-- alerta Localizador --> 	
+		<bean id="jobLoc" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="enviaMailLocalizadoresCron"/>
+		  <property name="targetMethod" value="procesa"/>
+		</bean>
+		
+		<!-- alerta Expediente --> 	
+		<!-- 
+		<bean id="jobExp" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="eliminaExpedientesCron"/>
+		  <property name="targetMethod" value="procesando"/>
+		</bean>
+		 -->
+		 
+		 
+		<!-- alerta Screening -->
+		<bean id="jobPld" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="reporteScreeningPldCron"/>
+		  <property name="targetMethod" value="reporteScreening"/>
+		</bean>
+
+		<!-- alerta Screening -->
+		<bean id="jobExpAbiert" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="expedientesAbiertosCron"/>
+		  <property name="targetMethod" value="leyendo"/>
+		</bean>
+
+
+		 <!-- alerta Renovacion Seguros --> 
+		<!-- <bean id="jobAlert" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="vencimientoCampaniaCron"/>
+		  <property name="targetMethod" value="vencimientoCampania"/>
+		</bean> -->
+		
+		<bean id="jobCobra" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="archivosParaCobraCron"/>
+		  <property name="targetMethod" value="procesaTodos"/>
+		</bean>
+		
+		<!-- renovacion seguros nivelada automatica -->
+		<bean id="jobRenovSegurosAut" class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		  <property name="targetObject" ref="renovadorSegurosCron"/>
+		  <property name="targetMethod" value="renovador"/>
+		</bean>
+		
+		
+		<!-- TRIGGERS  second, minute, hour, day of month, month, day(s) of week -->
+		
+		<bean id="cronCancelacionesMasivas" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  	<property name="jobDetail" ref="jobCancelacionesMasivasCron"/> 
+			<property name="cronExpression" value="0 30 3 1-5 * ?"/> 
+		</bean> 
+		
+		<bean id="cronTerminoAplicacionCobros" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  	<property name="jobDetail" ref="jobTerminoAplicacionCobros"/> 
+			<!-- run every morning at 5 AM --> 
+		   	<property name="cronExpression" value="0 0 3 * * ?"/> 
+		</bean> 
+		
+		<bean id="cronArchivosCobra" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobCobra"/>
+		  <property name="cronExpression" value="0 0 4 * * ?"/>
+		</bean>	
+		
+		<!-- <bean id="cronDisparo" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobAlert"/> -->
+			<!-- run every morning at 8 AM --> 
+		  <!-- <property name="cronExpression" value="0 * * * * ?"/> -->
+		  <!-- <property name="cronExpression" value="0 0 8 * * ?"/> -->
+		<!--  </bean> -->
+		
+		<bean id="cronTempranero" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  	<property name="jobDetail" ref="jobInsolvencias"/> 
+			<!-- run every morning at 5 AM --> 
+		   	<property name="cronExpression" value="0 0 5 * * ?"/> 
+		</bean> 
+		<bean id="cronTarifasVencidas" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  	<property name="jobDetail" ref="jobTarifasVencidas"/> 
+			<!-- run every morning at 5 AM --> 
+		   	<property name="cronExpression" value="0 0 6 * * ?"/> 
+		</bean> 
+		
+		
+		<bean id="cronDisparador" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobAlerta"/>
+		  <property name="cronExpression" value="0 0 8 * * ?"/>
+		</bean>
+		
+		<bean id="cronSaldos" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobSaldosAfavor"/>
+		  <property name="cronExpression" value="0 0 4 * * ?"/>
+		</bean>
+		
+		<bean id="cronCurrrent" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobCurrent"/>
+		  <property name="cronExpression" value="0 0 3 * * ?"/>
+		</bean>
+
+
+		
+		<bean id="cronOper" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobOper"/>
+		  <property name="cronExpression" value="0 0 8 * * ?"/>
+		</bean>
+		
+		<bean id="cronTrigger" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobDetail"/>
+			<!-- run every morning at 9 AM -->
+		  <property name="cronExpression" value="0 0 2 * * ?"/>
+		</bean>
+		
+		
+		<bean id="cronTriggerLoc" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobLoc"/>
+		  <property name="cronExpression" value="0 0 19 * * ?"/>
+		</bean>	
+		<!--  
+		<bean id="cronTriggerExp" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobExp"/>
+		  <property name="cronExpression" value="0 0 22 * * ?"/>
+		</bean>
+		-->	
+		<bean id="cronTriggerPld" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobPld"/>
+		  <property name="cronExpression" value="0 30 22 1 * ?"/>
+		</bean>
+		
+		<bean id="cronTriggerExpAbiert" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobExpAbiert"/>
+		  <property name="cronExpression" value="0 0 3 * * ?"/>
+		</bean>
+		
+		<bean id="cronTriggerRenovSegurosAut" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		  <property name="jobDetail" ref="jobRenovSegurosAut"/>
+		  <property name="cronExpression" value="0 0 7 * * ?"/>
+		</bean>
+			
+		<!-- SCHEDULER -->	
+		
+		<bean class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+		  <property name="triggers">
+		    <list>
+		      <ref bean="cronCancelacionesMasivas" />
+		      <ref bean="cronTerminoAplicacionCobros" />
+		      <ref bean="cronTempranero" />
+		      <ref bean="cronTarifasVencidas" />
+		      <ref bean="cronTrigger"/>
+		      <ref bean="cronDisparador"/>
+		      <ref bean="cronOper"/>
+		      <ref bean="cronTriggerLoc"/>
+		      <!-- 
+		      <ref bean="cronTriggerExp"/>
+		      --> 
+		      <ref bean="cronTriggerPld"/>
+		      <ref bean="cronTriggerExpAbiert"/>
+		      <ref bean="cronSaldos"/>
+		      <ref bean="cronCurrrent"/>
+		      
+		      <ref bean="cronArchivosCobra"/>
+		      <ref bean="cronTriggerRenovSegurosAut"/>
+		    </list>
+		  </property>
+		</bean>
+		
+
+	
+	
+	
+	
+	
+	<!-- TIMERS 	
+		
+		3600000   milisegundos = una hora
+		864000000 milisegundos = 24 horas
+		300000    milisegundos = 5 minutos 
+		5000      milisegundos = 5 segundos
+		60000     milisegundos = 1 minuto
+		10000     milisegundos = 10 segundos 
+		5000      milisegundos = 5  segundos 
+	-->
+	
+	
+	<bean id="scheduledSesiones" class="org.springframework.scheduling.timer.ScheduledTimerTask">
+	    <property name="delay" value="10000"/>
+	    <property name="timerTask" ref="limpiarSesionesCron" />
+	</bean>
+	<!--
+	<bean  id="scheduledAsignaSol" class="org.springframework.scheduling.timer.ScheduledTimerTask">
+	    <property name="delay" value="5000" />
+	    <property name="period" value="30000" />
+	    <property name="timerTask" ref="asignaSolicitudesCron" />
+	</bean>
+	-->
+	<bean id="timerFactory" class="org.springframework.scheduling.timer.TimerFactoryBean">
+	    <property name="scheduledTimerTasks">
+	        <list>
+	            <ref bean="scheduledSesiones" />
+	            <!--
+	            <ref bean="scheduledAsignaSol" />
+	            -->
+	        </list>
+	    </property>
+    </bean>
+		
+</beans>

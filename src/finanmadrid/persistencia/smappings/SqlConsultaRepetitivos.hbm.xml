@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlConsultaRepetitivos">
+        <id name="idPersona" type="java.lang.Long">
+            <column name="id_persona" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+        
+        <property name="conteoLiquida" type="java.lang.Long">
+            <column name="conteo_liquida" precision="10" scale="0"  />
+        </property>
+        <property name="conteoTresMeses" type="java.lang.Long">
+            <column name="conteo_tres_meses" precision="10" scale="0"  />
+        </property>
+        <property name="contarSolicitudes" type="java.lang.Long">
+            <column name="contar_solicitudes" precision="10" scale="0"  />
+        </property>
+        <property name="conteoAmortizaMasDeDoce" type="java.lang.Long">
+            <column name="conteo_amortiza_mas_de_doce" precision="10" scale="0"  />
+        </property>
+        
+	    <property name="conteoLiquidaResult" type="java.lang.String">
+            <column name="conteo_liquida_result" length="100"/>
+        </property>
+	    <property name="conteoTresMesesResult" type="java.lang.String">
+            <column name="conteo_tres_meses_result" length="100"/>
+        </property>
+	    <property name="doceMesesResult" type="java.lang.String">
+            <column name="doce_meses_result" length="100"/>
+        </property>
+	   
+     </class>
+</hibernate-mapping>

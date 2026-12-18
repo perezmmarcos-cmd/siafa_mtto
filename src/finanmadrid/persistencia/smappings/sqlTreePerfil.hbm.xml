@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.ext.pojo.TreePerfil">
+     	<composite-id name="id" class="finanmadrid.persistencia.ext.pojo.TreePerfilId">
+            <key-property name="idModulo" type="java.lang.Long">
+            	<column name="idModulo"  />
+            </key-property>
+	    	<key-property name="idPantalla" type="java.lang.Long">
+	    		<column name="idPantalla"  />
+	    	</key-property>
+	    	<key-property name="idObjeto" type="java.lang.Long">
+	    		<column name="idObjeto"  />
+	    	</key-property>
+        </composite-id>    
+         
+        <property name="nombreModulo" type="java.lang.String">
+            <column name="nombreModulo" length="20" />
+        </property>
+        <property name="nombrePantalla" type="java.lang.String">
+            <column name="nombrePantalla" length="20" />
+        </property>
+        <property name="descripcionPantalla" type="java.lang.String">
+            <column name="descripcionPantalla" length="20" />
+        </property>
+         <property name="nombreObjeto" type="java.lang.String">
+            <column name="nombreObjeto" length="13" />
+        </property>
+        <property name="descripcionObjeto" type="java.lang.String">
+            <column name="descripcionObjeto" length="30" />
+        </property>
+         <property name="pantallaAnt" type="java.lang.Long">
+            <column name="pantallaAnterior"  />
+        </property>
+        <property name="idPerfilObjeto" type="java.lang.Long">
+            <column name="idPerfilObjeto"  />
+        </property>               
+    </class>
+</hibernate-mapping>

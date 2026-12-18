@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+		http://www.springframework.org/schema/aop 
+		http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+       	http://www.springframework.org/schema/tx 
+       	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+
+		<bean name="consultasOperacionesManejador" parent="siafaManejador" class="finanmadrid.dominio.operaciones.ConsultasOperacionesManejador">
+			<property name="filterService" ref="filterService"/>
+		</bean>
+
+		<bean name="cobrosDetalleManejador" class="finanmadrid.dominio.cobros.CobrosDetalleManejador" parent="siafaManejador">
+			<property name="consultasAmortizacionesManejador" ref="consultasAmortizacionesManejador" />
+			<property name="filterService" ref="filterService" />
+		</bean>
+		
+		
+		<bean name="cobrosDetalleBatchManejador" class="finanmadrid.dominio.cobros.CobrosDetalleBatchManejador" parent="siafaManejador">
+			<property name="cobrosDetalleManejador" ref="cobrosDetalleManejador" />
+			<property name="filterService" ref="filterService" />
+			<property name="consultasOperacionesManejador" ref="consultasOperacionesManejador" />
+		</bean>
+		
+		
+	<bean name="consultasAmortizacionesManejador" class="finanmadrid.dominio.amortizador.ConsultasAmortizacionesManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="liquidacionManejador" class="finanmadrid.dominio.cobros.LiquidacionManejador" parent="siafaManejador" >
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+		<bean name="cotizacionesManejador" parent="siafaManejador" class="finanmadrid.dominio.apertura.cotizador.CotizacionesManejador">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="impuestosManejador" class="finanmadrid.comun.dominio.contabilidad.ImpuestosManejador" parent="siafaManejador">
+	</bean>
+		<bean name="accesoriosFinanManejador" parent="siafaManejador" class="finanmadrid.dominio.operaciones.AccesoriosFinanManejador">
+		<property name="filterService" ref="filterService" />
+		<property name="catalogosService" ref="catalogosService"/>
+	</bean>
+	
+	<bean name="penalizacionesManejador" parent="siafaManejador" class="finanmadrid.dominio.cobros.PenalizacionesManejador">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="interesesManejador" class="finanmadrid.dominio.amortizador.InteresesManejador" parent="siafaManejador">
+	</bean>
+	
+	<bean name="penalizaciones2Manejador" parent="siafaManejador" class="finanmadrid.dominio.cobros.Penalizaciones2Manejador">
+		<property name="contabilidadManejador" ref="contabilidadManejador"/>
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+		<bean name="contabilidadManejador" class="finanmadrid.dominio.contabilidad.ContabilidadManejador" parent="siafaManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="prelacionCobrosSingleton" class="finanmadrid.dominio.cobros.PrelacionCobrosSingleton" init-method="cargarSingleton">
+		<property name="catalogosService" ref="catalogosService" />
+	</bean>
+	
+	
+	<bean name="cobrosManejador" class="finanmadrid.dominio.cobros.CobrosManejador" parent="siafaManejador">
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+		<property name="penalizacionesManejador" ref="penalizaciones2Manejador" />
+		<property name="prelacionCobrosSingleton" ref="prelacionCobrosSingleton" />
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="liquidacion2Manejador" class="finanmadrid.dominio.cobros.Liquidacion2Manejador" parent="cobrosManejador" >
+		<property name="impuestosManejador" ref="impuestosManejador" />
+		<property name="cotizacionesManejador" ref="cotizacionesManejador" />
+		<property name="consultasAmortizacionesManejador" ref="consultasAmortizacionesManejador" />
+		<property name="interesesManejador" ref="interesesManejador" />
+		<property name="amortizacionDetalleManejador" ref="amortizacionDetalleManejador" />
+		<property name="accesoriosFinanManejador" ref="accesoriosFinanManejador"/>
+		<property name="penalizacionesManejador" ref="penalizaciones2Manejador"/>
+	</bean>
+	
+</beans>

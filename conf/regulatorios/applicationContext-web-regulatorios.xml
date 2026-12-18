@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+        http://www.springframework.org/schema/tx 
+        http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	<bean name="/regulatorios/rug" parent="/siafaAction" class="finanmadrid.actions.regulatorios.rug.RugAction" lazy-init="true" scope="request">
+		<property name="rugManejador" ref="rugManejador" />
+	</bean>
+	
+	<bean name="/regulatorios/eprc" parent="/menuSiafaAction" class="finanmadrid.actions.regulatorios.EPRCAction" lazy-init="true" scope="request">
+		<property name="consultasEPRCManejador" ref="consultasEPRCManejador" />
+		<property name="consultasEPRCConsumoManejador" ref="consultasEPRCConsumoManejador" />
+		<property name="consultasEPRCComercialManejador" ref="consultasEPRCComercialManejador" />
+		<property name="batchEPRCConsumoManejador" ref="batchEPRCConsumoManejador" />
+		<property name="batchEPRCComercialManejador" ref="batchEPRCComercialManejador" />
+	</bean>
+	
+	<bean name="/regulatorios/eprcCarga" class="finanmadrid.actions.regulatorios.EPRCCargaAction" parent="/menuSiafaAction" lazy-init="true" scope="request">
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="batchCargaEPRCManejador" ref="batchCargaEPRCManejador"/>
+	</bean>
+	
+	<bean name="/CargaMontoReservaCibancoAction" parent="/siafaBaseAction" class="finanmadrid.actions.regulatorios.CargaMontoReservaCibancoAction" scope="request">
+		<property name="filterService" ref="filterService"/>
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="eprcManejador" ref="eprcManejador"/>
+	</bean>	
+	
+	<bean name="/credito/separacionCobranza" parent="/menuSiafaAction" class="finanmadrid.actions.credito.SeparacionCobranzaAction" lazy-init="true" scope="request">
+		<property name="batchCobranzaManejador" ref="batchCobranzaManejador" />
+		<property name="separacionCobranzaManejador" ref="separacionCobranzaManejador" />
+		
+	</bean>
+	
+	<bean name="/credito/separacionCobranzaCarga" class="finanmadrid.actions.credito.SeparacionCobranzaCargaAction" parent="/menuSiafaAction" lazy-init="true" scope="request">
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="batchCobranzaManejador" ref="batchCobranzaManejador" />
+	</bean>
+	
+	<bean name="/regulatorios/infoCarteraComercial" parent="/menuSiafaAction" class="finanmadrid.actions.regulatorios.InfoCarteraComercialAction" lazy-init="true" scope="request">
+		<property name="consultasCalificacionCarteraManejador" ref="consultasCalificacionCarteraManejador" />
+	</bean>
+	
+	<bean name="/infoCarteraComercialCarga" parent="/menuSiafaAction" class="finanmadrid.actions.regulatorios.InfoCarteraComercialCargaAction" lazy-init="true" scope="request">
+		<property name="batchCalificaBuroManejador" ref="batchCalificaBuroManejador" />
+		<property name="batchInformacionCualitativaManejador" ref="batchInformacionCualitativaManejador" />
+		<property name="batchEstadosFinancierosManejador" ref="batchEstadosFinancierosManejador" />
+		<property name="archivosManejador" ref="archivosManejador" />
+	</bean>
+	<bean name="/regulatorios/CalificacionCartera" parent="/menuSiafaAction" class="finanmadrid.actions.regulatorios.CalificacionCarteraAction" lazy-init="true" scope="request">
+		<property name="batchCalificacionCarteraManejador" ref="batchCalificacionCarteraManejador" />
+		<property name="consultasCalificacionCarteraManejador" ref="consultasCalificacionCarteraManejador" />
+	</bean>
+	
+	<bean name="/calificacionCarteraCarga" parent="/menuSiafaAction" class="finanmadrid.actions.regulatorios.CalificacionCarteraCargaAction" lazy-init="true" scope="request">
+		<property name="batchCargaCalificacionCarteraManejador" ref="batchCargaCalificacionCarteraManejador" />
+		<property name="archivosManejador" ref="archivosManejador" />
+	</bean>
+	
+	<bean name="/regulatorios/infoCarteraConsumo" parent="/menuSiafaAction" class="finanmadrid.actions.regulatorios.InfoCarteraConsumoAction" lazy-init="true" scope="request">
+		<property name="consultasCalificacionCarteraManejador" ref="consultasCalificacionCarteraManejador" />
+	</bean>
+	
+	<bean name="/infoCarteraConsumoCarga" parent="/menuSiafaAction" class="finanmadrid.actions.regulatorios.InfoCarteraConsumoCargaAction" lazy-init="true" scope="request">
+		<property name="batchCalificaManejador" ref="batchCalificaManejador" />
+		<property name="archivosManejador" ref="archivosManejador" />
+	</bean>	
+	
+</beans>

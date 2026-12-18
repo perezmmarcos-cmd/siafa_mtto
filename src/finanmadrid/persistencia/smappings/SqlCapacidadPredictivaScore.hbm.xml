@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlCapacidadPredictivaScore" mutable="false">
+
+		<id name="contrato" column="contrato" type="java.lang.String"/>	
+		
+		<property name="predictamen" column="predictamen" type="java.lang.String"/>
+		<property name="cadRecibida" column="cad_recibida" type="java.lang.String"/>
+		<property name="bcscore" column="bc_score" type="java.lang.String"/>
+		<property name="scoring" column="scoring" type="java.lang.String"/>
+		<property name="estatus" column="estatus" type="java.lang.String"/>
+		<property name="diasAtraso"	column="dias_atraso" type="java.lang.String"/>
+		<property name="fechaDisposicion" column="fecha_disposicion" type="java.lang.String"/>		
+		<property name="importeFinanciado" column="importe_financiado" type="java.lang.String"/>
+		<property name="plazo" column="plazo" type="java.lang.String"/>
+		<property name="importeImpagado" column="importe_impagado" type="java.lang.String"/>
+		<property name="pi" column="pi" type="java.lang.String"/>
+		<property name="propietario" column="propietario" type="java.lang.String"/>
+		
+	</class>
+</hibernate-mapping>		

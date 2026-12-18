@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.reportesCIBanco.SqlBajaware_12_DatosPF" mutable="false">
+
+        <id name="idCli" type="java.lang.String">
+            <column name="id_cli" length="50"/>
+        </id>
+        
+		<property name="primerNombre" type="java.lang.String">
+			<column name="primer_Nombre" length="50" />
+		</property>
+		
+		<property name="segundoNombre" type="java.lang.String">
+			<column name="segundo_Nombre" length="50" />
+		</property>
+		
+		<property name="apellidoPaterno" type="java.lang.String">
+			<column name="paterno" length="50" />
+		</property>
+		
+		<property name="apellidoMaterno" type="java.lang.String">
+			<column name="materno" length="50" />
+		</property>
+		
+		<property name="curp" type="java.lang.String">
+			<column name="curp" length="50" />
+		</property>
+		
+		<property name="sexo" type="java.lang.String">
+			<column name="sexo" length="50" />
+		</property>
+		
+		<property name="edoCiv" type="java.lang.String">
+			<column name="edo_civ" length="50" />
+		</property>
+		
+		<property name="ingrPF" type="java.lang.String">
+			<column name="ingr_pf" length="50" />
+		</property>
+		
+		<property name="tcIngrPF" type="java.lang.String">
+			<column name="tc_ingr_pf" length="50" />
+		</property>
+		
+		<property name="sectLab" type="java.lang.String">
+			<column name="sect_lab" length="50" />
+		</property>
+		
+		<property name="activEmp" type="java.lang.String">
+			<column name="activ_emp" length="50" />
+		</property>
+		
+		<property name="buroFch" type="java.lang.String">
+			<column name="buro_fch" length="50" />
+		</property>
+		
+		<property name="buroFolio" type="java.lang.String">
+			<column name="buro_folio" length="50" />
+		</property>
+		
+		<property name="buroHit" type="java.lang.String">
+			<column name="buro_hit" length="50" />
+		</property>
+		
+
+        
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" 
+	"http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<!--
+    Document   : avalMoral-config.xml
+    Created on : 24 de agosto de 2007, 3:50 PM
+    Author     : rgutierrez
+    Description:
+        Configuración de Personas Morales y dependencias.
+-->
+
+<struts-config>
+    <form-beans>   
+        <form-bean  
+            name="frmDatosGeneralesMAval" 
+            type="finanmadrid.forms.apertura.pmorales.DatosGeneralesMoralesForm">
+        </form-bean>     
+        <form-bean 
+            name="frmInfEconomicaMAval" 
+            type="finanmadrid.forms.apertura.pmorales.aval.InfEconomicaMAvalForm">
+        </form-bean>        
+    </form-beans>
+    <action-mappings>   
+        <action  
+            attribute="frmDatosGeneralesMAval"
+            input="/apertura/PMorales/Aval/datosGeneralesMAval.jsp"
+            name="frmDatosGeneralesMAval"             
+            path="/DatosGeneralesMAval"
+            scope="request"             
+            type="finanmadrid.actions.apertura.pmorales.aval.DatosGeneralesAvalMoralesAction"
+            validate="false">
+            	<forward name="success" path="/apertura/PMorales/Aval/datosGeneralesMAval.jsp" redirect="false" />
+            	<forward name="modify"  path="/apertura/PMorales/Aval/datosGeneralesMAval.jsp" redirect="false" />
+            	<forward name="new"     path="/apertura/PMorales/Aval/datosGeneralesMAval.jsp" redirect="false" />
+            	<forward name="failed"  path="/apertura/PMorales/Aval/datosGeneralesMAval.jsp" redirect="false" />
+        </action>       
+        <action
+      		attribute="frmInfEconomicaMAval"
+      		input="/apertura/PMorales/infEconomicaM.jspp"
+      		name="frmInfEconomicaMAval"
+      		path="/InfEconomicaMAval"
+      		scope="request"
+      		type="finanmadrid.actions.apertura.pmorales.aval.InfEconomicaMAvalAction"
+      		validate="false">
+      		<forward name="EXITO" path="/apertura/PMorales/Aval/infEconomicaMAval.jsp" />
+      		<forward name="FALLA" path="/apertura/PMorales/Aval/infEconomicaMAval.jsp" />
+    	</action>
+  		<action
+			path="/SolicitudBuroAMora"
+			name="frmDatosGeneralesMAval"
+			scope="request"
+			type="finanmadrid.actions.apertura.pmorales.aval.SolBuroAMoraAction"
+			validate="false">
+			    <forward name="EXITO" path="/SolicitudBuroMoralPDF" />
+	    </action>
+    	    	
+    </action-mappings>
+</struts-config>

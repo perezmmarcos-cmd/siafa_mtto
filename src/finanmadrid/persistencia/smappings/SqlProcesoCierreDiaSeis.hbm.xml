@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlProcesoCierreDiaSeis"
+		mutable="false">
+
+		<composite-id name="id" class="finanmadrid.persistencia.pojo.SqlProcesoCierreDiaSeisId">
+            <key-property name="numeroRecibo" type="java.lang.Long">
+                <column name="NUMERO_RECIBO" precision="3" scale="0" />
+            </key-property>
+            <key-property name="idOper" type="java.lang.Long">
+                <column name="ID_OPER" precision="6" scale="0" />
+            </key-property>
+        </composite-id>
+		<property name="idOper" type="java.lang.Long">
+			<column name="id_oper" precision="6" scale="0" />
+		</property>
+		<property name="idProsOper" type="java.lang.Long">
+			<column name="id_pros_oper" precision="6" scale="0" />
+		</property>
+		<property name="fechaFin" type="java.util.Date">
+			<column name="fecha_fin" length="7" />
+		</property>
+		<property name="cveStatus" type="java.lang.Long">
+			<column name="cve_status" precision="6" scale="0" />
+		</property>
+		<property name="numeroRecibo" type="java.lang.Long">
+			<column name="numero_recibo" precision="6" scale="0" />
+		</property>
+		<property name="mesesAtrasoRia" type="java.lang.Long">
+			<column name="meses_atraso_ria" precision="6" scale="0" />
+		</property>
+
+		<property name="insoluto" type="java.lang.Double">
+			<column name="insoluto" precision="22" scale="0" />
+		</property>
+
+		<property name="restanteCapital" type="java.lang.Double">
+			<column name="restante_capital" precision="22" scale="0" />
+		</property>
+
+		<property name="restanteInteres" type="java.lang.Double">
+			<column name="restante_interes" precision="22" scale="0" />
+		</property>
+
+		<property name="restanteIva" type="java.lang.Double">
+			<column name="restante_iva" precision="22" scale="0" />
+		</property>
+		
+		<property name="comisionInteres" type="java.lang.Double">
+			<column name="comision_interes" precision="18" scale="6" />
+		</property>
+		
+		<property name="comisionIva" type="java.lang.Double">
+			<column name="comision_iva" precision="18" scale="6" />
+		</property>
+		
+		
+		
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">	
+	
+	
+	
+	<!-- SERVICIOS -->
+    
+    <bean name="catalogosService" class="finanmadrid.persistencia.servicios.CatalogosServiceImpl" lazy-init="true" depends-on="logFactory">
+		<property name="siafaDAO" ref="siafaDAO" />
+	</bean>
+	
+	<bean id="filterService" class="finanmadrid.persistencia.servicios.FilterServiceImpl" lazy-init="true" depends-on="logFactory">
+		<property name="siafaDAO" ref="siafaDAO" />
+	</bean>
+	
+	
+	
+	<!-- Inyeccion de SessionFactory generado por spring a siafa -->
+	<bean name="siafaSessionFactory" class="org.fmm.dao.HibernateSessionFactory">
+		<property name="springSessionFactory" ref="session"/>
+	</bean>
+	
+	<!-- OBJETOS DE PERSISTENCIA (DAOS)-->
+	<bean name="siafaDAO" class="org.fmm.dao.SiafaDAOImpl">
+		<property name="sessionFactory" ref="session"/>
+	</bean>
+	
+	<bean name="detFacturaDao" parent="siafaDAO" class="finanmadrid.persistencia.DAO.DetalleFacturaDAOImpl">
+		<property name="sessionFactory" ref="session"/>
+	</bean>
+	
+	<bean name="prospectoDAO" class="finanmadrid.persistencia.autorizaciones.ProspectoDAOImpl">
+		<property name="sessionFactory" ref="session"/>
+	</bean>
+	
+	<bean id="session" class="org.springframework.orm.hibernate3.annotation.AnnotationSessionFactoryBean">
+		<property name="configLocation" value="classpath:/db/hibernate.cfg.xml"></property>	
+		<property name="hibernateProperties">
+			<props>
+				<prop key="hibernate.connection.autocommit">true</prop>
+				<prop key="hibernate.cglib.use_reflection_optimizer">true</prop>
+			</props>
+		</property>
+		<property name="annotatedClasses">
+		    <list>
+		      
+		      <value>finanmadrid.model.nopersistente.credito.SqlSeparacionCobranza</value>
+		      <value>finanmadrid.model.nopersistente.solicitud.SqlPrecondicionesTarifa</value>
+		      
+		      <value>finanmadrid.persistencia.pojo.SqlSaldosImpagados</value>
+		      <value>finanmadrid.persistencia.pojo.SqlCargaArchivos</value>
+		      
+		      <value>finanmadrid.persistencia.pojo.amortizacion.SqlReciboIncremento</value>
+		      
+		      <value>finanmadrid.persistencia.pojo.cobros.SqlCobroAplicado</value>
+		      <value>finanmadrid.persistencia.pojo.cobros.SqlDatosOperacionCobro</value>
+		      
+		      <value>finanmadrid.persistencia.pojo.reportes.SqlConsultaCobranza</value>		      
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlInfoCarteraComercial</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlEPRCBaseConsumo</value>		     		      
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlEPRCm2017BaseConsumo</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlEPRCHistoricos</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlEPRCBaseComercial</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlEPRCBaseComercialRpt</value>		      
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlEPRCResumen</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlEPRCConsumo</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlEPRCConsumo2017</value>
+			  <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlEPRCComercial</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlCalificacionCarteraBase</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlEPRCConsumoClientesContratos</value>
+		      <value>finanmadrid.persistencia.pojo.reportesCIBanco.SqlBajaware5Transac</value>
+		      
+		      <value>finanmadrid.persistencia.pojo.reportes.contabilidad.SqlCifrasConceptos</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.contabilidad.SqlCifrasCuentas</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.contabilidad.SqlCifrasFallidos</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.contabilidad.SqlCifrasNoVendidos</value>
+		      
+		      <value>finanmadrid.persistencia.pojo.reportes.transacciones.SqlFah</value>
+		      
+		      <value>finanmadrid.persistencia.pojo.catalogos.SqlColonias</value>
+		      <value>finanmadrid.persistencia.pojo.tarifas.SqlTarifas</value>
+		      <value>finanmadrid.persistencia.pojo.tarifas.SqlTarifasRamoUso</value>
+		      <value>finanmadrid.persistencia.pojo.tarifas.SqlCondicionesTarifa</value>
+		      
+		      <value>finanmadrid.persistencia.pojo.SqlOperacionCliente</value>
+		      <value>finanmadrid.persistencia.pojo.SqlSeguimientoCobranza</value>
+		      
+		      <value>finanmadrid.persistencia.pojo.SqlFactura</value>
+		      <value>finanmadrid.persistencia.pojo.soporte.SqlProcesosActivos</value>
+		      
+		      <value>finanmadrid.persistencia.pojo.SqlDatosUsuarios</value>
+		      <value>finanmadrid.persistencia.pojo.SqlCobranza</value>
+		      <value>finanmadrid.persistencia.pojo.SqlDatosCotizacion</value>
+		      <value>finanmadrid.persistencia.pojo.SqlDatosProspectoVehiculo</value>
+		      <value>finanmadrid.persistencia.pojo.SqlPolizaSeguro</value>
+		      <value>finanmadrid.persistencia.pojo.SqlDatosClienteForma</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.ReportePolizasPrev</value>
+		      <value>finanmadrid.persistencia.pojo.SqlDatosClienteAprobado</value>
+		      <value>finanmadrid.persistencia.pojo.reportes.eprc.SqlEPRCConsumo2017Previo</value>
+		      
+		      <value>finanmadrid.persistencia.pojo.reportes.cobros.referenciaStp.RptContratoReferenciaStp</value>
+		       <value>finanmadrid.persistencia.pojo.reportes.cobros.panel.RptContratoReferenciaPanel</value>
+		   
+		      <value>finanmadrid.persistencia.pojo.reportes.FmatfTReporteCobranzaDes</value>
+		   	  <value>finanmadrid.persistencia.pojo.reportes.contabilidad.SqlCifrasCuentasDet</value>
+		    </list>
+		</property>		
+	</bean>
+	
+	<bean id="transactionManager" class="org.springframework.orm.hibernate3.HibernateTransactionManager">
+            <property name="sessionFactory" ref="session"/>
+    </bean>
+    
+    
+	<!-- AOP Configuration --> 
+	<tx:advice id="txAdviceNegocio">
+		<tx:attributes>
+			<tx:method name="guardar*" propagation="REQUIRED" isolation="READ_COMMITTED" rollback-for="Throwable"/>
+			<tx:method name="ejecutar*" propagation="REQUIRED" isolation="READ_COMMITTED" rollback-for="Throwable" />
+			<tx:method name="calcular*" propagation="REQUIRED" isolation="READ_COMMITTED" rollback-for="Throwable" />
+			<tx:method name="eliminar*" propagation="REQUIRED" isolation="READ_COMMITTED" rollback-for="Throwable" />
+			<tx:method name="delete*" propagation="REQUIRED" isolation="READ_COMMITTED" rollback-for="Throwable" />
+			<tx:method name="proceso*" propagation="REQUIRED" isolation="READ_COMMITTED" rollback-for="Throwable" />
+			<tx:method name="serializa*" propagation="NESTED" isolation="SERIALIZABLE" rollback-for="Throwable" />
+			<tx:method name="*" propagation="SUPPORTS" isolation="READ_UNCOMMITTED" read-only="true" />
+		</tx:attributes>
+	</tx:advice>
+	<aop:config>
+		<aop:advisor pointcut="this(finanmadrid.dominio.SiafaService)" advice-ref="txAdviceNegocio" />
+		<aop:advisor pointcut="this(finanmadrid.persistencia.servicios.FilterService)" advice-ref="txAdviceNegocio" />
+		<aop:advisor pointcut="this(finanmadrid.persistencia.servicios.CatalogosService)" advice-ref="txAdviceNegocio" />
+		<aop:advisor pointcut="this(org.fmm.dao.SiafaDAO)" advice-ref="txAdviceNegocio" />
+	</aop:config>
+</beans>

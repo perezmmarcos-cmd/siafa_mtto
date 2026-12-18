@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop 
+			http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx 
+           	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+ 
+ 
+ 	<bean name="eprcConsumoManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.eprc.consumo.EPRCConsumoManejador" >
+		<property name="calculoEPRCConsumoManejador" ref="calculoEPRCConsumoManejador" />
+	</bean>
+	
+	<bean name="calculoEPRCConsumoManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.eprc.consumo.m2017.CalculoEPRCConsumoManejador" >
+		<property name="tabuladorEPRCManejador" ref="tabuladorEPRCManejador" />
+	</bean>
+	
+	
+	<bean name="eprcComercialManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.eprc.comercial.EPRCComercialManejador" >
+		<property name="calculoEPRCComercialManejador" ref="calculoEPRCComercialManejador" />
+	</bean>
+	
+	<bean name="calculoEPRCComercialManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.eprc.comercial.m2014.CalculoEPRCComercialManejador" >
+		<property name="tabuladorEPRCManejador" ref="tabuladorEPRCManejador" />
+	</bean>
+	
+	<bean name="batchEPRCConsumoManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.eprc.consumo.BatchEPRCConsumoManejador" >
+		<property name="eprcConsumoManejador" ref="eprcConsumoManejador" />
+		<property name="consultasEPRCConsumoManejador" ref="consultasEPRCConsumoManejador" />
+	</bean>	
+	
+	<bean name="batchEPRCComercialManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.eprc.comercial.BatchEPRCComercialManejador" >
+		<property name="eprcComercialManejador" ref="eprcComercialManejador" />
+		<property name="consultasEPRCComercialManejador" ref="consultasEPRCComercialManejador" />
+	</bean>
+	
+	<!-- EPRC -->
+	
+	<bean name="consultasEPRCManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.eprc.ConsultasEPRCManejador" >
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="tabuladorEPRCManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.eprc.TabuladorEPRCManejador" >
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="consultasEPRCComercialManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.eprc.comercial.ConsultasEPRCComercialManejador" >
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="consultasEPRCConsumoManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.eprc.consumo.ConsultasEPRCConsumoManejador" >
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="saldoCierreManejador" parent="siafaManejador" class="finanmadrid.dominio.operaciones.estadisticas.SaldosCierreManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="infoCarteraComercialManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.cargaInfoCarteraComercial.InfoCarteraComercialManejador">
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="infoCarteraConsumoManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.cargaInfoCarteraConsumo.InfoCarteraConsumoManejador">
+		<property name="filterService" ref="filterService" />
+	</bean>
+
+	<bean name="rugManejador" parent="siafaManejador" class="finanmadrid.dominio.regulatorios.rug.RugManejador" >
+		<property name="filterService" ref="filterService" />
+	</bean>
+	
+	<bean name="separacionCobranzaManejador" parent="siafaManejador" class="finanmadrid.dominio.credito.SeparacionCobranzaManejador" >
+		<property name="filterService" ref="filterService" />
+	</bean>		
+
+
+</beans>

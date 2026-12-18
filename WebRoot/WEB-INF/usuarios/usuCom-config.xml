@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" 
+	"http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>
+		<form-bean name="frmConsultaUsuarios" type="finanmadrid.forms.seguridad.ConsultaUsuariosForm"/>
+		<form-bean name="frmUsuCom" type="finanmadrid.forms.usuario.ConsUsuarioComercialForm" />
+		<form-bean name="frmDatosUsuCom" type="finanmadrid.forms.comercial.DatosUsuarioComercialForm" />
+		<form-bean name="frmEnvioInstalaLoc" type="finanmadrid.forms.comercial.EnvioInstalaLocalizaForm" />
+	</form-beans>
+	
+	<action-mappings>
+	
+		<action path="/seguridad/consultaUsuarios" 
+			name="frmConsultaUsuarios" attribute="siafaForm" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op" scope="request" validate="false">
+			<forward name="EXITO" path="seguridad.consultaUsuarios" />
+			<forward name="FALLA" path="seguridad.consultaUsuarios" />
+			<forward name="NUEVO" path="/catalogos/catUsuario.do" />
+		</action>
+		
+		<action path="/usuarios/consUsuCom"
+			type="org.springframework.web.struts.DelegatingActionProxy" 
+			name="frmUsuCom"
+			parameter="op" scope="request" validate="false">
+			<forward name="inicio" path="/usuario/consUsuarioComercial.jsp"/>
+			<forward name="mttoComercial" path="/comercial/datosUsuCom.do?op=init"/>
+		</action>
+		
+		<action path="/comercial/datosUsuCom"
+			type="org.springframework.web.struts.DelegatingActionProxy" 
+			name="frmDatosUsuCom"
+			parameter="op" scope="request" validate="false">
+			<forward name="inicio" path="/comercial/datosUsuarioComercial.jsp"/>
+			<forward name="mttoComercial" path="/comercial/datosUsuCom.do?op=init"/>
+		</action> 
+		
+		<action path="/instalaLocalizador"
+			type="org.springframework.web.struts.DelegatingActionProxy" 
+			name="frmEnvioInstalaLoc"
+			parameter="op" scope="request" validate="false">
+			<forward name="inicio" path="/comercial/enviaListaLocalizadores.jsp"/>
+		</action>
+		
+		
+		<action attribute="frmConsultaUsuarios"
+				input="/catalogos/ConsultaUsuarios.jsp" 
+				name="frmConsultaUsuarios"
+				scope="request" 
+				path="/catalogos/consultaUsuarios"
+				type="finanmadrid.actions.catalogos.ConsultaUsuariosAction"
+				validate="false">
+			<forward name="EXITO" path="/catalogos/ConsultaUsuarios.jsp" />
+			<forward name="FALLA" path="/catalogos/ConsultaUsuarios.jsp" />
+			<forward name="NUEVO" path="/catalogos/catUsuario.do" />
+		</action>
+		
+		
+	</action-mappings>
+</struts-config>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.VwStatCobranza">
+    	<composite-id name="id" class="finanmadrid.persistencia.pojo.VwStatCobranzaId">
+            <key-many-to-one name="amortizaciones" class="finanmadrid.persistencia.pojo.Amortizaciones" lazy="false">
+                <column name="NUMERO_RECIBO" precision="3" scale="0" />
+                <column name="ID_OPER" precision="6" scale="0" />
+            </key-many-to-one>
+            <key-many-to-one name="vwClientesProspecto" class="finanmadrid.persistencia.pojo.VwClientesProspecto" lazy="false">
+    			<column name="ID_PROS_OPER" precision="6" scale="0" />
+    		</key-many-to-one>
+        </composite-id>
+        <many-to-one name="detalleCartera" class="finanmadrid.persistencia.pojo.DetalleCartera" fetch="select" lazy="false">
+            <column name="id_cobranza" length="7" not-null="true" />
+            <column name="dcid_oper" precision="6" scale="0" not-null="true" />
+        </many-to-one>
+        <many-to-one name="empresasCartera" class="finanmadrid.persistencia.pojo.EmpresasCartera" fetch="select" lazy="false">
+        	<column name="ID_EMPRESA_CARTERA" precision="6" scale="0" />
+        </many-to-one>
+        <many-to-one name="cobradores" class="finanmadrid.persistencia.pojo.Cobradores" fetch="select" lazy="false">
+        	<column name="id_cobrador" precision="6" scale="0" />
+        </many-to-one>
+		<property name="saldo" type="java.lang.Double">
+            <column name="saldo" precision="14" />
+        </property>
+		<property name="cobroAmortizacion" type="java.lang.Double">
+            <column name="cobro_amortizacion" precision="14" />
+        </property>
+		<property name="cobroInteres" type="java.lang.Double">
+            <column name="cobro_interes" precision="14" />
+        </property>
+		<property name="cobroIva" type="java.lang.Double">
+            <column name="cobro_iva" precision="14" />
+        </property>
+        <property name="pena" type="java.lang.Double">
+        	<column name="pena" precision="14" />
+        </property>
+		<property name="penaIva" type="java.lang.Double">
+        	<column name="pena_iva" precision="14" />
+        </property>
+		<property name="cobroPena" type="java.lang.Double">
+        	<column name="cobro_pena" precision="14" />
+        </property>
+		<property name="cobroIvaPena" type="java.lang.Double">
+        	<column name="cobro_iva_pena" precision="14" />
+        </property>
+        <property name="saldoPena" type="java.lang.Double">
+        	<column name="saldo_pena" precision="14" />
+        </property>
+        <property name="ultimoPago" type="java.util.Date">
+            <column name="ultimo_pago" length="7" />
+        </property>
+    </class>
+</hibernate-mapping>

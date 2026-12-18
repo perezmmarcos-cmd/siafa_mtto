@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" 
+	"http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>
+		<form-bean name="frmPld" type="finanmadrid.forms.pld.PldForm" />
+		<form-bean name="frmConsultaPld" type="finanmadrid.forms.pld.ConsultaPldForm" />
+		<form-bean name="frmAutorizacionPld" type="finanmadrid.forms.pld.AutorizacionPldForm" />
+		<form-bean name="frmDictamenPld" type="finanmadrid.forms.pld.DictamenPldForm" />
+		<form-bean name="frmReportePld" type="finanmadrid.forms.pld.ReportePldForm" />
+		<form-bean name="frmReporteConfidencial" type="finanmadrid.forms.pld.ReporteConfidencialForm" />
+		<form-bean name="frmRptAdminConfid" type="finanmadrid.forms.pld.RptAdminConfidForm" />
+		<form-bean name="frmRptResultConfid" type="finanmadrid.forms.pld.RptResultConfidForm" />
+		<form-bean name="frmAltoRiesgoPld" type="finanmadrid.forms.pld.ConsultaAltoRiesgoPldForm" />
+		<form-bean name="frmCuentaTerceroPld" type="finanmadrid.forms.pld.CuentaTerceroPldForm" />
+		<form-bean name="frmPldCargaSolicitud" type="finanmadrid.forms.pld.PldCargaSolicitudForm" />
+		<form-bean name="frmProveedorRecursosPld" type="finanmadrid.forms.pld.ProveedorRecursosPldForm" />
+		<form-bean name="frmPepsPldForm" type="finanmadrid.forms.pld.PepsPldForm" />
+		<form-bean name="frmFormatoUnicoMorales" type="finanmadrid.forms.pld.FormatoUnicoMoralesForm" />
+		<form-bean name="frmEfectivosForm" type="finanmadrid.forms.pld.ReporteEfectivosForm" />
+		
+	</form-beans>
+	<action-mappings>
+	    <action
+			attribute="frmPld"
+			name="frmPld"
+			path="/PldAction"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="HOME" path="/pld/pldHome.jsp" />
+	    </action>
+	    
+	    <action
+			attribute="frmConsultaPld"
+			name="frmConsultaPld"
+			path="/ConsultaPldAction"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="exito" path="/pld/consultaPLD.jsp" />
+	    <forward name="autorizaciones" path="/solicitantes.do"/>
+	    <forward name="VALIDACION" path="/AutorizacionPldAction.do?op=init"/>
+	    </action>
+
+	    <action
+			attribute="frmAutorizacionPld"
+			name="frmAutorizacionPld"
+			path="/AutorizacionPldAction"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="exito" path="/pld/autorizacionPLD.jsp" redirect="false" />
+	    <forward name="FALLA" path="/pld/autorizacionPLD.jsp" redirect="false" />
+	    
+	    </action>
+	    
+	    <action path="/reporteEfectivosAction"
+				name="frmEfectivosForm" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/pld/reporteEfectivos.jsp" redirect="false" />
+				<forward name="FALLA" path="/pld/reporteEfectivos.jsp" redirect="false" />
+		</action>	
+	    
+	    <action
+			attribute="frmPldCargaSolicitud"
+			name="frmPldCargaSolicitud"
+			path="/PldCargaSolicitudAction"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="EXITO" path="/pld/pldCargaSolicitud.jsp" redirect="false" />
+	    <forward name="FALLA" path="/pld/pldCargaSolicitud.jsp" redirect="false" />
+	    </action>
+	    
+	    <action
+			attribute="frmFormatoUnicoMorales"
+			name="frmFormatoUnicoMorales"
+			path="/FormatoUnicoMoralesAction"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="EXITO" path="/pld/formatoUnicoMoralesAction.jsp" redirect="false" />
+	    <forward name="FALLA" path="/pld/formatoUnicoMoralesAction.jsp" redirect="false" />
+	    </action>
+	    
+	    
+	    <action
+			attribute="frmProveedorRecursosPld"
+			name="frmProveedorRecursosPld"
+			path="/ProveedorRecursosPldAction"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="EXITO" path="/pld/ProveedorRecursosPld.jsp" redirect="false" />
+	    <forward name="FALLA" path="/pld/ProveedorRecursosPld.jsp" redirect="false" />
+	    </action>
+	    
+	    <action
+			attribute="frmPepsPldForm"
+			name="frmPepsPldForm"
+			path="/PepsPldAction"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="EXITO" path="/pld/PepsPld.jsp" redirect="false" />
+	    <forward name="FALLA" path="/pld/PepsPld.jsp" redirect="false" />
+	    </action>
+	    
+	    
+	    <action
+			attribute="frmDictamenPld"
+			name="frmDictamenPld"
+			path="/DictamenPldAction"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="exito" path="/pld/dictamenConsultaPLD.jsp" />
+	    </action>
+	    
+	    <action
+			attribute="frmReportePld"
+			name="frmReportePld"
+			path="/ReportePld"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="exito" path="/pld/reportePld.jsp" />
+	    </action>
+	    
+	    <action
+			attribute="frmReporteConfidencial"
+			name="frmReporteConfidencial"
+			path="/ReporteConfidencialAction"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="exito" path="/pld/reporteConfidencialPLD.jsp" />
+	    </action>
+	    
+	    <action
+			attribute="frmRptAdminConfid"
+			name="frmRptAdminConfid"
+			path="/RptAdminConfid"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="exito" path="/pld/rptAdminConfidPLD.jsp" />
+	    </action>
+	    
+	    <action
+			attribute="frmRptResultConfid"
+			name="frmRptResultConfid"
+			path="/RptResultConfid"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="exito" path="/pld/rptResultConfidPLD.jsp" />
+	    <forward name="FALLA" path="/pld/rptResultConfidPLD.jsp" redirect="false" />
+	    <forward name="NOSES" path="/pld/rptResultConfidPLD.jsp" redirect="false" />
+	    </action>
+	    
+	    <action
+			attribute="frmAltoRiesgoPld"
+			name="frmAltoRiesgoPld"
+			path="/ClientesAltoRiesgoPldAction"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="exito" path="/pld/altoRiesgoPLD.jsp" />
+	    <forward name="mostrar" path="/pld/mostrarDictamen.jsp" />
+	    <forward name="autorizaciones" path="/solicitantes.do"/>
+	    <forward name="VALIDACION" path="/AutorizacionPldAction.do?op=init"/>
+	    </action>
+	    
+		<action
+			attribute="frmCuentaTerceroPld"
+			name="frmCuentaTerceroPld"
+			path="/CuentaTerceroPldAction"
+			scope="request"
+			parameter="op" 
+			type="org.springframework.web.struts.DelegatingActionProxy"			
+			validate="false">
+	    <forward name="exito" path="/pld/cuentaTerceroPLD.jsp" />
+	    <forward name="fallo" path="/pld/cuentaTerceroPLD.jsp" />
+	    </action>
+	    
+	</action-mappings>
+</struts-config>

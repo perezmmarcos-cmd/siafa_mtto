@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/changeSelectionSistemaAjaxAction.do" location="870,1656" dimension="389,96" />
+  <StrutsActivity path="/changeSelectionModuloAjaxAction.do" location="0,1656" dimension="390,96" />
+  <StrutsActivity path="/changeSelectionPantallaAjaxAction.do" location="435,1656" dimension="390,96" />
+  <StrutsActivity path="/catalogos/consultaUsuarios.do" location="289,0" dimension="329,96" />
+  <StrutsActivity path="/catalogos/catNiveles.do" location="0,1364" dimension="293,96" />
+  <StrutsActivity path="/incumplimientos.do" location="365,1072" dimension="309,96" />
+  <StrutsActivity path="/catalogos/catUsuario.do" location="0,196" dimension="295,96" />
+  <StrutsActivity path="/catalogos/catTarifas.do" location="676,1364" dimension="290,96" />
+  <StrutsActivity path="/catalogos/catPerfiles.do" location="650,250" dimension="269,88" />
+  <StrutsActivity path="/catalogos/catComisionistas.do" location="1250,250" dimension="298,88" />
+  <StrutsActivity path="/catalogos/catCanales.do" location="350,450" dimension="272,88" />
+  <StrutsActivity path="/catalogos/ConsultaUsuarios.jsp" location="395,218" dimension="201,51" />
+  <StrutsActivity path="/catalogos/CatNiveles.jsp" location="64,1560" dimension="165,51" />
+  <StrutsActivity path="/catalogos/detalleIncumplimiento.jsp" location="405,1268" dimension="229,51" />
+  <StrutsActivity path="/catalogos/CatUsuario.jsp" location="64,392" dimension="167,51" />
+  <StrutsActivity path="/catalogos/CatTarifas.jsp" location="740,1560" dimension="162,51" />
+  <StrutsActivity path="/catalogos/CatPerfiles.jsp" location="402,1560" dimension="165,51" />
+  <StrutsActivity path="/catalogos/CatComisionistas.jsp" location="50,650" dimension="182,49" />
+  <StrutsActivity path="/catalogos/CatCanales.jsp" location="350,650" dimension="156,49" />
+  <StrutsActivity path="/catalogos/CatProveedores.jsp" location="64,1268" dimension="192,51" />
+  <StrutsActivity path="/catalogos/CatUnidades.jsp" location="783,1268" dimension="176,51" />
+  <StrutsActivity path="/catalogos/catalogoPerfiles.jsp" location="537,976" dimension="193,51" />
+  <StrutsActivity path="/catalogos/catalogoTarifas.jsp" location="946,684" dimension="190,51" />
+  <StrutsActivity path="/catalogos/catproveedores.do" location="50,750" dimension="331,96" />
+  <StrutsTransition id="/incumplimientos.do,detalle,/catalogos/detalleIncumplimiento.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="519,1168" />
+      <AbsolutePoint location="519,1268" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catPerfiles.do,EXITO,/catalogos/CatPerfiles.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="798,338" />
+      <AbsolutePoint location="798,921" />
+      <AbsolutePoint location="338,921" />
+      <AbsolutePoint location="338,1585" />
+      <AbsolutePoint location="402,1585" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catNiveles.do,FALLA,/catalogos/CatNiveles.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="176,1460" />
+      <AbsolutePoint location="176,1560" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catNiveles.do,EXITO,/catalogos/CatNiveles.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="146,1460" />
+      <AbsolutePoint location="146,1560" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/ConsultaUsuarios.jsp,null,/catalogos/consultaUsuarios.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="453,218" />
+      <AbsolutePoint location="453,96" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catproveedores.do,FALLA,/catalogos/CatProveedores.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="215,846" />
+      <AbsolutePoint location="215,1268" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catTarifas.do,EXITO,/catalogos/CatTarifas.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="821,1460" />
+      <AbsolutePoint location="821,1560" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatPerfiles.jsp,null,/catalogos/catPerfiles.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="567,1585" />
+      <AbsolutePoint location="649,1585" />
+      <AbsolutePoint location="649,1213" />
+      <AbsolutePoint location="828,1213" />
+      <AbsolutePoint location="828,338" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatNiveles.jsp,null,/catalogos/catNiveles.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="116,1560" />
+      <AbsolutePoint location="116,1460" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaUsuarios.do,NUEVO,/catalogos/catUsuario.do,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="289,48" />
+      <AbsolutePoint location="147,48" />
+      <AbsolutePoint location="147,196" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catUsuario.do,FALLA,/catalogos/CatUsuario.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="177,292" />
+      <AbsolutePoint location="177,392" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatProveedores.jsp,null,/catalogos/catproveedores.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="245,1268" />
+      <AbsolutePoint location="245,846" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catCanales.do,FALLA,/catalogos/CatCanales.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="486,538" />
+      <AbsolutePoint location="486,650" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catComisionistas.do,FALLA,/catalogos/CatComisionistas.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1399,338" />
+      <AbsolutePoint location="1399,583" />
+      <AbsolutePoint location="141,583" />
+      <AbsolutePoint location="141,650" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatUsuario.jsp,null,/catalogos/catUsuario.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="117,392" />
+      <AbsolutePoint location="117,292" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatComisionistas.jsp,null,/catalogos/catComisionistas.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="111,650" />
+      <AbsolutePoint location="111,553" />
+      <AbsolutePoint location="1369,553" />
+      <AbsolutePoint location="1369,338" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catproveedores.do,EXITO,/catalogos/CatProveedores.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="160,846" />
+      <AbsolutePoint location="160,1268" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catUsuario.do,EXITO,/catalogos/CatUsuario.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="147,292" />
+      <AbsolutePoint location="147,392" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaUsuarios.do,EXITO,/catalogos/ConsultaUsuarios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="495,96" />
+      <AbsolutePoint location="495,218" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catTarifas.do,FALLA,/catalogos/CatTarifas.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="851,1460" />
+      <AbsolutePoint location="851,1560" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catComisionistas.do,EXITO,/catalogos/CatComisionistas.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1429,338" />
+      <AbsolutePoint location="1429,613" />
+      <AbsolutePoint location="171,613" />
+      <AbsolutePoint location="171,650" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catPerfiles.do,FALLA,/catalogos/CatPerfiles.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="768,338" />
+      <AbsolutePoint location="768,1334" />
+      <AbsolutePoint location="484,1334" />
+      <AbsolutePoint location="484,1560" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/catCanales.do,EXITO,/catalogos/CatCanales.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="428,538" />
+      <AbsolutePoint location="428,650" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/consultaUsuarios.do,FALLA,/catalogos/ConsultaUsuarios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="525,96" />
+      <AbsolutePoint location="525,218" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatTarifas.jsp,null,/catalogos/catTarifas.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="791,1560" />
+      <AbsolutePoint location="791,1460" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/catalogos/CatCanales.jsp,null,/catalogos/catCanales.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="398,650" />
+      <AbsolutePoint location="398,538" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

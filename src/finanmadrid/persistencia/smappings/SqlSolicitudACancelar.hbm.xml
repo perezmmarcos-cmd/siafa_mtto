@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+ <hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlSolicitudACancelar">
+	    <id name="idProsOper" column="ID_PROS_OPER"></id>
+
+	    <property name="fechaEntrada" type="java.util.Date">
+            <column name="FECHA_ENTRADA" length="7" not-null="true" />
+        </property>
+	    <property name="monto" type="java.lang.Double">
+        	<column name="monto" precision="22" scale="0" />
+		</property>	
+	    <property name="nombre" type="java.lang.String">
+        	<column name="nombre" />
+		</property>			    
+	    <property name="paterno" type="java.lang.String">
+        	<column name="paterno" />
+		</property>			    
+	    <property name="materno" type="java.lang.String">
+        	<column name="materno" />
+		</property>			    		
+		<property name="nombreOficina" type="java.lang.String">
+        	<column name="nombre_oficina" />
+		</property>	
+		<property name="descripcion" type="java.lang.String">
+        	<column name="descripcion" />
+		</property>		    
+		<property name="cveStatus" type="java.lang.Long">
+        	<column name="cve_status" />
+		</property>	
+	</class>
+</hibernate-mapping>

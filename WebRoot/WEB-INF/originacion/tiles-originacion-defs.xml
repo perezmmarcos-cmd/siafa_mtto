@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+<tiles-definitions>
+	
+	
+	
+	<definition  name="orig.pagoOperaciones" extends="submenuTemplate">
+		<put name="body" value="/originacion/pagoOperaciones/pagoOperaciones.jsp"/>
+	</definition>
+	
+	
+	<definition  name="orig.regresoOperacion" extends="siafaTemplate">	
+		<put name="titulo" value="Regresar Operación"/>
+		<put name="body" value="/originacion/pagoOperaciones/regresoOperacion.jsp"/>
+	</definition>
+	
+	<definition  name="orig.cargaComprobante" extends="siafaTemplate">	
+		<put name="titulo" value="Carga Comprobante"/>
+		<put name="body" value="/originacion/pagoOperaciones/cargaComprobante.jsp"/>
+	</definition>
+	
+	<definition  name="orig.cargaComprobanteLote" extends="siafaTemplate">	
+		<put name="titulo" value="Carga Masiva Comprobantes"/>
+		<put name="body" value="/originacion/pagoOperaciones/cargaComprobanteLote.jsp"/>
+	</definition>
+	
+	<definition  name="orig.activaciones" extends="submenuTemplate">
+		<put name="body" value="/originacion/activaciones.jsp"/>
+	</definition>
+	
+			
+</tiles-definitions>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ <!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+<tiles-definitions>
+	
+	<definition  name="siafaTemplate" path="/siafaTemplate.jsp">
+	</definition>
+	
+	<definition  name="submenuTemplate" path="/submenuTemplate.jsp">
+		<put name="tituloPantalla" value="/tituloPantalla.jsp"/>
+		<put name="submenu"  value="/submenu.jsp"/>
+	</definition>
+	
+	<definition  name="home" path="/general/moduloHome.jsp">
+		<put name="tituloPantalla" value="/tituloPantalla.jsp"/>
+		<put name="submenu"  value="/submenu.jsp"/>
+	</definition>
+	
+		
+
+	
+</tiles-definitions>

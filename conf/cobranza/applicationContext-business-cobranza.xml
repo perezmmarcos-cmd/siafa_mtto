@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans 
+			http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop 
+			http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx 
+           	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	<bean name="segCobraManejador" parent="carteraManejador" class="finanmadrid.dominio.cobranza.SegCobraManejador" >
+		<property name="siafaDAO" ref="siafaDAO" />
+		<property name="detalleManejador" ref="consultaDetalle"/>
+		<property name="carteraManejador" ref="carteraManejador"/>
+		<property name="controlSesionesManejador" ref="controlSesionesManejador"/>
+		<property name="pldManejador" ref="pldService" />
+		<property name="llamadaSixbellManejador" ref="llamadaSixbellManejador" />
+		<property name="accesorioManejador" ref="accesorioManejador" />
+		
+	</bean>
+	<bean name="catalogosCobranza" parent="rulesCarteraManejador" class="finanmadrid.dominio.cobranza.CatalogosCobranza">
+	    <property name="siafaDAO" ref="siafaDAO" />		
+		<property name="adminUsrManejador" ref="adminUsrManejador" />
+		<property name="facultadesManejador" ref="facultadesManejador"/>
+	</bean>	
+	<bean name="cobranzaRptManejador" parent="carteraManejador" class="finanmadrid.dominio.cobranza.CobranzaRptManejador" />
+	
+	<bean name="cobranzaManejador" parent="siafaManejador" class="finanmadrid.dominio.cobranza.CobranzaManejador" >
+	</bean>
+	
+	<bean name="rulesCarteraManejador" parent="cobranzaManejador" class="finanmadrid.dominio.cobranza.RulesCarteraManejador">
+		<property name="catalogosService" ref="catalogosService" />
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	<bean name="carteraManejador" parent="rulesCarteraManejador" class="finanmadrid.dominio.cobranza.CarteraManejador">
+		<property name="adminUsrManejador" ref="adminUsrManejador" />
+		<property name="siafaDAO" ref="siafaDAO" />		
+		<property name="accesorioManejador" ref="accesorioManejador" />
+		<property name="facultadesManejador" ref="facultadesManejador"/>
+		<!-- <property name="filterService" ref="filterService"/>  -->
+	</bean>	
+	<bean name="empresasCobranzaManejador" parent="siafaManejador" class="finanmadrid.dominio.cobranza.catalogos.EmpresasCobranzaManejador" lazy-init="true">
+		<property name="filterService" ref="filterService" />	
+		<property name="siafaDAO" ref="siafaDAO" />
+	</bean>
+	<bean name="carteraJoinManejador" parent="siafaManejador" class="finanmadrid.dominio.cobranza.CarteraJoinManejador" >
+		<property name="catalogosCobranza" ref="catalogosCobranza" />
+		<property name="filterService" ref="filterService"/>	
+	</bean>
+	<bean name="vehiculosRetiradosManejador" parent="siafaManejador" class="finanmadrid.dominio.cobranza.VehiculosRetiradosManejador" lazy-init="true">
+		<property name="filterService" ref="filterService"/>	
+		<property name="catalogosManejador" ref="catalogosService"/>
+	</bean>
+	<bean name="visitadoresManejador" parent="siafaManejador" class="finanmadrid.dominio.cobranza.VisitadoresManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	<bean name="cobranzaPromesasManejador" parent="siafaManejador" class="finanmadrid.dominio.cobranza.CobranzaPromesasManejador">
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+    <bean name="cobrosMoratoriosManejador" parent="siafaManejador" class="finanmadrid.dominio.reportes.cobranza.CobrosMoratoriosManejador">
+		<property name="contabilidadManejador" ref="contabilidadManejador" />
+		<property name="filterService" ref="filterService" />
+	</bean>
+
+    <bean name="cobranzaConsultasManejador" parent="siafaManejador" class="finanmadrid.dominio.cobranza.CobranzaConsultasManejador">
+		<property name="filterService" ref="filterService" />
+		<property name="serverClientLocator" ref="serverClientLocator" />
+	</bean>
+	
+	<bean name="llamadaSixbellManejador" parent="siafaManejador" class="finanmadrid.dominio.cobranza.LlamadasSixbellManejador" >
+		<property name="serverClientLocator" ref="serverClientLocator" />
+	</bean>
+	
+    <bean name="consultaCobranzaService" parent="siafaManejador" class="finanmadrid.dominio.cobranza.ConsultaCobranzaManejador">
+		<property name="filterService" ref="filterService" />
+		<property name="lectorExcel"   ref="lectorExcel" />
+		<property name="archivosManejador" ref="archivosManejador" />
+		<property name="cobranzaConsultasManejador" ref="cobranzaConsultasManejador" />
+		<property name="lectorExcelFallidos" ref="lectorExcel" />
+		<property name="reporteCarterasManejador" ref="reporteCarterasManejador" />
+		<property name="comisionAperturaManejador" ref="comisionAperturaManejador" />
+		<property name="consultasAutorizacionesManejador" ref="consultasAutorizacionesManejador"/>
+	</bean>
+
+	<bean id="archivosParaCobraCron" class="finanmadrid.crones.ArchivosParaCobraCron">
+		<property name="cobranzaConsultasManejador" ref="cobranzaConsultasManejador" />
+	</bean>	
+
+
+</beans>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlConsultaSolicitudesAnteriores" table="PROSPECTO_OPERACIONES">
+		<id name="idProsOper" type="java.lang.Long">
+            <column name="ID_PROS_OPER" precision="5" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <many-to-one name="catStatusOperacion" class="finanmadrid.persistencia.pojo.CatStatusOperacion" lazy="false" fetch="join" outer-join="true" >
+			<column name="CVE_STATUS" precision="3" scale="0" />
+        </many-to-one>
+        <many-to-one name="catRoles" class="finanmadrid.persistencia.pojo.CatRoles" lazy="false" fetch="join" outer-join="true" >
+			<column name="ID_ROL" precision="3" scale="0" />
+        </many-to-one>
+        <many-to-one name="operaciones" class="finanmadrid.persistencia.pojo.Operaciones" lazy="false" fetch="join" outer-join="true" >
+			<column name="ID_OPER" precision="6" scale="0" />
+        </many-to-one>
+		<many-to-one name="fisicas" class="finanmadrid.persistencia.pojo.Fisicas" lazy="false" fetch="join" outer-join="true" >
+			<column name="ID_PERSONA_FISICA" precision="6" scale="0" />
+        </many-to-one>
+        <many-to-one name="morales" class="finanmadrid.persistencia.pojo.Morales" lazy="false" fetch="join" outer-join="true" >
+			<column name="ID_PERSONA_MORAL" precision="6" scale="0" />
+        </many-to-one>
+        <property name="tipoPersona" type="java.lang.Long">
+            <column name="TIPO_PERSONA" length="7" not-null="true" />
+        </property>
+        <property name="fechaEntrada" type="java.util.Date">
+            <column name="FECHA_ENTRADA" length="7" not-null="true" />
+        </property>
+        <property name="importeOperacion" type="java.lang.Double">
+            <column name="IMPORTE_OPERACION" precision="22" scale="0"/>
+        </property>
+        <property name="saldoInsoluto" type="java.lang.Double">
+            <column name="SALDO_INSOLUTO" precision="14" />
+        </property>
+        <property name="importeImpagados" type="java.lang.Long">
+            <column name="IMPORTE_IMPAGADOS" precision="22" scale="0" />
+        </property>
+        <property name="numeroImpagados" type="java.lang.Long">
+            <column name="NUMERO_IMPAGADOS" precision="22" scale="0" />
+        </property>
+	</class>
+</hibernate-mapping>

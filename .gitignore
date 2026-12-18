@@ -1,0 +1,5 @@
+.svn/
+/WebRoot/WEB-INF/classes/
+*.class
+*.log
+.env

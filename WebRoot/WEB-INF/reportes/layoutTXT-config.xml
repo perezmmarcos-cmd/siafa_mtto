@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>
+
+	</form-beans>
+	<action-mappings>
+		 <action
+			attribute="frmBase"
+			path="/GeneraContableText"
+			scope="request"
+			name="frmBase"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>
+	    
+	   	<action
+			attribute="frmBase"
+			path="/CatalogosJsTxt"
+			scope="request"
+			name="frmBase"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>
+	    
+	    <action			
+			path="/txt/PagoComisionistaInterText"			
+			name="frmBase" attribute="frmBase"
+			type="finanmadrid.txt.comisiones.PagoComisionistaInterText"
+			parameter="op"
+			scope="request"
+			validate="false">
+	    </action>
+	    <action
+			attribute="frmBase"
+			path="/txt/PagoComisionistaText"
+			scope="request"
+			name="frmBase"
+			type="finanmadrid.txt.comisiones.PagoComisionistaText"
+			parameter="op"
+			validate="false">
+	    </action>
+	    
+	    <action
+			attribute="frmBase"
+			path="/PagoProveedorInterText"
+			scope="request"
+			name="frmBase"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>
+	    <action
+			attribute="frmBase"
+			path="/PagoProveedorCIBInterCsv"
+			scope="request"
+			name="frmBase"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>
+	    <action
+			attribute="frmBase"
+			path="/PagoProveedorText"
+			scope="request"
+			name="frmBase"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+	    </action>
+
+   	</action-mappings>	
+	
+
+</struts-config>

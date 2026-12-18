@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlRIA" mutable="false">
+
+  		<id name="idOper" type="java.lang.Long">
+            <column name="id_oper" precision="24" scale="0"/>
+            <generator class="assigned" />
+        </id>
+                
+        <property name="recibo" type="java.lang.Long">
+            <column name="recibo" precision="20" scale="0" />
+        </property>
+                
+        <property name="saldoCapital" type="java.lang.Double">
+            <column name="saldo_capital" precision="20" scale="2" />
+        </property>
+        
+        <property name="capitalCobrado" type="java.lang.Double">
+            <column name="capital_cobrado" precision="20" scale="2" />
+        </property>
+        
+        <property name="interesCobrado" type="java.lang.Double">
+            <column name="interes_cobrado" precision="20" scale="2" />
+        </property>
+        
+        <property name="ivaCobrado" type="java.lang.Double">
+            <column name="iva_cobrado" precision="20" scale="2" />
+        </property>
+        
+        <property name="mesesAtraso" type="java.lang.Long">
+            <column name="meses_atraso" precision="20" scale="0" />
+        </property>
+        
+    </class>
+</hibernate-mapping>

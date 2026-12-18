@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlComisionCedidaReporte">
+        <id name="idOper" type="java.lang.Long">
+            <column name="ID_OPER" precision="6" scale="0" />
+        </id>
+        <property name="numeroContrato" type="java.lang.String">
+            <column name="NUMERO_CONTRATO" length="13" not-null="true" />
+        </property>
+        <property name="fechaActivacion" type="java.util.Date">
+            <column name="FECHA_ACTIVACION" />
+        </property>
+        <property name="estatus" type="java.lang.String">
+            <column name="estatus" length="30" not-null="true" />
+        </property>
+        <property name="financiado" type="java.lang.Double">
+        	<column name="financiado" precision="22" scale="0" />
+		</property>
+        <property name="comisionCedida" type="java.lang.Double">
+        	<column name="comision_cedida" precision="22" scale="0" />
+		</property>
+        <property name="acumulado" type="java.lang.Double">
+        	<column name="acumulado" precision="22" scale="0" />
+		</property>
+        <property name="pendiente" type="java.lang.Double">
+        	<column name="pendiente" precision="22" scale="0" />
+		</property>
+		 <property name="comisionPagada" type="java.lang.Double">
+        	<column name="comision_pagada" precision="22" scale="0" />
+		</property>
+        <property name="provisionPeriodo" type="java.lang.Double">
+        	<column name="provision_periodo" precision="22" scale="0" />
+		</property>
+		<property name="cartera" type="java.lang.String">
+            <column name="cartera" length="30" not-null="true" />
+        </property>
+        
+
+        <property name="comisionCedidaIni" type="java.lang.Double">
+        	<column name="comision_cedida_ini" precision="22" scale="0" />
+		</property>
+        <property name="comisionesPagadasComi" type="java.lang.Double">
+        	<column name="comisiones_pagadas_comi" precision="22" scale="0" />
+		</property>
+        <property name="comisionPagadaDos" type="java.lang.Double">
+        	<column name="comision_pagada_dos" precision="22" scale="0" />
+		</property>
+        <property name="baseComisionamientoAnt" type="java.lang.Double">
+        	<column name="base_comisionamiento_ant" precision="22" scale="0" />
+		</property>
+		<property name="baseComisionamiento" type="java.lang.Double">
+        	<column name="base_comisionamiento" precision="22" scale="0" />
+		</property>
+        <property name="tasaComisionamiento" type="java.lang.Double">
+        	<column name="tasa_comisionamiento" precision="22" scale="0" />
+		</property>
+        
+         <property name="puntos" type="java.lang.Double">
+        	<column name="puntos" precision="22" scale="0" />
+		</property>
+        
+        
+    </class>
+</hibernate-mapping>

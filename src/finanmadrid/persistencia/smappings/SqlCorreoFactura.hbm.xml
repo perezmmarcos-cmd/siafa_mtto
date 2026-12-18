@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+
+    <class name="finanmadrid.forms.procesos.factura.DetFactura">     
+        <id name="idFactura" type="java.lang.Long">
+                       <column name="id_Factura" length="30"></column>
+        </id>
+        <property name="idOper" type="java.lang.Long">
+        	<column name="ID_OPER"  length="30" /> 
+        </property>
+        <property name="contrato" type="java.lang.String">
+            <column name="numero_contrato" length="20" />
+        </property>
+        
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="20" />
+        </property>
+        <property name="correo" type="java.lang.String">
+            <column name="correo" length="20" />
+        </property>
+     
+        <property name="tipoPersona" type="java.lang.Long">
+            <column name="tipo_persona" length="30" />
+        </property>
+         <property name="fechaFactura" type="java.lang.String">
+            <column name="fecha_factura" length="20"  />
+        </property>
+        <property name="fechaEntrega" type="java.lang.String">
+            <column name="fecha_entrega" length="20"  />
+        </property>               
+          
+        <property name="pagada" type="java.lang.String">
+            <column name="pagada"  length="4"/>
+        </property> 
+         <property name="fechaCobro" type="java.lang.String">
+            <column name="fechaCobro"  length="20"/>
+        </property> 
+    
+    </class>
+</hibernate-mapping>

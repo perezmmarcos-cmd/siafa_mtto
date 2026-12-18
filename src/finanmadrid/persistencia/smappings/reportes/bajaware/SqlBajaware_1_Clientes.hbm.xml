@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.reportesCIBanco.SqlBajaware_1_Clientes" mutable="false">
+        <id name="idCli" type="java.lang.String">
+            <column name="IdCli" length="50"/>
+        </id>
+		
+		<property name="nombreCompleto" type="java.lang.String">
+			<column name="NombreCompleto" length="50" />
+		</property>
+		
+		<property name="rfc" type="java.lang.String">
+			<column name="RFC" length="50" />
+		</property>
+		
+		<property name="persJur" type="java.lang.String">
+			<column name="PersJur" length="50" />
+		</property>
+		
+		<property name="domicilio" type="java.lang.String">
+			<column name="Domicilio" length="50" />
+		</property>
+		
+		<property name="cp" type="java.lang.String">
+			<column name="CP" length="50" />
+		</property>
+		
+		<property name="idCol" type="java.lang.String">
+			<column name="IdCol" length="50" />
+		</property>
+		
+		<property name="telefono" type="java.lang.String">
+			<column name="Telefono" length="50" />
+		</property>
+		
+		<property name="correo" type="java.lang.String">
+			<column name="Correo" length="50" />
+		</property>
+		
+		<property name="sectorEcon" type="java.lang.String">
+			<column name="SectorEcon" length="50" />
+		</property>
+		
+		<property name="actividad" type="java.lang.String">
+			<column name="Actividad" length="50" />
+		</property>
+        
+    </class>
+</hibernate-mapping>

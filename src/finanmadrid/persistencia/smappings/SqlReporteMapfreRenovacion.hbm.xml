@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.ReporteMapfreRenovaciones" mutable="false">
+        <id name="credito" type="java.lang.String">
+            <column name="credito" length="13" precision="6" scale="0"/>
+            <generator class="assigned" />
+        </id>
+		<property name="estatusCredito" type="java.lang.String">
+			<column name="STATUS_CREDITO" precision="30" scale="0" />
+		</property>
+		<property name="poliza" type="java.lang.String">
+			<column name="poliza" precision="6" scale="0" />
+		</property>
+		<property name="iniVigPolMulti" type="java.lang.String">
+			<column name="iniVigPolMulti" precision="6" scale="0"/>
+		</property>
+		<property name="finVigPolMulti" type="java.lang.String">
+			<column name="finVigPolMulti" precision="6" scale="0" />
+		</property>
+		<property name="finCredito" type="java.lang.String">
+			<column name="finCredito" precision="6" scale="0" />
+		</property>
+		<property name="paterno" type="java.lang.String">
+			<column name="paterno" precision="6" scale="0" />
+		</property>
+		<property name="materno" type="java.lang.String">
+			<column name="materno" precision="6" scale="0" />
+		</property>
+		<property name="nombre" type="java.lang.String">
+			<column name="nombre" precision="6" scale="0" />
+		</property>
+		<property name="completo" type="java.lang.String">
+			<column name="completo" precision="6" scale="0" />
+		</property>
+		<property name="domicilio" type="java.lang.String">
+			<column name="domicilio" precision="6" scale="0" />
+		</property>
+		<property name="colonia" type="java.lang.String">
+			<column name="colonia" precision="6" scale="0" />
+		</property>
+		<property name="poblacion" type="java.lang.String">
+			<column name="poblacion" precision="6" scale="0" />
+		</property>
+		<property name="cp" type="java.lang.String">
+			<column name="cp" precision="6" scale="0" />
+		</property>
+		<property name="estado" type="java.lang.String">
+			<column name="estado" precision="6" scale="0" />
+		</property>
+		<property name="cveMapfre" type="java.lang.String">
+			<column name="cveMapfre" precision="6" scale="0" />
+		</property>
+		<property name="marca" type="java.lang.String">
+			<column name="marca" precision="6" scale="0" />
+		</property>
+		<property name="tipo" type="java.lang.String">
+			<column name="tipo" precision="6" scale="0" />
+		</property>
+		<property name="subTipo" type="java.lang.String">
+			<column name="subTipo" precision="6" scale="0" />
+		</property>
+		<property name="transm" type="java.lang.String">
+			<column name="transm" precision="6" scale="0" />
+		</property>
+		<property name="puertas" type="java.lang.String">
+			<column name="puertas" precision="6" scale="0" />
+		</property>
+		<property name="opcional" type="java.lang.String">
+			<column name="opcional" precision="6" scale="0" />
+		</property>
+		<property name="cilind" type="java.lang.String">
+			<column name="cilind" precision="6" scale="0" />
+		</property>
+		<property name="auto" type="java.lang.String">
+			<column name="auto" precision="6" scale="0" />
+		</property>
+		<property name="modelo" type="java.lang.String">
+			<column name="modelo" precision="6" scale="0" />
+		</property>
+		<property name="motor" type="java.lang.String">
+			<column name="motor" precision="6" scale="0" />
+		</property>
+		<property name="serie" type="java.lang.String">
+			<column name="serie" precision="6" scale="0" />
+		</property>
+		<property name="seguradora" type="java.lang.String">
+			<column name="seguradora" precision="6" scale="0" />
+		</property>
+		<property name="tipReg" type="java.lang.String">
+			<column name="tipReg" precision="6" scale="0" />
+		</property>
+		<property name="renovacion" type="java.lang.String">
+			<column name="renovacion" precision="6" scale="0" />
+		</property>
+		<property name="excredito" type="java.lang.String">
+			<column name="excredito" precision="6" scale="0" />
+		</property>
+		<property name="sinTel" type="java.lang.String">
+			<column name="sinTel" precision="6" scale="0" />
+		</property>
+		<property name="email" type="java.lang.String">
+			<column name="email" precision="6" scale="0" />
+		</property>
+		<property name="casa" type="java.lang.String">
+			<column name="casa" precision="6" scale="0" />
+		</property>
+		<property name="oficina" type="java.lang.String">
+			<column name="oficina" precision="6" scale="0" />
+		</property>
+		<property name="celular" type="java.lang.String">
+			<column name="celular" precision="6" scale="0" />
+		</property>
+		<property name="casa2" type="java.lang.String">
+			<column name="casa2" precision="6" scale="0" />
+		</property>
+		<property name="nextel" type="java.lang.String">
+			<column name="nextel" precision="6" scale="0" />
+		</property>
+		<property name="otro3" type="java.lang.String">
+			<column name="otro3" precision="6" scale="0" />
+		</property>
+		<property name="personaJuridica" type="java.lang.String">
+			<column name="personaJuridica" precision="6" scale="0" />
+		</property>
+		<property name="nombreEmpresa" type="java.lang.String">
+			<column name="nombreEmpresa" precision="6" scale="0" />
+		</property>
+		<property name="primaSegAuto" type="java.lang.String">
+			<column name="Prima_Seguro_Auto" precision="16" scale="0" />
+		</property>
+	</class>
+</hibernate-mapping>

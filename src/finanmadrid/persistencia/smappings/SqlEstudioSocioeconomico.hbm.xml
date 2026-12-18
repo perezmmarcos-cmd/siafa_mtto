@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlEstudioSocioeconomico">
+        <id name="idProsOper" type="java.lang.Long">
+            <column name="id_pros_oper" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" precision="6" length="100"/>
+        </property>
+        <property name="asesor" type="java.lang.String">
+            <column name="asesor" precision="6" length="100"/>
+        </property>
+	    <property name="fecha" type="java.lang.String">
+            <column name="fecha" precision="6" length="100"/>
+        </property>
+        <property name="numeroContrato" type="java.lang.String">
+            <column name="numero_contrato" length="100"/>
+        </property>
+	    <property name="estudio" type="java.lang.String">
+            <column name="estudio" length="100"/>
+        </property>
+	    <property name="tipo" type="java.lang.String">
+            <column name="tipo" length="100"/>
+        </property>
+	    
+        
+        <property name="casaOpcion" type="java.lang.Long">
+            <column name="casa_opcion" precision="10" scale="0"  />
+        </property>
+        <property name="casaFinanmadrid" type="java.lang.Long">
+            <column name="casa_finanmadrid" precision="10" scale="0"  />
+        </property>
+        <property name="casaProspecto" type="java.lang.Long">
+            <column name="casa_prospecto" precision="10" scale="0"  />
+        </property>
+        <property name="empleoOpcion" type="java.lang.Long">
+            <column name="empleo_opcion" precision="10" scale="0"  />
+        </property>
+        <property name="empleoFinanmadrid" type="java.lang.Long">
+            <column name="empleo_finanmadrid" precision="10" scale="0"  />
+        </property>
+        <property name="empleoProspecto" type="java.lang.Long">
+            <column name="empleo_prospecto" precision="10" scale="0"  />
+        </property>
+        <property name="observacionesAnalisis" type="java.lang.String">
+            <column name="observaciones_analisis" length="500"  />
+        </property>
+        
+        
+        
+        
+	    <property name="usuario" type="java.lang.String">
+            <column name="usuario" length="100"/>
+        </property>
+	    <property name="oficina" type="java.lang.String">
+            <column name="oficina" length="100"/>
+        </property>
+	   
+     </class>
+</hibernate-mapping>

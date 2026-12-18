@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	
+	<bean name="/correoCotizador" parent="/siafaAction" class="finanmadrid.actions.apertura.cotizador.CorreoCotizadorAction" scope="request">
+		<property name="cotizacionesManejador" ref="cotizacionesManejador" />
+	</bean>
+	
+	<bean name="/Cotizador" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.cotizador.CotizadorAction" scope="request">
+			<property name="multiCotizadorWsManejador" ref="multiCotizadorWsManejador" />
+			<property name="cat2015Manejador" ref="catsManejador" />
+			<property name="segurosManejador" ref="segurosManejador" />
+			<property name="expedientesManejador" ref="expedientesManejador" />
+			<property name="consultasTarifasManejador" ref="consultasTarifasManejador" />
+			<property name="impuestosManejador" ref="impuestosManejador" />
+			<property name="solicitudConsultasManejador" ref="solicitudConsultasManejador" />
+			<property name="vehiculosManejador" ref="vehiculosManejador" />
+			<property name="aperturaObservacionesManejador" ref="aperturaObservacionesManejador" />
+			<property name="observacionesManejador" ref="observacionesManejador" />
+			<property name="asignacionSolicitudesManejador" ref="asignacionSolicitudesManejador" />
+			<property name="simuladorManejador" ref="simuladorManejador" />
+			<property name="consultasAutorizacionesManejador" ref="consultasAutorizacionesManejador"/>
+	</bean>
+	
+	<bean name="/Simulador" class="finanmadrid.actions.apertura.cotizador.SimuladorAction" scope="request">
+		<property name="simuladorManejador" ref="simuladorManejador" />
+		<property name="catalogosService" ref="catalogosService"/>
+		<property name="vehiculosManejador" ref="vehiculosManejador" />
+		<property name="accesoriosFinanManejador" ref="accesoriosFinanManejador" />
+		<property name="consultasTarifasManejador" ref="consultasTarifasManejador" />
+		<property name="impuestosManejador" ref="impuestosManejador" />
+		<property name="segurosManejador" ref="segurosManejador" />
+	</bean>
+	
+	<bean name="/SolicitudOperacionPDF" parent="/siafaAction" class="finanmadrid.pdf.apertura.SolicitudOperacionPDF" scope="request">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />
+		<property name="catManejador" ref="catsManejador" />				
+	</bean>
+	
+	<bean name="/SolOperaFisicaPDF" parent="/SolicitudOperacionPDF" class="finanmadrid.pdf.apertura.SolicitudFisicaPDF" scope="request">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />		
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean name="/ProveedorRecursosPDF" parent="/siafaAction" class="finanmadrid.pdf.apertura.ProveedorRecursosPDF" scope="request">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+	</bean>
+
+	<bean name="/FormatoUnicoMoralesPDF" parent="/siafaAction" class="finanmadrid.pdf.apertura.FormatoUnicoMoralesPDF" scope="request">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+	</bean>
+
+	<bean name="/FormatoUnicoPepPDF" parent="/siafaAction" class="finanmadrid.pdf.apertura.FormatoUnicoPepPDF" scope="request">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+	</bean>
+	
+	
+	
+
+	<bean name="/SolOperaMoralPDF" parent="/SolicitudOperacionPDF" class="finanmadrid.pdf.apertura.SolicitudMoralPDF" scope="request">
+	   <property name="activacionRecaManejador" ref="activacionRecaService" />
+	</bean>
+	
+	<bean name="/Documentos" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.DocumentosAction" scope="request">
+	</bean>
+
+	<bean name="/DocumentosEditarAction" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.DocumentosEditarAction" scope="request">
+	</bean>
+		
+	<bean name="/SolicitudOpera" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.SolOperaAction" scope="request">
+	</bean>
+	
+	<bean name="/DatosConyuge" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.DatosConyugeAction" scope="request">
+		<property name="asignacionSolicitudesManejador" ref="asignacionSolicitudesManejador" />
+	</bean>
+	
+	<bean name="/CuestionarioBuro" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.CuestionarioBuroNvoAction" scope="request">
+		<property name="nvoScoringManejador" ref="nvoScoringManejador"/>
+		<property name="expedientesManejador" ref="expedientesManejador" />
+		<property name="domicilioManejador" ref="domiciliosManejador"/>
+		<property name="buroCreditoManejador" ref="buroCreditoManejador"/>
+		<property name="operacionesEstadisticasManejador" ref="operacionesEstadisticasManejador"/>
+		<property name="filterService" ref="filterService"/>
+		<property name="scoringManejador" ref="scoringManejador"/>
+	</bean>
+	
+	<bean name="/CuestionarioBuroAv" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.aval.CuestionarioBuroNvoAVAction" scope="request">
+		<property name="expedientesManejador" ref="expedientesManejador" />
+		<property name="domicilioManejador" ref="domiciliosManejador"/>
+		<property name="buroCreditoManejador" ref="buroCreditoManejador"/>
+	</bean>
+	
+	<bean name="/SolicitudBuroTMora" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pmorales.SolBuroTMoraAction" scope="request">
+	</bean>
+	
+	<bean name="/AperturaConsulta" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.consultas.AperturaConsultaAction" scope="request">
+		<property name="catalogosService" ref="catalogosService" />
+		<property name="aperturaConsultaManejador" ref="aperturaConsultaManejador" />
+		<property name="clientesManejador" ref="clientesManejador" />
+		<property name="estructuraVentasManejador" ref="estructuraVentasManejador" />
+		<property name="facultadesManejador" ref="facultadesManejador"/>
+	</bean>
+	
+	
+	
+	<bean name="/Observaciones" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.consultas.ObservacionesAction" scope="request">		
+		<property name="aperturaObservacionesManejador" ref="aperturaObservacionesManejador" />
+	</bean>
+
+	<bean name="/NotasInternas" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.consultas.NotasInternasAction" scope="request">		
+		<property name="observacionesManejador" ref="observacionesManejador" />
+		<property name="solicitantePFManejador" ref="solicitantePFManejador" />
+		<property name="datosGeneralesMoralesManejador" ref="datosGeneralesMoralesManejador" />
+		<property name="creditoManejador" ref="creditoManejador" />
+	</bean>
+	
+	<bean name="/NotasPendientesAction" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.consultas.NotasPendientesAction" scope="request">		
+		<property name="observacionesManejador" ref="observacionesManejador" />
+		<property name="solicitantePFManejador" ref="solicitantePFManejador" />
+		<property name="datosGeneralesMoralesManejador" ref="datosGeneralesMoralesManejador" />
+		<property name="creditoManejador" ref="creditoManejador" />
+	</bean>
+
+	<bean name="/DatosGenerales" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.DatosGeneralesClienteFAction" scope="request">		
+		<property name="catalogosService" ref="catalogosService" />
+		<property name="estructuraVentasManejador" ref="estructuraVentasManejador" />
+		<property name="clientesManejador" ref="clientesManejador" />
+		<property name="domiciliosManejador" ref="domiciliosManejador" />
+		<property name="telefonosManejador" ref="telefonosManejador" />
+		<property name="aperturaMenuManejador" ref="aperturaMenuManejador" />
+		<property name="solicitudesManejador" ref="solicitudesManejador" />
+		<property name="solicitantePFManejador" ref="solicitantePFManejador" />
+		<property name="consultasAutorizacionesManejador" ref="consultasAutorizacionesManejador"/>
+		<property name="observacionesManejador" ref="observacionesManejador" />
+	</bean>
+	
+	<bean name="/DatosGeneralesAval" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.aval.DatosGeneralesAvalFAction" scope="request">		
+		<property name="catalogosService" ref="catalogosService" />
+		<property name="clientesManejador" ref="clientesManejador" />
+		<property name="domiciliosManejador" ref="domiciliosManejador" />
+		<property name="telefonosManejador" ref="telefonosManejador" />
+		<property name="aperturaMenuManejador" ref="aperturaMenuManejador" />
+		<property name="refPersonalesManejador" ref="refPersonalesManejador" />
+		<property name="solicitantePFManejador" ref="solicitantePFManejador" />
+		<property name="consultasAutorizacionesManejador" ref="consultasAutorizacionesManejador"/>
+	</bean>
+
+	<bean name="/Variante" class="finanmadrid.actions.apertura.cotizador.VariantesAction" scope="request">		
+		<property name="varianteManejador" ref="varianteManejador" />
+	</bean>
+
+	<bean name="/MultiCotizador" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.cotizador.MultiCotizadorAction" scope="request" >		
+		<property name="multiCotizadorManejador" ref="multiCotizadorManejador" />
+	</bean>
+	
+	<bean name="/DatosVehiculo" class="finanmadrid.actions.apertura.cotizador.DatosVehiculoAction" parent="/siafaBaseAction" scope="request">
+		<property name="vehiculosManejador" ref="vehiculosManejador"/>
+		<property name="datosVehiculoManejador" ref="aperturaDatosVehiculoManejador"/>
+		<property name="catalogosService" ref="catalogosService"/>
+		<property name="datosUnidadManejador" ref="datosUnidadManejador"/>
+		<property name="domicilioManejador" ref="domiciliosManejador"/>
+	</bean>
+	
+	<bean name="/restructurarImpreso" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.RestructurarImpresoAction" scope="request">		
+		<property name="restructurarImpresoManejador" ref="restructurarImpresoManejador" />
+	</bean>
+
+	<bean name="/mensajesPaseImpresoAction" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.MensajesPaseImpresoAction" scope="request">	
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean name="/RefPersonales" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.RefPersonalesAction" scope="request">	
+		<property name="asignacionSolicitudesManejador" ref="asignacionSolicitudesManejador" />	
+	</bean>
+	
+	<bean name="/RefPersonalesEdicion" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.RefPersonalesEdicionAction" scope="request">		
+	</bean>
+	
+	<bean name="/RegimenMoralesAction" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pmorales.RegimenMoralesAction" scope="request">		
+	</bean>
+	
+	<bean name="/SeguroVidaEdicionAction" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.SeguroVidaEdicionAction" scope="request">		
+	</bean>
+	
+	<bean name="/ComprobantesDomicilioAction" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.consultas.ComprobantesDomicilioAction" scope="request">
+	   		<property name="filterService" ref="filterService"/>
+	</bean>
+
+	<bean name="/MenuAccionistas" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.consultas.MenuAccionistasAction" scope="request">
+	</bean>
+	
+	<bean name="/InfLaboral" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.InfLaboralTitularAction" scope="request">
+		<property name="asignacionSolicitudesManejador" ref="asignacionSolicitudesManejador" />
+		<property name="observacionesManejador" ref="observacionesManejador" />
+		<property name="consultasAutorizacionesManejador" ref="consultasAutorizacionesManejador"/>
+	</bean>
+	
+	<bean name="/InfLaboralAval" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.aval.InfLaboralAvalAction" scope="request">
+	</bean>
+
+	<bean name="/InfEconomica" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.InfEconomicaAction" scope="request">
+		<property name="asignacionSolicitudesManejador" ref="asignacionSolicitudesManejador" />
+		<property name="consultasAutorizacionesManejador" ref="consultasAutorizacionesManejador"/>
+	</bean>
+
+	<bean name="/InfEconomicaAval" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pfisicas.aval.InfEconomicaAvalAction" scope="request">
+	</bean>
+
+	<bean name="/InfEconomicaM" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pmorales.InfEconomicaMAction" scope="request">
+		<property name="asignacionSolicitudesManejador" ref="asignacionSolicitudesManejador" />
+	</bean>
+
+	<bean name="/RefComerciales" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.pmorales.RefComercialesAction" scope="request">
+		<property name="asignacionSolicitudesManejador" ref="asignacionSolicitudesManejador" />
+	</bean>
+
+	<bean name="/MenuAvales" parent="/siafaBaseAction" class="finanmadrid.actions.apertura.consultas.MenuAvalesAction" scope="request">
+		<property name="asignacionSolicitudesManejador" ref="asignacionSolicitudesManejador" />
+	</bean>
+
+	<bean name="/FormatoUnicoMoralesGenericoPDF" parent="/siafaAction" class="finanmadrid.pdf.generico.FormatoUnicoMoralesGenericoPDF" scope="request">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+	</bean>
+	
+	<bean name="/FormatoUnicoPepGenericoPDF" parent="/siafaAction" class="finanmadrid.pdf.generico.FormatoUnicoPepGenericoPDF" scope="request">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+	</bean>
+	
+	<bean name="/SolicitudOperacionGenericoPDF" parent="/siafaAction" class="finanmadrid.pdf.generico.SolicitudOperacionGenericoPDF" scope="request">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />
+		<property name="catManejador" ref="catsManejador" />				
+	</bean>
+	
+	<bean name="/SolicitudFisicaGenericoPDF" parent="/SolicitudOperacionGenericoPDF" class="finanmadrid.pdf.generico.SolicitudFisicaGenericoPDF" scope="request">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />		
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	
+	<bean name="/SolicitudMoralGenericoPDF" parent="/SolicitudOperacionGenericoPDF" class="finanmadrid.pdf.generico.SolicitudMoralGenericoPDF" scope="request">
+	   <property name="activacionRecaManejador" ref="activacionRecaService" />
+	</bean>
+	
+	
+	
+</beans>

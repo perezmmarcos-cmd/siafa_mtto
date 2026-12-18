@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+			http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+           	http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+	
+	<!-- OBJETOS CAPA WEB (ACTIONS) -->	
+	
+	<bean name="/EmisionCartaPDF" parent="/siafaAction" class="finanmadrid.pdf.documentos.EmisionCartaPDF">
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>	
+		<property name="amortizacionManejador" ref="amortizacionManejador" />
+	</bean>
+	<bean name="/ConsentimientoPDF" parent="/siafaAction" class="finanmadrid.pdf.documentos.ConsentimientoPDF">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+	</bean>
+	<bean name="/ConvenioSubprimePDF" parent="/siafaAction" class="finanmadrid.pdf.documentos.ConvenioSubprimePDF">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+	</bean>
+	<!-- 
+	<bean name="/ContratoPDF"  class="finanmadrid.pdf.documentos.ContratoPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+			<property name="catManejador" ref="catsManejador" />
+	</bean>
+	 -->
+	<bean name="/AmortizacionPDF" parent="/siafaBaseAction" class="finanmadrid.pdf.documentos.AmortizacionPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />
+		<property name="activacionRecaManejador" ref="activacionRecaService" />	
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>	
+		<property name="amortizacionManejador" ref="amortizacionManejador" />		
+	</bean>	
+	<bean name="/PagarePDF"  parent="/siafaAction" class="finanmadrid.pdf.pagare.PagarePDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />
+		<property name="activacionRecaManejador" ref="activacionRecaService" />		
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>	
+		<property name="amortizacionManejador" ref="amortizacionManejador" />		
+	</bean>
+	<bean name="/PolizaPDF"  class="finanmadrid.pdf.documentos.PolizaPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+	</bean>
+	<bean name="/SeguroVidaPDF"  class="finanmadrid.pdf.documentos.SeguroVidaPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+	</bean>
+	<bean name="/PayPDF"  class="finanmadrid.pdf.documentos.PayPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+	</bean>
+	<bean name="/JustificantePagoPDF"  class="finanmadrid.pdf.documentos.JustificantePagoPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+	</bean>
+	<bean name="/DomiciliaPDF"  class="finanmadrid.pdf.documentos.DomiciliaPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+	</bean>
+	<bean name="/AvisoPrivacidadPDF" parent="/siafaAction" class="finanmadrid.pdf.documentos.AvisoPrivacidadPDF">
+	</bean>
+	<!-- 
+	<bean name="/ContratoSegRepPDF"  class="finanmadrid.pdf.documentos.ContratoSegRepPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+	</bean>
+	 -->
+	<bean name="/solicitudFactura"  class="finanmadrid.actions.activacion.SolicitudFacturaAction" parent="/siafaAction">	
+		<property name="domiciliosManejador" ref="domiciliosManejador" />
+		<property name="telefonosManejador" ref="telefonosManejador" />
+	</bean>
+	<bean name="/AmortizaVigentePDF"  class="finanmadrid.pdf.documentos.AmortizaVigentePDF" />
+	<bean name="/ContratoCIBancoPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.ContratoCIBancoMoralesPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		<property name="catManejador" ref="catsManejador" />
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>	
+		<property name="amortizacionManejador" ref="amortizacionManejador" />
+	</bean>
+	<bean name="/ContratoCIBancoFisicasPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.ContratoCIBancoFisicasPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		<property name="catManejador" ref="catsManejador" />
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>	
+		<property name="amortizacionManejador" ref="amortizacionManejador" />
+	</bean>
+	<bean name="/ContratoCIBancoFisicasSubPrimePDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.ContratoCIBancoFisicasSubPrimePDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		<property name="catManejador" ref="catsManejador" />
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>	
+		<property name="amortizacionManejador" ref="amortizacionManejador" />
+	</bean>
+	<bean name="/ContratoCIBancoMoralesSubPrimePDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.ContratoCIBancoMoralesSubPrimePDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		<property name="catManejador" ref="catsManejador" />
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>	
+		<property name="amortizacionManejador" ref="amortizacionManejador" />
+	</bean>
+	<bean name="/AnexoBuroCreditoPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.AnexoBuroCreditoPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+	</bean>
+	<bean name="/FacturaDocumentoPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.FacturaDocumentoPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+	</bean>
+	<bean name="/ConvenioReestructuraPDF"  parent="/siafaAction" class="finanmadrid.pdf.ConvenioReestructuraPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>
+	</bean>
+	<bean name="/PagareReestructuraPDF"  parent="/siafaAction" class="finanmadrid.pdf.PagareReestructuraPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>
+	</bean>
+	<bean name="/AnexoComisionesPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.AnexoComisionesPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+	</bean>
+	<bean name="/SolicitudEntregaDocumentoPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.SolicitudEntregaDocumentoPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+	</bean>	
+	<bean name="/SolicitudDisposicionRecursosPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.SolicitudDisposicionRecursosPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />				
+	</bean>
+	<bean name="/EstudioCreditoPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.EstudioCreditoPDF">
+		<property name="scoringManejador" ref="scoringManejador"/>
+		<property name="nvoScoringManejador" ref="nvoScoringManejador"/>
+		<property name="calificarManejador" ref="calificarManejador"/>
+	</bean>
+	<bean name="/BuroPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.BuroPDF">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />	
+	</bean>
+	<bean name="/BuroMoralPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.BuroMoralPDF">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />	
+	</bean>
+	<bean name="/ActaTraspasoJuridicoPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.ActaTraspasoJuridicoPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />	
+		<property name="segCobraManejador" ref="segCobraManejador" />			
+	</bean>
+	<bean name="/LeyOrganizacionesActividadesPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.LeyOrganizacionesActividadesPDF">
+		<property name="activacionRecaManejador" ref="activacionRecaService" />				
+	</bean>
+	<bean name="/CartaOperaSinIvaPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.CartaOperaSinIvaPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>
+	<bean name="/ContratoLocalizadorPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.ContratoLocalizadorPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>
+	<bean name="/GarantiaEsteticaPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.GarantiaEsteticaPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>
+	<bean name="/GarantiaEsteticaDakotaPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.GarantiaEsteticaDakotaPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>
+	<bean name="/GarantiaEsteticaUsadosPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.GarantiaEsteticaUsadosPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>	
+	<bean name="/BeneficiaPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.BeneficiaPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>
+	<bean name="/KeyCertificadoPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.KeyCertificadoPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>
+	<bean name="/LlantasRinesCertificadoPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.LlantasRinesCertificadoPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>
+	<bean name="/PlusKeyConLlantaRinPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.PlusKeyConLlantaRinPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>
+	<bean name="/PerdidaTotalPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.PerdidaTotalPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>
+	
+	<bean name="/CeroDedicibleCertificadoPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.CeroDedicibleCertificadoPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>
+	<bean name="/CeroDedicibleCertificadoSemiPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.CeroDedicibleCertificadoSemiPDF">
+		<property name="activaManejador" ref="activacionCenterManejador" />		
+	</bean>
+	<bean name="/DatosContratantePDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.DatosContratantePDF">
+	</bean>
+	<bean name="/WelcomePDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.WelcomePDF">
+	</bean>
+	<bean name="/SeguroVidaMurguiaPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.SeguroVidaMurguiaPDF">
+	</bean>
+	<bean name="/SeguroVidaMurguiaAsertaPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.SeguroVidaMurguiaAsertaPDF">
+	</bean>
+	<bean name="/SeguroVidaMurguiaSuraPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.SeguroVidaMurguiaSuraPDF">
+	</bean>
+	<bean name="/SeguroVidaMurguiaZurichPDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.SeguroVidaMurguiaZurichPDF">
+	</bean>
+	<bean name="/SeguroVidaMurguiaMetLifePDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.SeguroVidaMurguiaMetLifePDF">
+	</bean>
+	<bean name="/GarantiaEsteticaCornerStonePDF"  parent="/siafaAction" class="finanmadrid.pdf.documentos.GarantiaEsteticaCornerStonePDF">
+	  <property name="activaManejador" ref="activacionCenterManejador" /> 
+	  <property name="filterService" ref="filterService" />
+	</bean>   
+	
+	
+		<bean name="/AmortizacionGenericoPDF" parent="/siafaBaseAction" class="finanmadrid.pdf.generico.AmortizacionGenericoPDF">
+			<property name="activaManejador" ref="activacionCenterManejador" />
+			<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		</bean>	
+		
+		<bean name="/ProveedorRecursosGenericoPDF" parent="/siafaAction" class="finanmadrid.pdf.generico.ProveedorRecursosGenericoPDF" scope="request">
+			<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		</bean>
+		
+		<bean name="/AnexoBuroCreditoGenericoPDF"  parent="/siafaAction" class="finanmadrid.pdf.generico.AnexoBuroCreditoGenericoPDF">
+			<property name="activaManejador" ref="activacionCenterManejador" />		
+			<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		</bean>
+		
+		<bean name="/AnexoComisionesGenericoPDF"  parent="/siafaAction" class="finanmadrid.pdf.generico.AnexoComisionesGenericoPDF">
+			<property name="activaManejador" ref="activacionCenterManejador" />		
+			<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		</bean>
+		
+		<bean name="/AvisoPrivacidadGenericoPDF" parent="/siafaAction" class="finanmadrid.pdf.generico.AvisoPrivacidadGenericoPDF">
+		</bean>
+		
+		<bean name="/ConsentimientoGenericoPDF" parent="/siafaAction" class="finanmadrid.pdf.generico.ConsentimientoGenericoPDF">
+			<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		</bean>
+	
+		<bean name="/ContratoCIBancoFisicasGenericoPDF"  parent="/siafaAction" class="finanmadrid.pdf.generico.ContratoCIBancoFisicasGenericoPDF">
+			<property name="activaManejador" ref="activacionCenterManejador" />				
+			<property name="activacionRecaManejador" ref="activacionRecaService" />				
+			<property name="catManejador" ref="catsManejador" />
+		</bean>
+		
+		<bean name="/ContratoCIBancoFisicasSubPrimeGenericoPDF"  parent="/siafaAction" class="finanmadrid.pdf.generico.ContratoCIBancoFisicasSubPrimeGenericoPDF">
+			<property name="activaManejador" ref="activacionCenterManejador" />				
+			<property name="activacionRecaManejador" ref="activacionRecaService" />				
+			<property name="catManejador" ref="catsManejador" />
+		</bean>
+		
+		<bean name="/ContratoCIBancoMoralesGenericoPDF"  parent="/siafaAction" class="finanmadrid.pdf.generico.ContratoCIBancoMoralesGenericoPDF">
+			<property name="activaManejador" ref="activacionCenterManejador" />				
+			<property name="activacionRecaManejador" ref="activacionRecaService" />				
+			<property name="catManejador" ref="catsManejador" />
+		</bean>
+				
+		<bean name="/ContratoCIBancoMoralesSubPrimeGenericoPDF"  parent="/siafaAction" class="finanmadrid.pdf.generico.ContratoCIBancoMoralesSubPrimeGenericoPDF">
+			<property name="activaManejador" ref="activacionCenterManejador" />				
+			<property name="activacionRecaManejador" ref="activacionRecaService" />				
+			<property name="catManejador" ref="catsManejador" />
+		</bean>
+		
+		<bean name="/FacturaDocumentoGenericoPDF"  parent="/siafaAction" class="finanmadrid.pdf.generico.FacturaDocumentoGenericoPDF">
+			<property name="activaManejador" ref="activacionCenterManejador" />		
+			<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		</bean>
+				
+		<bean name="/WelcomeGenericoPDF"  parent="/siafaAction" class="finanmadrid.pdf.generico.WelcomeGenericoPDF">
+		</bean>
+		
+		<bean name="/PagareGenericoPDF"  parent="/siafaAction" class="finanmadrid.pdf.generico.PagareGenericoPDF">
+			<property name="activaManejador" ref="activacionCenterManejador" />
+			<property name="activacionRecaManejador" ref="activacionRecaService" />				
+		</bean>
+		<bean name="/AsistenciaFunerariaPDF" parent="/siafaBaseAction" class="finanmadrid.pdf.documentos.AsistenciaFunerariaPDF">
+			<property name="activaManejador" ref="activacionCenterManejador" />
+		</bean> 
+		
+</beans>

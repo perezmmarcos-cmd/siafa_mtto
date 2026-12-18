@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.reportesCIBanco.SqlBajaware_113_EFComercial" mutable="false">
+       
+       
+		<id name="idCli" type="java.lang.String">
+			<column name="IdCli" length="50"/>
+		</id>
+		
+		<property name="fchEEFF" type="java.lang.String">
+			<column name="FchEEFF" length="50"/>
+		</property>
+		
+		<property name="tipoEEFF" type="java.lang.String">
+			<column name="TipoEEFF" length="50"/>
+		</property>
+		
+		<property name="denEEFF" type="java.lang.String">
+			<column name="DenEEFF" length="50"/>
+		</property>
+		
+		<property name="monEEFF" type="java.lang.String">
+			<column name="MonEEFF" length="50"/>
+		</property>
+		
+		<property name="ingresos" type="java.lang.String">
+			<column name="Ingresos" length="50"/>
+		</property>
+		
+		<property name="utilidadOpe" type="java.lang.String">
+			<column name="UtilidadOpe" length="50"/>
+		</property>
+		
+		<property name="depryAmor" type="java.lang.String">
+			<column name="DepryAmor" length="50"/>
+		</property>
+		
+		<property name="gstFin" type="java.lang.String">
+			<column name="GstFin" length="50"/>
+		</property>
+		
+		<property name="utilidadNet" type="java.lang.String">
+			<column name="UtilidadNet" length="50"/>
+		</property>
+		
+		<property name="activoTot" type="java.lang.String">
+			<column name="ActivoTot" length="50"/>
+		</property>
+		
+		<property name="activoCir" type="java.lang.String">
+			<column name="ActivoCir" length="50"/>
+		</property>
+		
+		<property name="pasivoCir" type="java.lang.String">
+			<column name="PasivoCir" length="50"/>
+		</property>
+       
+    </class>
+</hibernate-mapping>

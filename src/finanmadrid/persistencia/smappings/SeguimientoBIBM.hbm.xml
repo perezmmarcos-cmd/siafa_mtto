@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportesCIBanco.SeguimientoBIBM">
+		
+		<id name="folioCredito" type="java.lang.String">
+			<column name="C2_NUM_CONTRATO" precision="6" scale="0" />
+		</id>
+		<property  name="idProducto" type="java.lang.String">
+            <column name="C1_ID_PRODUCTO" precision="6" scale="0" />
+        </property>
+		<property name="folioCliente" type="java.lang.String">
+			<column name="C3_NUM_CLIENTE" precision="6" scale="0" />
+		</property>
+		<property name="etapas" type="java.lang.String">
+			<column name="C4_ETAPAS" precision="6" scale="0" />
+		</property>
+		<property name="reestructura" type="java.lang.String">
+			<column name="C5_REESTRUCTURA" precision="6" scale="0" />
+		</property>
+		<property name="fechaInicioCredito" type="java.lang.String">
+			<column name="C6_FECHA_ORIGEN" precision="6" scale="0" />
+		</property>
+		<property name="fechaRegistro" type="java.lang.String">
+			<column name="C7_FECHA_REG" precision="6" scale="0" />
+		</property>
+		<property name="fechaTVencimiento" type="java.lang.String">
+			<column name="C8_FECHA_VTO" precision="6" scale="0" />
+		</property>
+		<property name="fechaVencimientoRees" type="java.lang.String">
+			<column name="C9_FECHA_VTO_REEST" precision="6" scale="0" />
+		</property>
+		<property name="edoCuentaPapel" type="java.lang.String">
+			<column name="C10_EDO_CUENTA_PAPEL" precision="6" scale="0" />
+		</property>
+		<property name="escalaPeriodos" type="java.lang.String">
+			<column name="C11_PERIODOS" precision="6" scale="0" />
+		</property>
+		<property name="plazoTotal" type="java.lang.String">
+			<column name="C12_PLAZO_TOTAL" precision="6" scale="0" />
+		</property>
+		<property name="plazoRemanente" type="java.lang.String">
+			<column name="C13_PLAZO_REMANENTE" precision="6" scale="0" />
+		</property>
+		<property name="importeOriginalCredito" type="java.lang.String">
+			<column name="C14_IMPORTE_CREDITO" precision="6" scale="0" />
+		</property>
+		<property name="valorOriginalBien" type="java.lang.String">
+			<column name="C15_VB" precision="6" scale="0" />
+		</property>
+		<property name="tasaInteres" type="java.lang.String">
+			<column name="C16_TASA_INTERES" precision="6" scale="0" />
+		</property>
+		<property name="mecanismoPago" type="java.lang.String">
+			<column name="C17_MECANISMO_PAGO" precision="6" scale="0" />
+		</property>
+		<property name="medioAdqCredito" type="java.lang.String">
+			<column name="C18_MEDIO_ADQ_CREDITO" precision="6" scale="0" />
+		</property>
+		<property name="fechaCorte" type="java.lang.String">
+			<column name="C19_FECHA_CORTE" precision="6" scale="0" />
+		</property>
+		<property name="saldoCredito" type="java.lang.String">
+			<column name="C20_SALDO_CREDITO" precision="6" scale="0" />
+		</property>
+		<property name="montoExigible" type="java.lang.String">
+			<column name="C21_MONTO_EXIGIBLE" precision="6" scale="0" />
+		</property>
+		<property name="montoExigibleCapital" type="java.lang.String">
+			<column name="C22_MONTO_EXIGIBLE_CAPITAL" precision="6" scale="0" />
+		</property>
+		<property name="montoExigibleInteres" type="java.lang.String">
+			<column name="C23_MONTO_EXIGIBLE_INTERESES" precision="6" scale="0" />
+		</property>
+		<property name="montoExigibleComisiones" type="java.lang.String">
+			<column name="C24_MONTO_EXIGIBLE_COMISIONES" precision="6" scale="0" />
+		</property>
+		<property name="montoExigibleComisionesSf" type="java.lang.String">
+			<column name="C25_MONTO_EXIGIBLE_COMISIONESF" precision="6" scale="0" />
+		</property>
+		<property name="montoExigibleIva" type="java.lang.String">
+			<column name="C26_MONTO_EXIGIBLE_IVA" precision="6" scale="0" />
+		</property>
+		<property name="pagoRealizado" type="java.lang.String">
+			<column name="C27_PAGO_REALIZADO" precision="6" scale="0" />
+		</property>
+		<property name="pagoRealizadoCapital" type="java.lang.String">
+			<column name="C28_PAGO_REALIZADO_CAPITAL" precision="6" scale="0" />
+		</property>
+		<property name="pagoRealizadoInteres" type="java.lang.String">
+			<column name="C29_PAGO_REALIZADO_INTERESES" precision="6" scale="0" />
+		</property>
+		<property name="pagoRealizadoComisiones" type="java.lang.String">
+			<column name="C30_PAGO_REALIZADO_COMISIONES" precision="6" scale="0" />
+		</property>
+		<property name="pagoRealizadoComisionesSf" type="java.lang.String">
+			<column name="C31_PAGO_REALIZADO_COMISIONESF" precision="6" scale="0" />
+		</property>
+		<property name="pagoRealizadoIva" type="java.lang.String">
+			<column name="C32_PAGO_REALIZADO_IVA" precision="6" scale="0" />
+		</property>
+		<property name="qcbd" type="java.lang.String">
+			<column name="C33_QCBD" precision="6" scale="0" />
+		</property>
+		<property name="relAcreditado" type="java.lang.String">
+			<column name="C34_REL_ACREDITADO" precision="6" scale="0" />
+		</property>
+		<property name="indicadorGarantias" type="java.lang.String">
+			<column name="C35_INDICADOR_GARANTIAS" precision="6" scale="0" />
+		</property>
+		<property name="numeroGarantias" type="java.lang.String">
+			<column name="C36_NUMERO_GARANTIAS" precision="6" scale="0" />
+		</property>
+		<property name="promedioPorcentajePR" type="java.lang.String">
+			<column name="C37_PROMEDIO_PORCENTAJE_PAGO" precision="6" scale="0" />
+		</property>
+		<property name="diasAtraso" type="java.lang.String">
+			<column name="C_38_DIAS_ATRASO" precision="6" scale="0" />
+		</property>
+		<property name="numeroAtrasos" type="java.lang.String">
+			<column name="C39_ATR" precision="6" scale="0" />
+		</property> 
+		<property name="mesesTransAtrasos" type="java.lang.String">
+			<column name="C40_MESES_TRANS_ATRASO" precision="6" scale="0" />
+		</property>
+		<property name="indConsBuro" type="java.lang.String">
+			<column name="C41_IND_CONS_BURO" precision="6" scale="0" />
+		</property>
+		<property name="numeroMesesSics" type="java.lang.String">
+			<column name="C42_NUM_MESES_SIC" precision="6" scale="0" />
+		</property>
+		<property name="segmentoRiesgo" type="java.lang.String">
+			<column name="C43_SEGMENTO_RIESGO" precision="6" scale="0" />
+		</property>
+		<property name="montoPagarReportado" type="java.lang.String">
+			<column name="C44_MONTO_PAGAR_REPORTADO" precision="6" scale="0" />
+		</property>
+		<property name="cociente" type="java.lang.String">
+			<column name="C45_COCIENTE" precision="6" scale="0" />
+		</property>
+		<property name="antiguedadACreditado" type="java.lang.String">
+			<column name="C46_ANTIGUEDAD_ACREDITADO" precision="6" scale="0" />
+		</property>
+		<property name="ingresoMensualAcreditado" type="java.lang.String">
+			<column name="C47_INGRESO_MENSUAL_ACRED" precision="6" scale="0" />
+		</property>
+		<property name="metCalcReservas" type="java.lang.String">
+			<column name="C48_MET_CALC_RESERVAS" precision="6" scale="0" />
+		</property>
+		<property name="factorAiGen" type="java.lang.String">
+			<column name="C49_FACTOR_AJ_GEN" precision="6" scale="0" />
+		</property>
+		<property name="cambioEtapa" type="java.lang.String">
+			<column name="C50_CAMBIO_ETAPA" precision="6" scale="0" />
+		</property>
+		<property name="tasaAnual" type="java.lang.String">
+			<column name="C51_TASA_ANUAL" precision="6" scale="0" />
+		</property>
+		<property name="pi" type="java.lang.String">
+			<column name="C52_PI" precision="6" scale="0" />
+		</property>
+		<property name="sp" type="java.lang.String">
+			<column name="C53_SP" precision="6" scale="0" />
+		</property>
+		<property name="expIncumplimientoTotal" type="java.lang.String">
+			<column name="C54_EXP_INCUMPLIMIENTO_TOTAL" precision="6" scale="0" />
+		</property>
+		<property name="reservasHorz12Meses" type="java.lang.String">
+			<column name="C55_RESERVAS_HORZ_12MESES" precision="6" scale="0" />
+		</property>
+		<property name="reservasVidaCompleta" type="java.lang.String">
+			<column name="C56_RESERVAS_VIDA_COMPLETA" precision="6" scale="0" />
+		</property>
+		<property name="montoReserva" type="java.lang.String">
+			<column name="C57_MONTO_RESERVA" precision="6" scale="0" />
+		</property>
+		<property name="etapaDeterioroInterna" type="java.lang.String">
+			<column name="C58_ETAPA_DETERIORO_INTERNA" precision="6" scale="0" />
+		</property>
+		<property name="tasaDeterioroInterna" type="java.lang.String">
+			<column name="C59_TASA_DTO_INTERNA" precision="6" scale="0" />
+		</property>
+		<property name="tasaInteresesInterna" type="java.lang.String">
+			<column name="C60_TASA_INTERES_INTERNA" precision="6" scale="0" />
+		</property>
+		<property name="tasaPrepagoInterna" type="java.lang.String">
+			<column name="C61_TASA_PREPAGO_INTERNA" precision="6" scale="0" />
+		</property>
+		<property name="piInterna" type="java.lang.String">
+			<column name="C62_PI_INTERNA" precision="6" scale="0" />
+		</property>
+		<property name="spInterna" type="java.lang.String">
+			<column name="C63_SP_INTERNA" precision="6" scale="0" />
+		</property>
+		<property name="eiInterna" type="java.lang.String">
+			<column name="C64_EI_INTERNA" precision="6" scale="0" />
+		</property>
+		<property name="reservas12MesesInterna" type="java.lang.String">
+			<column name="C65_RESERVAS_12MESES_INTERNA" precision="6" scale="0" />
+		</property>
+		<property name="reservasVidaCompletaInterna" type="java.lang.String">
+			<column name="C66_RESERVAS_VIDA_COMPLETA_INTERNA" precision="6" scale="0" />
+		</property>
+		<property name="reservasTotalesInterna" type="java.lang.String">
+			<column name="C67_RESERVAS_TOTALES_INTERNA" precision="6" scale="0" />
+		</property>
+		<property name="piInternaCapital" type="java.lang.String">
+			<column name="C68_PI_INTERNA_CAPITAL" precision="6" scale="0" />
+		</property>
+		<property name="spInternaCapital" type="java.lang.String">
+			<column name="C69_SP_INTERNA_CAPITAL" precision="6" scale="0" />
+		</property>
+		<property name="eiInternaCapital" type="java.lang.String">
+			<column name="C70_EI_INTERNA_CAPITAL" precision="6" scale="0" />
+		</property>
+		<property name="requerimientoCapitalInterno" type="java.lang.String">
+			<column name="C71_REQUERIMIENTO_CAPITAL_INTERNO" precision="6" scale="0" />
+		</property>
+		<property name="reservasAdicionales" type="java.lang.String">
+			<column name="C72_RESERVAS_ADICIONALES" precision="6" scale="0" />
+		</property>
+		<property name="aforo" type="java.lang.String">
+			<column name="C73_AFORO" precision="6" scale="0" />
+		</property>
+		<property name="enganche" type="java.lang.String">
+			<column name="C74_ENGANCHE" precision="6" scale="0" />
+		</property>
+		<property name="valorTotalBien" type="java.lang.String">
+			<column name="C75_VALOR_TOTAL_BIEN" precision="6" scale="0" />
+		</property>
+		<property name="catCalculado" type="java.lang.String">
+			<column name="C76_CAT_CALCULADO" precision="6" scale="0" />
+		</property>
+		<property name="montoExigibleSsyc" type="java.lang.String">
+			<column name="C77_MONTO_EXIGIBLE_SSYC" precision="6" scale="0" />
+		</property>
+		<property name="catalogoCalculoCat" type="java.lang.String">
+			<column name="C78_CATALOGO_CALCULO_CAT" precision="6" scale="0" />
+		</property>
+		<property name="primaSeguroObligatorio" type="java.lang.String">
+			<column name="C79_PRIMA_SEG_OBLIGATORIO" precision="6" scale="0" />
+		</property>
+		<property name="primaSeguroDanios" type="java.lang.String">
+			<column name="C80_PRIMA_SEG_DANIO" precision="6" scale="0" />
+		</property> 
+	</class>
+</hibernate-mapping>

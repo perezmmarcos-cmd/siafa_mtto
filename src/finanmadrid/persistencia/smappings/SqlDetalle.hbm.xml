@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.SqlDetalle">
+        <id name="idOper" type="java.lang.Long">
+            <column name="ID_OPER" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+        <property name="amortizado" type="java.lang.Double">
+            <column name="Amortizado" precision="14" />
+        </property>
+		<property name="insoluto" type="java.lang.Double">
+            <column name="Insoluto" precision="14" />
+        </property>
+		<property name="vencido" type="java.lang.Double">
+            <column name="vencido" precision="14" />
+        </property>
+    </class>
+</hibernate-mapping>

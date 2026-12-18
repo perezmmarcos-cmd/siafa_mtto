@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SqlRptMultivaVencidos" mutable="false">
+       
+		<id name="contrato" type="java.lang.Long">
+			<column name="contrato" precision="12" scale="0" />
+		</id>
+		
+		<property name="fechaVencimientoRia" type="java.util.Date">
+			<column name="fecha_vencimiento_ria" length="7" />
+		</property>		
+		
+		<property name="recibosImpagados" type="java.lang.Long">
+			<column name="recibos_impagados" precision="12" scale="0" />
+		</property>
+		
+		<property name="mesesAtraso" type="java.lang.Long">
+			<column name="meses_atraso" precision="12" scale="0" />
+		</property>		
+
+		<property name="capitalT12" type="java.lang.Double">
+			<column name="capital_T12" precision="14" scale="2" />
+		</property>
+		<property name="interesT12" type="java.lang.Double">
+			<column name="interes_T12" precision="14" scale="2" />
+		</property>
+		<property name="ivaT12" type="java.lang.Double">
+			<column name="iva_T12" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT11" type="java.lang.Double">
+			<column name="capital_T11" precision="14" scale="2" />
+		</property>
+		<property name="interesT11" type="java.lang.Double">
+			<column name="interes_T11" precision="14" scale="2" />
+		</property>
+		<property name="ivaT11" type="java.lang.Double">
+			<column name="iva_T11" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT10" type="java.lang.Double">
+			<column name="capital_T10" precision="14" scale="2" />
+		</property>
+		<property name="interesT10" type="java.lang.Double">
+			<column name="interes_T10" precision="14" scale="2" />
+		</property>
+		<property name="ivaT10" type="java.lang.Double">
+			<column name="iva_T10" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT9" type="java.lang.Double">
+			<column name="capital_T9" precision="14" scale="2" />
+		</property>
+		<property name="interesT9" type="java.lang.Double">
+			<column name="interes_T9" precision="14" scale="2" />
+		</property>
+		<property name="ivaT9" type="java.lang.Double">
+			<column name="iva_T9" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT8" type="java.lang.Double">
+			<column name="capital_T8" precision="14" scale="2" />
+		</property>
+		<property name="interesT8" type="java.lang.Double">
+			<column name="interes_T8" precision="14" scale="2" />
+		</property>
+		<property name="ivaT8" type="java.lang.Double">
+			<column name="iva_T8" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT7" type="java.lang.Double">
+			<column name="capital_T7" precision="14" scale="2" />
+		</property>
+		<property name="interesT7" type="java.lang.Double">
+			<column name="interes_T7" precision="14" scale="2" />
+		</property>
+		<property name="ivaT7" type="java.lang.Double">
+			<column name="iva_T7" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT6" type="java.lang.Double">
+			<column name="capital_T6" precision="14" scale="2" />
+		</property>
+		<property name="interesT6" type="java.lang.Double">
+			<column name="interes_T6" precision="14" scale="2" />
+		</property>
+		<property name="ivaT6" type="java.lang.Double">
+			<column name="iva_T6" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT5" type="java.lang.Double">
+			<column name="capital_T5" precision="14" scale="2" />
+		</property>
+		<property name="interesT5" type="java.lang.Double">
+			<column name="interes_T5" precision="14" scale="2" />
+		</property>
+		<property name="ivaT5" type="java.lang.Double">
+			<column name="iva_T5" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT4" type="java.lang.Double">
+			<column name="capital_T4" precision="14" scale="2" />
+		</property>
+		<property name="interesT4" type="java.lang.Double">
+			<column name="interes_T4" precision="14" scale="2" />
+		</property>
+		<property name="ivaT4" type="java.lang.Double">
+			<column name="iva_T4" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT3" type="java.lang.Double">
+			<column name="capital_T3" precision="14" scale="2" />
+		</property>
+		<property name="interesT3" type="java.lang.Double">
+			<column name="interes_T3" precision="14" scale="2" />
+		</property>
+		<property name="ivaT3" type="java.lang.Double">
+			<column name="iva_T3" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT2" type="java.lang.Double">
+			<column name="capital_T2" precision="14" scale="2" />
+		</property>
+		<property name="interesT2" type="java.lang.Double">
+			<column name="interes_T2" precision="14" scale="2" />
+		</property>
+		<property name="ivaT2" type="java.lang.Double">
+			<column name="iva_T2" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT1" type="java.lang.Double">
+			<column name="capital_T1" precision="14" scale="2" />
+		</property>
+		<property name="interesT1" type="java.lang.Double">
+			<column name="interes_T1" precision="14" scale="2" />
+		</property>
+		<property name="ivaT1" type="java.lang.Double">
+			<column name="iva_T1" precision="14" scale="2" />
+		</property>
+	
+		<property name="capitalT0" type="java.lang.Double">
+			<column name="capital_T0" precision="14" scale="2" />
+		</property>
+		<property name="interesT0" type="java.lang.Double">
+			<column name="interes_T0" precision="14" scale="2" />
+		</property>
+		<property name="ivaT0" type="java.lang.Double">
+			<column name="iva_T0" precision="14" scale="2" />
+		</property>
+	
+		<property name="total" type="java.lang.Double">
+			<column name="total" precision="14" scale="2" />
+		</property>
+
+		
+	</class>
+</hibernate-mapping>

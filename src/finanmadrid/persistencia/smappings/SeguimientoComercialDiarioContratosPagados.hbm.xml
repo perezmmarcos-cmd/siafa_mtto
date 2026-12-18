@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SeguimientoComercialDiarioContratosPagados" mutable="false">
+	    <id name="solicitud" type="java.lang.Long">
+            <column name="SOLICITUD" precision="6" scale="0" />
+            <generator class="assigned" />
+        </id>
+		<property name="contrato" type="java.lang.String">
+			<column name="CONTRATO" />
+		</property>
+		<property name="titular" type="java.lang.String">
+			<column name="TITULAR" />
+		</property>
+		<property name="oficina" type="java.lang.String">
+			<column name="OFICINA" />
+		</property>
+		<property name="asesorFmm" type="java.lang.String">
+			<column name="ASESOR_FMM" />
+		</property>
+		<property name="fechaPago" type="java.lang.String" >
+			<column name="FECHA_PAGO" />
+		</property>
+		<property name="producto" type="java.lang.String" >
+			<column name="PRODUCTO" />
+		</property>
+		<property name="tasa" type="java.lang.Float" >
+			<column name="TASA" precision="14" scale="2" />
+		</property>
+		<property name="plazo" type="java.lang.Long" >
+			<column name="PLAZO" />
+		</property>
+		<property name="importeFinanciado" type="java.lang.Double">
+			<column name="IMPORTE_FINANCIADO" precision="14" scale="2" />
+		</property>
+		<property name="comisionCobrada" type="java.lang.Double">
+			<column name="COMISION_COBRADA" precision="14" scale="2" />
+		</property>
+		<property name="comisionPagada" type="java.lang.Double">
+			<column name="COMISION_PAGADA" precision="14" scale="2" />
+		</property>
+		<property name="valorFactura" type="java.lang.Double">
+			<column name="VALOR_FACTURA" precision="14" scale="2" />
+		</property>
+		<property name="enganche" type="java.lang.Double">
+			<column name="ENGANCHE" precision="14" scale="2" />
+		</property>
+		<property name="enganchePor" type="java.lang.Float" >
+			<column name="ENGANCHE_POR" precision="14" scale="2" />
+		</property>
+		<property name="marca" type="java.lang.String" >
+			<column name="MARCA" />
+		</property>
+		<property name="subTipo" type="java.lang.String" >
+			<column name="SUB_TIPO" />
+		</property>
+		<property name="autoFinan" type="java.lang.Double">
+			<column name="AUTO_FINANCIAMIENTO" precision="14" scale="2" />
+		</property>
+		<property name="accesorios" type="java.lang.Double">
+			<column name="ACCESORIOS" precision="14" scale="2" />
+		</property>
+		<property name="garantiaExtendida" type="java.lang.Double">
+			<column name="GARANTIA_EXTENDIDA" precision="14" scale="2" />
+		</property>
+		<property name="plusKey" type="java.lang.Double">
+			<column name="PLUS_KEY" precision="14" scale="2" />
+		</property>
+		<property name="ceroDeducible" type="java.lang.Double">
+			<column name="CERO_DEDUCIBLE" precision="14" scale="2" />
+		</property>
+		<property name="llantaRin" type="java.lang.Double">
+			<column name="LLANTA_RIN" precision="14" scale="2" />			
+		</property>
+		<property name="asistenciaFuneraria" type="java.lang.Double">
+			<column name="ASISTENCIA_FUNERARIA" precision="14" scale="2" />			
+		</property>
+		<property name="carCover" type="java.lang.Double">
+			<column name="CAR_COVER" precision="14" scale="2" />			
+		</property>		
+		<property name="seguroAuto" type="java.lang.Double">
+			<column name="SEGURO_AUTO" precision="14" scale="2" />
+		</property>
+		<property name="seguroVida" type="java.lang.Double">
+			<column name="SEGURO_VIDA" precision="14" scale="2" />
+		</property>
+		<property name="localizador" type="java.lang.Double">
+			<column name="LOCALIZADOR" precision="14" scale="2" />
+		</property>
+		<property name="beneficia" type="java.lang.Double">
+			<column name="BENEFICIA" precision="14" scale="2" />
+		</property>
+		<property name="garantiaEstetica" type="java.lang.Double">
+			<column name="GARANTIA_ESTETICA" precision="14" scale="2" />
+		</property>
+		<property name="comisionApertura" type="java.lang.Double">
+			<column name="COMISION_APERTURA" precision="14" scale="2" />
+		</property>
+		<property name="otrosGastos" type="java.lang.Double">
+			<column name="OTROS_GASTOS" precision="14" scale="2" />
+		</property>
+		<property name="cat" type="java.lang.String">
+			<column name="CAT" />
+		</property>
+		<property name="pr" type="java.lang.String">
+			<column name="PR" />
+		</property>
+		<property name="vendedor" type="java.lang.String">
+			<column name="vendedor" />
+		</property>
+		<property name="sucursalCi" type="java.lang.String">
+			<column name="sucursal_ci" />
+		</property>
+		<property name="regionalCi" type="java.lang.String">
+			<column name="regional_ci" />
+		</property>
+		<property name="serie" type="java.lang.String">
+			<column name="serie" />
+		</property>
+		<property name="anio" type="java.lang.String">
+			<column name="anio" />
+		</property>
+		<property name="niveladoTradicional" type="java.lang.String" >
+			<column name="NIVELADO_TRADICIONAL" />
+		</property>	
+	    <property name="modoRenovacionVida" type="java.lang.String" >
+			<column name="MODO_RENOVACION_VIDA" />
+		</property>	
+		<property name="modoRenovacionAuto" type="java.lang.String" >
+			<column name="MODO_RENOVACION_AUTO" />
+		</property>	
+		
+	</class>
+</hibernate-mapping>

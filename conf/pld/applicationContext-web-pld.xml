@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+        http://www.springframework.org/schema/tx 
+        http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+	<bean name="/PldAction" parent="/siafaAction" class="finanmadrid.actions.pld.PldAction" >
+	</bean>
+	<bean name="/ConsultaPldAction" parent="/siafaBaseAction" class="finanmadrid.actions.pld.ConsultaPldAction" >
+		<property name="pldManejador" ref="pldService" />
+		<property name="filterService" ref="filterService" />
+	</bean>
+
+	<bean name="/AutorizacionPldAction" parent="/siafaAction" class="finanmadrid.actions.pld.AutorizacionPldAction" >
+		<property name="pldManejador" ref="pldService" />
+	</bean>
+	<bean name="/reporteEfectivosAction" parent="/siafaBaseAction" class="finanmadrid.actions.pld.ReporteEfectivosAction" >
+		<property name="filterService" ref="filterService"/>
+	</bean>
+	<bean name="/FormatoUnicoMoralesAction"  parent="/siafaBaseAction" class="finanmadrid.actions.pld.FormatoUnicoMoralesAction" >
+		<property name="pldManejador" ref="pldService" />
+		<property name="catalogosManejador" ref="catalogosService"/>
+		<property name="aperturaMenuManejador" ref="aperturaMenuManejador"/>
+		<property name="filterService" ref="filterService"/>
+		<property name="domiciliosManejador" ref="domiciliosManejador" />
+	</bean>
+
+	<bean name="/PldCargaSolicitudAction"  parent="/siafaBaseAction" class="finanmadrid.actions.pld.PldCargaSolicitudAction" >
+		<property name="pldManejador" ref="pldService" />
+		<property name="catalogosManejador" ref="catalogosService"/>
+		<property name="aperturaMenuManejador" ref="aperturaMenuManejador"/>
+		<property name="filterService" ref="filterService"/>
+	</bean>
+
+
+
+	<bean name="/ProveedorRecursosPldAction"  parent="/siafaBaseAction" class="finanmadrid.actions.pld.ProveedorRecursosPldAction" >
+		<property name="pldManejador" ref="pldService" />
+		<property name="catalogosManejador" ref="catalogosService"/>
+		<property name="aperturaMenuManejador" ref="aperturaMenuManejador"/>
+		<property name="filterService" ref="filterService"/>
+		<property name="domiciliosManejador" ref="domiciliosManejador" />
+	</bean>
+
+	<bean name="/PepsPldAction"  parent="/siafaBaseAction" class="finanmadrid.actions.pld.PepsPldAction" >
+		<property name="pldManejador" ref="pldService" />
+		<property name="catalogosManejador" ref="catalogosService"/>
+		<property name="aperturaMenuManejador" ref="aperturaMenuManejador"/>
+		<property name="filterService" ref="filterService"/>
+		<property name="domiciliosManejador" ref="domiciliosManejador" />
+	</bean>
+
+	<bean name="/DictamenPldAction" parent="/siafaAction" class="finanmadrid.actions.pld.DictamenPldAction" >
+		
+	</bean>
+
+	<bean name="/ReportePld" parent="/siafaAction" class="finanmadrid.actions.pld.ReportePldAction" >
+		<property name="pldManejador" ref="pldService" />
+		<property name="catManejador" ref="catsManejador" />
+		<property name="filterService" ref="filterService" />
+		<property name="nvoScoringManejador" ref="nvoScoringManejador"/>
+		<property name="reversoDetalleCobrosManejador" ref="reversoDetalleCobrosManejador"/>
+		<property name="contabilidadManejador" ref="contabilidadManejador"/>
+		<property name="amortizacionDetalleManejador" ref="amortizacionDetalleManejador"/>
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador"/>
+		<property name="accesoriosFinanManejador" ref="accesoriosFinanManejador"/>
+		<property name="archivosManejador" ref="archivosManejador"/>
+		<property name="cat2015Manejador" ref="catsManejador" />
+		<property name="activacionesManejador" ref="activacionesManejador" />
+		<property name="tarifaManejador" ref="tarifaManejador" />
+	</bean>
+
+	<bean name="/ReporteConfidencialAction" parent="/siafaAction" class="finanmadrid.actions.pld.ReporteConfidencialAction" lazy-init="true" scope="request">	
+		<property name="reporteConfidencialManejador" ref="reporteConfidencialService" />
+		<property name="pldManejador" ref="pldService" />
+	</bean>
+	
+	<bean name="/RptAdminConfid" parent="/siafaAction" class="finanmadrid.actions.pld.RptAdminConfidAction" lazy-init="true" scope="request">
+		<property name="reporteConfidencialManejador" ref="reporteConfidencialService" />
+	</bean>
+
+	<bean name="/RptResultConfid" parent="/siafaAction" class="finanmadrid.actions.pld.RptResultConfidAction" lazy-init="true" scope="request">
+		<property name="reporteConfidencialManejador" ref="reporteConfidencialService" />
+	</bean>
+
+	<bean name="/ClientesAltoRiesgoPldAction" parent="/siafaAction" class="finanmadrid.actions.pld.ClientesAltoRiesgoPldAction" lazy-init="true" scope="request">
+		<property name="pldManejador" ref="pldService" />
+	</bean>
+	
+	<bean name="/CuentaTerceroPldAction" parent="/siafaAction" class="finanmadrid.actions.pld.CuentaTerceroPldAction" lazy-init="true" scope="request">
+		<property name="pldManejador" ref="pldService" />
+	</bean>
+
+</beans>

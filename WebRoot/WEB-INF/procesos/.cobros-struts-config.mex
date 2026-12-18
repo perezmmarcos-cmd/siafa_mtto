@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlowViewLayout Version="1.2">
+  <StrutsActivity path="/mdoProcesos/cobros/CargaCobros.do" location="50,50" dimension="341,96" />
+  <StrutsActivity path="/mdoProcesos/cobros/ConsultaCobros.do" location="350,250" dimension="357,96" />
+  <StrutsActivity path="/mdoProcesos/cobros/GeneraDomiciliado.do" location="950,350" dimension="373,96" />
+  <StrutsActivity path="/mdoProcesos/cobros/CalculaMoratorios.do" location="650,550" dimension="369,96" />
+  <StrutsActivity path="/Moratorios.do" location="1250,50" dimension="301,88" />
+  <StrutsActivity path="/procesos/cobros/PagosManuales.do" location="650,1150" dimension="355,96" />
+  <StrutsActivity path="/procesos/cobros/ReversoCobros.do" location="50,1350" dimension="324,88" />
+  <StrutsActivity path="/procesos/pagos/PagoProveedores.do" location="950,1350" dimension="360,96" />
+  <StrutsActivity path="/mdoProcesos/cobros/CalculaLiquidacion.do" location="50,1550" dimension="373,96" />
+  <StrutsActivity path="/mdoProcesos/cobros/ConsultaCobrosAplicados.do" location="50,1950" dimension="409,96" />
+  <StrutsActivity path="/mdoProcesos/cobros/ConteoCobrosPorAplicar.do" location="1250,550" dimension="367,88" />
+  <StrutsActivity path="/ReversosDetalleAmortizacion.do" location="1250,1850" dimension="331,96" />
+  <StrutsActivity path="/mdoProcesos/cobros/CargaCobros.jsp" location="50,350" dimension="240,51" />
+  <StrutsActivity path="/mdoProcesos/cobros/ConsultaCobros.jsp" location="650,750" dimension="256,51" />
+  <StrutsActivity path="/mdoProcesos/cobros/GeneraDomiciliado.jsp" location="50,850" dimension="272,51" />
+  <StrutsActivity path="/mdoProcesos/cobros/CalculaMoratorios.jsp" location="650,950" dimension="268,51" />
+  <StrutsActivity path="/mdoProcesos/cobros/Moratorios.jsp" location="1250,250" dimension="205,49" />
+  <StrutsActivity path="/mdoProcesos/cobros/PagosManuales.jsp" location="50,1150" dimension="254,51" />
+  <StrutsActivity path="/mdoProcesos/cobros/ReversoCobros.jsp" location="650,1450" dimension="228,49" />
+  <StrutsActivity path="/mdoProcesos/pagos/PagoProveedores.jsp" location="950,1650" dimension="259,51" />
+  <StrutsActivity path="/mdoProcesos/cobros/CalculaLiquidacion.jsp" location="50,1750" dimension="272,51" />
+  <StrutsActivity path="/mdoProcesos/cobros/ConsultaCobrosAplicados.jsp" location="650,1850" dimension="308,51" />
+  <StrutsActivity path="/mdoProcesos/cobros/conteoCobrosPorAplicar.jsp" location="1250,1050" dimension="301,51" />
+  <StrutsActivity path="reverso.amortiza" location="1250,2250" dimension="117,51" />
+  <StrutsActivity path="reamortizacion.amortiza" location="50,2350" dimension="158,51" />
+  <StrutsActivity path="/mdoProcesos/CargaCobros.jsp" location="950,150" dimension="199,51" />
+  <StrutsActivity path="/mdoProcesos/ConsultaCobros.jsp" location="50,650" dimension="215,51" />
+  <StrutsActivity path="/mdoProcesos/GeneraDomiciliado.jsp" location="350,650" dimension="231,51" />
+  <StrutsActivity path="/cobros/CargaCobros.jsp" location="357,488" dimension="163,51" />
+  <StrutsActivity path="/cobros/ConsultaCobros.jsp" location="44,488" dimension="179,51" />
+  <StrutsActivity path="/cobros/GeneraDomiciliado.jsp" location="44,196" dimension="195,51" />
+  <StrutsActivity path="/mdoProcesos/cobros/ConteoCobrosPorAplicar.jsp" location="1250,750" dimension="271,49" />
+  <StrutsActivity path="/mdoProcesos/cobros/consultaCobrosAplicados.jsp" location="1250,850" dimension="273,49" />
+  <StrutsActivity path="/mdoProcesos/cobros/onsultaCobrosAplicados.jsp" location="1250,950" dimension="268,49" />
+  <StrutsTransition id="/ReamortizacionDetalle.do,EXITO,reamortizacion.amortiza,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,2098" />
+      <AbsolutePoint location="129,2098" />
+      <AbsolutePoint location="129,2350" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/PagosManuales.jsp,null,/procesos/cobros/PagosManuales.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="177,1150" />
+      <AbsolutePoint location="177,1116" />
+      <AbsolutePoint location="827,1116" />
+      <AbsolutePoint location="827,1150" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/ConteoCobrosPorAplicar.do,EXITO,/mdoProcesos/cobros/conteoCobrosPorAplicar.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1538,638" />
+      <AbsolutePoint location="1538,1050" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/cobros/PagosManuales.do,EXITO,/mdoProcesos/cobros/PagosManuales.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,1175" />
+      <AbsolutePoint location="304,1175" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/pagos/PagoProveedores.do,EXITO,/mdoProcesos/pagos/PagoProveedores.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1079,1446" />
+      <AbsolutePoint location="1079,1650" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/ReversoCobros.jsp,null,/procesos/cobros/ReversoCobros.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="764,1450" />
+      <AbsolutePoint location="764,1424" />
+      <AbsolutePoint location="374,1424" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/ConsultaCobros.do,EXITO,/mdoProcesos/cobros/ConsultaCobros.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="596,346" />
+      <AbsolutePoint location="596,775" />
+      <AbsolutePoint location="650,775" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/ConsultaCobrosAplicados.do,EXITO,/mdoProcesos/cobros/ConsultaCobrosAplicados.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="254,1950" />
+      <AbsolutePoint location="254,1875" />
+      <AbsolutePoint location="650,1875" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReversosDetalleAmortizacion.do,EXITO,reverso.amortiza,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1308,1946" />
+      <AbsolutePoint location="1308,2250" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/CalculaMoratorios.do,FALLA,/mdoProcesos/cobros/CalculaMoratorios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="933,646" />
+      <AbsolutePoint location="933,816" />
+      <AbsolutePoint location="784,816" />
+      <AbsolutePoint location="784,950" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Moratorios.do,EXITO,/mdoProcesos/cobros/Moratorios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1352,138" />
+      <AbsolutePoint location="1352,250" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/CargaCobros.jsp,null,/mdoProcesos/cobros/CargaCobros.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="290,375" />
+      <AbsolutePoint location="314,375" />
+      <AbsolutePoint location="314,146" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/cobros/ReversoCobros.do,FALLA,/mdoProcesos/cobros/ReversoCobros.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="374,1394" />
+      <AbsolutePoint location="794,1394" />
+      <AbsolutePoint location="794,1450" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/ConsultaCobrosAplicados.jsp,null,/mdoProcesos/cobros/ConsultaCobrosAplicados.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="834,1901" />
+      <AbsolutePoint location="834,2028" />
+      <AbsolutePoint location="459,2028" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/cobros/ReversoCobros.do,EXITO,/mdoProcesos/cobros/ReversoCobros.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="212,1438" />
+      <AbsolutePoint location="212,1474" />
+      <AbsolutePoint location="650,1474" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/CalculaMoratorios.do,EXITO,/mdoProcesos/cobros/CalculaMoratorios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="963,646" />
+      <AbsolutePoint location="963,975" />
+      <AbsolutePoint location="918,975" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReamortizacionDetalle.do,FALLA,reamortizacion.amortiza,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="815,2146" />
+      <AbsolutePoint location="815,2375" />
+      <AbsolutePoint location="208,2375" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/CargaCobros.do,FALLA,/mdoProcesos/cobros/CargaCobros.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="284,146" />
+      <AbsolutePoint location="284,350" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/ConsultaCobrosAplicados.do,FALLA,/mdoProcesos/cobros/ConsultaCobrosAplicados.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="459,1998" />
+      <AbsolutePoint location="804,1998" />
+      <AbsolutePoint location="804,1901" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/ConsultaCobros.do,FALLA,/mdoProcesos/cobros/ConsultaCobros.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="626,346" />
+      <AbsolutePoint location="626,665" />
+      <AbsolutePoint location="778,665" />
+      <AbsolutePoint location="778,750" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/Moratorios.do,FALLA,/mdoProcesos/cobros/Moratorios.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1400,138" />
+      <AbsolutePoint location="1400,250" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/pagos/PagoProveedores.jsp,null,/procesos/pagos/PagoProveedores.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1160,1650" />
+      <AbsolutePoint location="1160,1446" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/ReversosDetalleAmortizacion.do,FALLA,reverso.amortiza,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1338,1946" />
+      <AbsolutePoint location="1338,2250" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/conteoCobrosPorAplicar.jsp,null,/mdoProcesos/cobros/ConteoCobrosPorAplicar.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1250,1075" />
+      <AbsolutePoint location="1064,1075" />
+      <AbsolutePoint location="1064,594" />
+      <AbsolutePoint location="1250,594" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/CalculaLiquidacion.do,FALLA,/mdoProcesos/cobros/CalculaLiquidacion.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="236,1646" />
+      <AbsolutePoint location="236,1750" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/cobros/PagosManuales.do,FALLA,/mdoProcesos/cobros/PagosManuales.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,1216" />
+      <AbsolutePoint location="177,1216" />
+      <AbsolutePoint location="177,1201" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/procesos/pagos/PagoProveedores.do,FALLA,/mdoProcesos/pagos/PagoProveedores.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1130,1446" />
+      <AbsolutePoint location="1130,1650" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/ConsultaCobros.jsp,null,/mdoProcesos/cobros/ConsultaCobros.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="906,775" />
+      <AbsolutePoint location="1124,775" />
+      <AbsolutePoint location="1124,503" />
+      <AbsolutePoint location="535,503" />
+      <AbsolutePoint location="535,346" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/CalculaLiquidacion.do,EXITO,/mdoProcesos/cobros/CalculaLiquidacion.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="186,1646" />
+      <AbsolutePoint location="186,1750" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/Moratorios.jsp,null,/Moratorios.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1430,250" />
+      <AbsolutePoint location="1430,138" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/ConteoCobrosPorAplicar.do,FALLA,/mdoProcesos/cobros/conteoCobrosPorAplicar.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1568,638" />
+      <AbsolutePoint location="1568,1075" />
+      <AbsolutePoint location="1551,1075" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/GeneraDomiciliado.do,EXITO,/mdoProcesos/cobros/GeneraDomiciliado.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="1184,446" />
+      <AbsolutePoint location="1184,875" />
+      <AbsolutePoint location="322,875" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/CalculaLiquidacion.jsp,null,/mdoProcesos/cobros/CalculaLiquidacion.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="266,1750" />
+      <AbsolutePoint location="266,1646" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/CargaCobros.do,EXITO,/mdoProcesos/cobros/CargaCobros.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="254,146" />
+      <AbsolutePoint location="254,350" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/GeneraDomiciliado.jsp,null,/mdoProcesos/cobros/GeneraDomiciliado.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="186,850" />
+      <AbsolutePoint location="186,716" />
+      <AbsolutePoint location="1154,716" />
+      <AbsolutePoint location="1154,446" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/GeneraDomiciliado.do,FALLA,/mdoProcesos/cobros/GeneraDomiciliado.jsp,1" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="950,416" />
+      <AbsolutePoint location="314,416" />
+      <AbsolutePoint location="314,850" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+  <StrutsTransition id="/mdoProcesos/cobros/CalculaMoratorios.jsp,null,/mdoProcesos/cobros/CalculaMoratorios.do,2" routingType="0">
+    <AutomaticBendpoints>
+      <AbsolutePoint location="650,975" />
+      <AbsolutePoint location="-31,975" />
+      <AbsolutePoint location="-31,598" />
+      <AbsolutePoint location="650,598" />
+    </AutomaticBendpoints>
+  </StrutsTransition>
+</FlowViewLayout>
+

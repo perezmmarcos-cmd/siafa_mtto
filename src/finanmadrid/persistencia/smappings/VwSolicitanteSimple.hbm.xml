@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+                                   "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.VwSolicitanteSimple" schema="DFM_FINANALPHA">
+	    
+ 	    <composite-id class="finanmadrid.persistencia.pojo.VwSolicitanteSimpleId" name="id">
+ 	     	<key-property name="idPersona" type="java.lang.Long"> 
+         		<column name="id_persona" precision="14" scale="0" /> 
+         	</key-property>
+         	<key-property name="idProsOper" type="java.lang.Long"> 
+         		<column name="ID_PROS_OPER" precision="14" scale="0" /> 
+         	</key-property>
+ 	    </composite-id> 
+	
+	    <property name="paterno" type="java.lang.String">
+            <column name="PATERNO" length="80" />
+        </property>
+        <property name="materno" type="java.lang.String">
+            <column name="MATERNO" length="80" />
+        </property>
+        <property name="rfc" type="java.lang.String">
+            <column name="RFC" length="13" not-null="true" />
+        </property>
+        <property name="nombre" type="java.lang.String">
+            <column name="NOMBRE" length="80" />
+        </property>
+	
+		<property name="idRol" type="java.lang.Long">
+			<column name="ID_ROL" />
+		</property>
+		<property name="fechaActivacion" type="java.util.Date">
+			<column name="fecha_activacion" />
+		</property>
+        <property name="idPuc" type="java.lang.Long">
+			<column name="ID_PUC" />
+		</property>
+        
+	</class>
+</hibernate-mapping>

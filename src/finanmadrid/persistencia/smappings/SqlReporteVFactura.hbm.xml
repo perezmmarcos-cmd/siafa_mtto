@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.ReporteVFactura" mutable="false">
+		
+		<id name="idOper" type="java.lang.Long">
+			<column name="id_oper" precision="6" scale="0" />
+		</id>
+		<property name="numeroContrato" type="java.lang.String">
+            <column name="NUMERO_CONTRATO" length="13" not-null="true" />
+        </property>
+        <property name="fechaActivacion" type="java.util.Date">
+            <column name="fecha_activacion" />
+        </property>
+		
+		<property name="nombreCliente" type="java.lang.String">
+			<column name="nombre_Cliente" length="320" />
+		</property>
+			
+		<property name="estatus" type="java.lang.String">
+			<column name="estatus" length="50" />
+		</property>
+		
+		<property name="propietario" type="java.lang.String">
+			<column name="propietario" length="20" />
+		</property>
+		
+		<property name="cartera" type="java.lang.String">
+			<column name="cartera" length="50" />
+		</property>
+		
+		
+		<property name="valorFactVehiculo" type="java.lang.Double">
+			<column name="Valor_Fact_Vehiculo" precision="14" scale="2" />
+		</property>
+		
+		<property name="localizador" type="java.lang.Double">
+			<column name="Localizador" precision="14" scale="2" />
+		</property>
+		
+		<property name="garantiaExtendida" type="java.lang.Double">
+			<column name="Garantia_Extendida" precision="14" scale="2" />
+		</property>
+
+		<property name="accesorios" type="java.lang.Double">
+			<column name="Accesorios" precision="14" scale="2" />
+		</property>
+
+	</class>
+</hibernate-mapping>

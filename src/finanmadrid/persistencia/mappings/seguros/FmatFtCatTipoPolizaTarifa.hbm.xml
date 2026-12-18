@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="finanmadrid.persistencia.pojo.seguros.FmatFtCatTipoPolizaTarifa" table="fmatf_t_cat_tipo_poliza_tarifa" schema="DFM_FINANALPHA">
+        <id name="tipoPolizaTarifa" type="java.lang.Long">
+            <column name="tipo_poliza_tarifa" precision="2" scale="0" not-null="true"/>
+            <generator class="assigned" />
+        </id>
+	    <property name="descripcion" type="java.lang.String">
+            <column name="descripcion" length="50" not-null="true"/>
+        </property>
+        <property name="planAnual" type="java.lang.String">
+            <column name="plan_anual" length="1" not-null="true"/>
+        </property>
+        <property name="planMultianual" type="java.lang.String">
+            <column name="plan_multianual" length="1" not-null="true"/>
+        </property>
+        <property name="planNivelado" type="java.lang.String">
+            <column name="plan_nivelado" length="1" not-null="true"/>
+        </property>
+        
+        
+    </class>
+</hibernate-mapping>

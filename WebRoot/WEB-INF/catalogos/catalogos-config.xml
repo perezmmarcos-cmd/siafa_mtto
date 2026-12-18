@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>	
+		 <form-bean name="frmCatNivelesForm"            type="finanmadrid.forms.catalogos.CatNivelesForm"/> 
+		<form-bean name="frmCatUsuarioForm"            type="finanmadrid.forms.catalogos.CatUsuarioForm"/>
+		<form-bean name="frmCatPerfilesForm"           type="finanmadrid.forms.catalogos.CatPerfilesForm"/>
+		<form-bean name="frmCatalogoProveedores"        type="finanmadrid.forms.catalogos.CatProveedoresForm"/>
+		<!-- form-bean name="frmCatCanalesForm"            type="finanmadrid.forms.catalogos.CatCanalesForm"/-->
+		<form-bean name="frmControlDesbloqueoUsuarios" type="finanmadrid.forms.catalogos.ControlDesbloqueoUsuariosForm"/>
+		<form-bean name="frmSesionesUsuarios"          type="finanmadrid.forms.catalogos.SesionesUsuariosForm"/>		
+		<form-bean name="frmSeguridadLogica"           type="finanmadrid.forms.catalogos.SeguridadLogicaForm"/>		
+		<form-bean name="frmIndicadoresFinancieros"    type="finanmadrid.forms.catalogos.IndicadoresFinancierosForm"/>
+		<form-bean name="frmConsultaFormatoPago"       type="finanmadrid.forms.catalogos.ConsultaFormatoPagoForm"/>
+		<form-bean name="frmConsultaFormatoPagoTesoreria"       type="finanmadrid.forms.catalogos.ConsultaFormatoPagoTesoreriaForm"/>
+		<form-bean name="frmRechazadosSHCP"    		   type="finanmadrid.forms.catalogos.RechazadosSHCPForm"/>
+		<form-bean name="frmLogger"    		   		   type="finanmadrid.forms.catalogos.LoggerForm"/>
+		<form-bean name="frmCodigoPostal"    		   type="finanmadrid.forms.catalogos.codigoPostal.CodigoPostalForm"/>
+		<form-bean name="frmConsultaLocalizadores"     type="finanmadrid.forms.catalogos.ConsultaLocalizadoresForm"/>
+		<form-bean name="frmGeneradorDetalleAmortizacion"       type="finanmadrid.forms.catalogos.GeneradorDetalleAmortizacionForm"/>
+		<form-bean name="frmTarifas"    		   type="finanmadrid.forms.catalogos.tarifas.TarifasForm"/>
+		<form-bean name="frmTarifaEdicion"    		   type="finanmadrid.forms.catalogos.tarifas.TarifaEdicionForm"/>
+		<form-bean name="frmCanalTarifas"    		   type="finanmadrid.forms.catalogos.tarifas.CanalTarifasForm"/>
+		<form-bean name="frmTarifaVigencia"    		   type="finanmadrid.forms.catalogos.tarifas.TarifaVigenciaForm"/>
+		<form-bean name="frmTarifaPlazos"    		   type="finanmadrid.forms.catalogos.tarifas.TarifaPlazosForm"/>
+		<form-bean name="frmTarifaPlazosEdicion"   	   type="finanmadrid.forms.catalogos.tarifas.TarifaPlazosEdicionForm"/>
+		<form-bean name="frmTarifaCondiciones"    		   type="finanmadrid.forms.catalogos.tarifas.TarifaCondicionesForm"/>
+		<form-bean name="frmTarifaCondicionEdicion"   	   type="finanmadrid.forms.catalogos.tarifas.TarifaCondicionEdicionForm"/>
+		<form-bean name="frmTarifaCanales"    		   type="finanmadrid.forms.catalogos.tarifas.TarifaCanalesForm"/>
+		<form-bean name="frmTarifaAutorizacion"    		   type="finanmadrid.forms.catalogos.tarifas.TarifaAutorizacionForm"/>
+		<form-bean name="frmParametros"    		   type="finanmadrid.forms.catalogos.soporte.ParametrosForm"/>
+		<form-bean name="frmParametroEdicion"    		   type="finanmadrid.forms.catalogos.soporte.ParametroEdicionForm"/>
+		<form-bean name="frmServiciosRemotos"    		   type="finanmadrid.forms.catalogos.soporte.ServiciosRemotosForm"/>
+		<form-bean name="frmServicioRemotoEdicion"    		   type="finanmadrid.forms.catalogos.soporte.ServicioRemotoEdicionForm"/>
+		<form-bean name="frmCuestionarioSesionesAdmin"    		   type="finanmadrid.forms.catalogos.CuestionarioSesionesAdminForm"/>
+		<form-bean name="frmCuestionarioSesiones"    		   type="finanmadrid.forms.catalogos.CuestionarioSesionesForm"/>
+		<form-bean name="frmProcesosActivos"    		   type="finanmadrid.forms.soporte.ProcesosActivosForm"/>
+		<form-bean name="frmDifiereMensualidadBatch"       type="finanmadrid.forms.catalogos.DifiereMensualidadBatchForm"/>
+		<form-bean name="frmEntradaCredencialesPucBuc"       type="finanmadrid.forms.catalogos.EntradaCredencialesPucBucForm"/>
+		<form-bean name="frmAplicacionesIndividualesPucBuc"       type="finanmadrid.forms.catalogos.AplicacionesIndividualesPucBucForm"/>
+		
+	</form-beans>
+	    
+	<action-mappings>
+	
+		<action path="/catalogoProveedores"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				name="frmCatalogoProveedores" attribute="frmCatalogoProveedores"
+				input="/catalogos/CatProveedores.jsp" 
+				parameter="op"
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="/catalogos/CatProveedores.jsp" />
+			<forward name="VENTANA" path="/catalogos/editarCatalogoProveedores.jsp"/>
+		</action>		
+		
+		<!--<action attribute="frmConsultaUsuarios"
+				input="/catalogos/ConsultaUsuarios.jsp" 
+				name="frmConsultaUsuarios"
+				scope="request" 
+				path="/catalogos/consultaUsuarios"
+				type="finanmadrid.actions.catalogos.ConsultaUsuariosAction"
+				validate="false">
+			<forward name="EXITO" path="/catalogos/ConsultaUsuarios.jsp" />
+			<forward name="FALLA" path="/catalogos/ConsultaUsuarios.jsp" />
+			<forward name="NUEVO" path="/catalogos/catUsuario.do" />
+		</action>	
+		
+		 action attribute="frmCatNivelesForm"
+				input="/catalogos/CatNiveles.jsp" 
+				name="frmCatNivelesForm"
+				scope="request" 
+				path="/catalogos/catNiveles"
+				type="finanmadrid.actions.catalogos.CatNivelesAction"
+				validate="false">
+			<forward name="EXITO" path="/catalogos/CatNiveles.jsp" />
+			<forward name="FALLA" path="/catalogos/CatNiveles.jsp" />
+		</action-->	
+					
+		<action attribute="detalleIncumplimientos"
+				name="detalleIncumplimientos" 
+				path="/incumplimientos" 
+				scope="request"
+				type="finanmadrid.actions.DetalleIncumplimientosAction">
+			<forward name="detalle" path="/catalogos/detalleIncumplimiento.jsp"/>
+		</action>
+		
+		<action attribute="frmCatUsuarioForm"
+				input="/catalogos/CatUsuario.jsp" 
+				name="frmCatUsuarioForm"
+				scope="request" 
+				path="/catalogos/catUsuario"
+				type="finanmadrid.actions.catalogos.CatUsuarioAction"
+				validate="false">
+			<forward name="EXITO" path="/catalogos/CatUsuario.jsp" />
+			<forward name="FALLA" path="/catalogos/CatUsuario.jsp" />
+		</action>
+
+		<action attribute="frmCatPerfilesForm"
+				input="/catalogos/CatPerfiles.jsp" 
+				name="frmCatPerfilesForm"
+				scope="request" 
+				path="/catalogos/catPerfiles"
+				type="finanmadrid.actions.catalogos.CatPerfilesAction"
+				validate="false">
+			<forward name="EXITO" path="/catalogos/CatPerfiles.jsp" />
+			<forward name="FALLA" path="/catalogos/CatPerfiles.jsp" />
+			<forward name="ReportePerfil"    path="/ReportePerfilesAction.do?op=generarArchivo" redirect="false" />		
+		</action>
+		
+		<!-- 
+		<action attribute="frmCatCanalesForm"
+				input="/catalogos/CatCanales.jsp" 
+				name="frmCatCanalesForm"
+				scope="request" 
+				path="/catalogos/catCanales"
+				type="finanmadrid.actions.catalogos.CatCanalesAction"
+				validate="false">
+			<forward name="EXITO" path="/catalogos/CatCanales.jsp" />
+			<forward name="FALLA" path="/catalogos/CatCanales.jsp" />
+		</action>
+		 -->
+		 
+		<action path="/catalogos/controlDesbloqueo"
+			 	type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmControlDesbloqueoUsuarios"
+				attribute="frmControlDesbloqueoUsuarios" 
+				input="/catalogos/controlDesbloqueoUsuarios.jsp"
+				parameter="op" 
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="/catalogos/controlDesbloqueoUsuarios.jsp" />
+			<forward name="FALLA" path="/catalogos/controlDesbloqueoUsuarios.jsp" />
+		</action>
+		
+		<action path="/SesionesUsuariosAction"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmSesionesUsuarios"
+				attribute="frmSesionesUsuarios" 
+				input="/catalogos/sesionesUsuarios.jsp"
+				parameter="op" 
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="/catalogos/sesionesUsuarios.jsp" />
+			<forward name="FALLA" path="/catalogos/sesionesUsuarios.jsp" />
+		</action>
+		
+		<action path="/catalogos/seguridadLogica"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmSeguridadLogica"
+				attribute="frmSeguridadLogica" 
+				input="/catalogos/seguridadLogica.jsp"
+				parameter="op" 
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="/catalogos/seguridadLogica.jsp" />
+			<forward name="FALLA" path="/catalogos/seguridadLogica.jsp" />
+		</action>
+		
+		<action path="/catalogos/indicadoresFinancieros"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmIndicadoresFinancieros" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="cat.indicadoresFinancieros" />
+			<forward name="FALLA" path="cat.indicadoresFinancieros" />
+		</action>
+		
+		<action path="/catalogos/indicadoresFinancierosNuevo"				
+				type="org.springframework.web.struts.DelegatingActionProxy" 				
+				name="frmIndicadoresFinancieros" 
+				attribute="siafaForm" 				
+				scope="request" 				
+				validate="false">			
+				<forward name="EXITO" path="cat.indicadoresFinancieros.nuevo" />			
+				<forward name="FALLA" path="cat.indicadoresFinancieros.nuevo" />		
+		</action>								
+		
+		<action input="/catalogos/ConsultaFormatoPago.jsp" 
+				attribute="siafaForm" name="frmConsultaFormatoPago"
+				scope="request"
+				path="/catalogos/consultaFormatoPago"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+			<forward name="EXITO" path="/catalogos/ConsultaFormatoPago.jsp" />
+			<forward name="FALLA" path="/catalogos/ConsultaFormatoPago.jsp" />
+			<forward name="DETALLE" path="/catalogos/consultaFormatoPago.do?op=Consultar" />
+			<forward name="REGRESAR" path="/catalogos/editarFormatoPago.jsp" />
+			<forward name="REGRESARCREDITO" path="/catalogos/editarFormatoPago.jsp" />
+			<forward name="MOSTRAR" path="/catalogos/mostrarFormatoPago.jsp" />
+			<forward name="DETALLEOPERA" path="/consultas/ConsultaD.do" />
+			<forward name="SEGUIMIENTO" path="/seguimiento/seguimientoOperaciones.do?=Consultar" />
+		</action>
+
+		<action path="/rechazadosSHCP"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmRechazadosSHCP"
+				attribute="siafaForm" 
+				parameter="op" 
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="rechazadosSHCP" />
+			<forward name="FALLA" path="rechazadosSHCP" />
+		</action>
+		
+		<action path="/rechazadosSHCPEdicion"				
+		type="org.springframework.web.struts.DelegatingActionProxy" 				
+		name="frmRechazadosSHCP"				
+		attribute="siafaForm" 				
+		parameter="op" 				
+		scope="request" 				
+		validate="false">			
+		<forward name="EXITO" path="rechazadosSHCP.edicion" />			
+		<forward name="FALLA" path="rechazadosSHCP.edicion" />		
+		</action>				
+		
+		<action path="/rechazadosSHCPCarga"				
+			type="org.springframework.web.struts.DelegatingActionProxy" 				
+			name="frmRechazadosSHCP"
+			attribute="siafaForm"
+			parameter="op"
+			scope="request" 				
+			validate="false">			
+			<forward name="EXITO" path="rechazadosSHCP.carga" />			
+			<forward name="FALLA" path="rechazadosSHCP.carga" />	
+		</action>
+	
+		<action attribute="frmConsultaFormatoPagoTesoreria"
+				input="/catalogos/ConsultaFormatoPagoTesoreria.jsp" 
+				name="frmConsultaFormatoPagoTesoreria"
+				scope="request" 
+				path="/catalogos/consultaFormatoPagoTesoreria"
+				type="finanmadrid.actions.catalogos.ConsultaFormatoPagoTesoreriaAction"
+				validate="false">
+			<forward name="EXITO" path="/catalogos/ConsultaFormatoPagoTesoreria.jsp" />
+			<forward name="FALLA" path="/catalogos/ConsultaFormatoPagoTesoreria.jsp" />
+			<forward name="DETALLE" path="/catalogos/consultaFormatoPagoTesoreria.do?op=Consultar" />
+		</action>
+		
+		<action path="/catalogos/logger"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmLogger" attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="logger" />
+			<forward name="FALLA" path="logger" />
+		</action>
+		
+		<action path="/catalogos/logger/procesos"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmLogger" attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="logger.procesos" />
+			<forward name="FALLA" path="logger.procesos" />
+		</action>
+		
+		<action path="/catalogos/logger/paquetes"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmLogger" attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="logger.paquetes" />
+			<forward name="FALLA" path="logger.paquetes" />
+		</action>
+		
+		<action path="/GeneradorDetalleAmortizacion"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmGeneradorDetalleAmortizacion" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="generador.amortiza" />
+			<forward name="FALLA" path="generador.amortiza" />
+		</action>
+		
+		<action path="/DifiereMensualidadBatch"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmDifiereMensualidadBatch" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="difiere.mensualidad" />
+			<forward name="FALLA" path="difiere.mensualidad" />
+		</action>		
+		
+		<action path="/AplicacionesIndividualesPucBucAction"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmAplicacionesIndividualesPucBuc" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="pucbuc.individual" />
+			<forward name="FALLA" path="pucbuc.individual" />
+		</action>	
+		
+		<action input="/catalogos/ConsultaLocalizadores.jsp" 
+				attribute="siafaForm" name="frmConsultaLocalizadores"
+				scope="request"
+				path="/catalogos/consultaLocalizadores"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+			<forward name="EXITO" path="/catalogos/ConsultaLocalizadores.jsp" />
+			<forward name="DETALLE" path="/catalogos/DetalleLocalizadores.jsp" />
+			<forward name="REGRESAR" path="/catalogos/consultaLocalizadores.do?op=Consultar" />
+		</action>
+		
+		<action path="/catalogos/codigoPostal"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmCodigoPostal" attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="codigoPostal" />
+			<forward name="FALLA" path="codigoPostal" />
+		</action>
+		
+		<action path="/catalogos/codigoPostalEdicion"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmCodigoPostal" attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="codigoPostal.edicion" />
+			<forward name="FALLA" path="codigoPostal.edicion" />
+		</action>
+		
+		<action path="/catalogos/tarifas"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmTarifas" attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EDITAR" path="/catalogos/tarifaEdicion.do?op=init" />
+			<forward name="EXITO" path="tarifas" />
+			<forward name="FALLA" path="tarifa" />
+		</action>
+		
+		<action path="/catalogos/tarifaEdicion"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmTarifaEdicion" attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="tarifa.edicion" />
+			<forward name="FALLA" path="tarifa.edicion" />
+			<forward name="REGRESAR" path="/catalogos/tarifas.do?op=consultar" />
+		</action>
+		
+		<action path="/catalogos/tarifaCondiciones"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmTarifaCondiciones" attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="tarifa.condiciones" />
+			<forward name="FALLA" path="tarifa.condiciones" />
+			<forward name="REGRESAR" path="/catalogos/tarifas.do?op=consultar" />
+		</action>
+		
+		<action path="/catalogos/tarifaCondicionEdicion"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmTarifaCondicionEdicion" attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="tarifa.condicion.edicion" />
+			<forward name="FALLA" path="tarifa.condicion.edicion" />
+		</action>
+		
+		<action path="/catalogos/tarifaPlazos"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmTarifaPlazos" attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="tarifa.plazos" />
+			<forward name="FALLA" path="tarifa.plazos" />
+			<forward name="REGRESAR" path="/catalogos/tarifas.do?op=consultar" />
+		</action>
+		
+		<action path="/catalogos/tarifaPlazosEdicion"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmTarifaPlazosEdicion" attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="tarifa.plazos.edicion" />
+			<forward name="FALLA" path="tarifa.plazos.edicion" />
+		</action>
+		
+		<action path="/catalogos/tarifaCanales"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmTarifaCanales" attribute="siafaForm"
+				scope="request"
+				validate="false">
+			<forward name="EXITO" path="tarifa.canales" />
+			<forward name="FALLA" path="tarifa.canales" />
+			<forward name="REGRESAR" path="/catalogos/tarifas.do?op=consultar" />
+		</action>
+		
+		<action path="/catalogos/tarifaAutorizacion"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				name="frmTarifaAutorizacion" attribute="siafaForm"
+				scope="request"
+				validate="false">
+			<forward name="EXITO" path="tarifa.autorizacion" />
+			<forward name="FALLA" path="tarifa.autorizacion" />
+			<forward name="REGRESAR" path="/catalogos/tarifas.do?op=consultar" />
+		</action>
+		
+		<action path="/catalogos/canalTarifas"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmCanalTarifas" attribute="siafaForm" 				
+				scope="request"
+				validate="false">
+			<forward name="EXITO" path="canal.tarifas" />
+			<forward name="FALLA" path="canal.tarifas" />
+		</action>
+		
+		<action path="/catalogos/tarifaVigencia"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmTarifaVigencia" attribute="siafaForm" 				
+				scope="request"
+				validate="false">
+			<forward name="EXITO" path="tarifa.vigencia" />
+			<forward name="FALLA" path="tarifa.vigencia" />
+		</action>
+
+
+		<action path="/catalogos/parametros"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmParametros" attribute="siafaForm" 				
+				scope="request"
+				validate="false">
+			<forward name="EXITO" path="parametros" />
+			<forward name="FALLA" path="parametros" />
+		</action>
+		
+		<action path="/catalogos/parametroEdicion"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmParametroEdicion" attribute="siafaForm" 				
+				scope="request"
+				validate="false">
+			<forward name="EXITO" path="parametroEdicion" />
+			<forward name="FALLA" path="parametroEdicion" />
+		</action>
+		
+		
+		<action path="/catalogos/procesosActivos"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmProcesosActivos" attribute="siafaForm" 				
+				scope="request"
+				validate="false">
+			<forward name="EXITO" path="procesosActivos" />
+			<forward name="FALLA" path="procesosActivos" />
+		</action>
+		
+		<action path="/catalogos/serviciosRemotos"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmServiciosRemotos" attribute="siafaForm" 				
+				scope="request"
+				validate="false">
+			<forward name="EXITO" path="serviciosRemotos" />
+			<forward name="FALLA" path="serviciosRemotos" />
+		</action>
+				
+		<action path="/catalogos/servicioRemotoEdicion"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmServicioRemotoEdicion" attribute="siafaForm" 				
+				scope="request"
+				validate="false">
+			<forward name="EXITO" path="servicioRemotoEdicion" />
+			<forward name="FALLA" path="servicioRemotoEdicion" />
+		</action>
+		
+		
+		
+		<!-- Ingresa Preguntas en Sistema -->
+		<action 
+		    input="/catalogos/sesiones/catalogoSesiones.jsp" 
+			name="frmCuestionarioSesiones" 
+			attribute="siafaForm" 
+			path="/cuestionarioSesionesAction"
+			parameter="op" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/catalogos/sesiones/catalogoSesiones.jsp" />
+			<forward name="FALLA" path="/catalogos/sesiones/catalogoSesiones.jsp" />
+		</action>
+		
+		<!-- Ingresa Credenciales puc buc-->
+		<action 
+		    input="/catalogos/sesiones/catalogoSesiones.jsp" 
+			name="frmEntradaCredencialesPucBuc" 
+			attribute="siafaForm" 
+			path="/entradaCredencialesPucBucAction"
+			parameter="op" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/catalogos/sesiones/entradaCredencialesPucBuc.jsp" />
+			<forward name="FALLA" path="/catalogos/sesiones/entradaCredencialesPucBuc.jsp" />
+		</action>
+		
+		<!-- Ingresa Preguntas en Sistema  Pop-up-->
+		<action 
+		    input="/catalogos/sesiones/catalogoSesionesPopUp.jsp" 
+			name="frmCuestionarioSesiones" 
+			attribute="siafaForm" 
+			path="/cuestionarioSesionesPopUpAction"
+			parameter="op" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/catalogos/sesiones/catalogoSesionesPopup.jsp" />
+			<forward name="FALLA" path="/catalogos/sesiones/catalogoSesionesPopup.jsp" />
+		</action>
+		
+		
+		
+		
+		
+		<!-- Administrador de preguntas -->
+			<action 
+		    input="/catalogos/sesiones/catalogoSesionesAdmin.jsp" 
+			name="frmCuestionarioSesionesAdmin" 
+			attribute="frmCuestionarioSesionesAdmin" 
+			path="/cuestionarioSesionesAdminisAction"
+			parameter="op" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/catalogos/sesiones/catalogoSesionesAdmin.jsp" />
+			<forward name="FALLA" path="/catalogos/sesiones/catalogoSesionesAdmin.jsp" />
+		</action>
+		
+		<!-- Admin de preguntas Pop-up  -->
+		<action 
+		    input="/catalogos/sesiones/catalogoSesionesAdmin.jsp" 
+			name="frmCuestionarioSesionesAdmin" 
+			attribute="frmCuestionarioSesionesAdmin" 
+			path="/cuestionarioSesionesAdminisEditarPreguntaAction"
+			parameter="op" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/catalogos/sesiones/catalogoSesionesAdminEditarPregunta.jsp" />
+			<forward name="FALLA" path="/catalogos/sesiones/catalogoSesionesAdminEditarPregunta.jsp" />
+		</action>
+		
+		
+		
+		
+		
+		
+		<!-- Ingresa Preguntas Login -->
+		<action 
+		    input="/catalogos/sesiones/catalogoSesionesXlogeo.jsp" 
+			name="frmCuestionarioSesiones" 
+			attribute="siafaForm" 
+			path="/cuestionarioSesionesXlogeoAction"
+			parameter="op" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/catalogos/sesiones/catalogoSesionesXlogeo.jsp" />
+			<forward name="FALLA" path="/catalogos/sesiones/catalogoSesionesXlogeo.jsp" />
+		</action>
+		
+		<!-- Ingresa Preguntas Login Pop-up -->
+		<action 
+		    input="/catalogos/sesiones/cuestionarioSesionesXlogeoPouUp.jsp" 
+			name="frmCuestionarioSesiones" 
+			attribute="siafaForm" 
+			path="/cuestionarioSesionesXlogeoPouUpAction"
+			parameter="op" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/catalogos/sesiones/cuestionarioSesionesXlogeoPouUp.jsp" />
+			<forward name="FALLA" path="/catalogos/sesiones/cuestionarioSesionesXlogeoPouUp.jsp" />
+		</action>
+		
+		
+		
+		
+		
+		
+		<!-- Validador -->
+		<action 
+		    input="/catalogos/sesiones/cuestionarioValidadorSesiones.jsp" 
+			name="frmCuestionarioSesiones" 
+			attribute="siafaForm" 
+			path="/cuestionarioValidadorSesionesLoginAction"
+			parameter="op" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/catalogos/sesiones/cuestionarioValidadorSesiones.jsp" />
+			<forward name="FALLA" path="/catalogos/sesiones/cuestionarioValidadorSesiones.jsp" />
+			<forward name="ACTPASS" path="/Frames.jsp?" />
+			
+		</action>
+		
+		<!-- Validador pop-up -->
+		<action 
+		    input="/catalogos/sesiones/cuestionarioValidadorSesiones.jsp" 
+			name="frmCuestionarioSesiones" 
+			attribute="siafaForm" 
+			path="/cuestionarioValidadorLoginRespuestaAction"
+			parameter="op" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO" path="/catalogos/sesiones/cuestionarioValidadorSesionesPopUp.jsp" />
+			<forward name="FALLA" path="/catalogos/sesiones/cuestionarioValidadorSesionesPopUp.jsp" />
+		</action>
+		
+		
+		<action path="/difiereMesualidadBatch"
+				type="org.springframework.web.struts.DelegatingActionProxy" 
+				name="frmDifiereMensualidadBatch" 
+				attribute="siafaForm" 				
+				scope="request" 
+				validate="false">
+			<forward name="EXITO" path="difiere.mensualidad" />
+			<forward name="FALLA" path="difiere.mensualidad" />
+		</action>
+
+	</action-mappings>
+</struts-config>

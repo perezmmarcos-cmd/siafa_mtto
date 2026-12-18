@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" 
+	"http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+<!--
+    Document   : struts-config.xml
+    Created on : 14 de junio de 2007, 12:41 PM
+    Author     : 
+    Description:
+        Configuracion General de FinanMadrid.	
+-->
+<struts-config>
+	<!-- ========== Form Bean Definitions =================================== -->	
+	<form-beans>
+		<form-bean name="frmBase" type="finanmadrid.forms.BaseForm"/>
+		<form-bean name="frmHome" type="finanmadrid.forms.HomeForm"/>
+		<form-bean name="frmlogin" type="finanmadrid.forms.index.IndexForm"/>
+	    <form-bean name="frmMenuPrincipal" type="finanmadrid.forms.menu.MainForm"/>
+	    <form-bean name="frmIndex" type="finanmadrid.forms.menu.MenuForm"/>
+		<form-bean name="frmCambioContrasenia" type="finanmadrid.forms.index.CambioContraseniaForm"/>		
+		<form-bean name="frmRenovacionesSeguros" type="finanmadrid.forms.procesos.renovacionSeguros.RenovacionesSegurosForm"/>
+		<form-bean name="frmRenovacionSegurosNivelada" type="finanmadrid.forms.procesos.renovacionSeguros.RenovacionSegurosNiveladaForm"/>
+	</form-beans>
+	
+	<global-forwards >
+		<forward name="NOSES" path="/logOut.jsp" />
+		<forward name="PRNTERROR" path="/errorPage.jsp" />
+		<forward name="PAGOBBVA" path="/generaPagoP1.jsp" />
+		<forward name="PAGOINTB" path="/generaPagoP2.jsp" />
+		<forward name="COMISIONBBVA" path="/generaComisionP1.jsp" />
+		<forward name="COMISIONINTB" path="/generaComisionP2.jsp" />
+  	</global-forwards>
+
+	<!-- ========== Action Mapping Definitions ============================== -->
+	<action-mappings>
+		<action 
+			path="/LogOut" 
+			scope="request" 
+			type="finanmadrid.actions.index.LogOutAction" validate="false">		
+				<forward name="LOGOUT"     path="/Index.do" 	redirect="false" />
+		</action>
+		
+		<action 
+			path="/DashMenu" 
+			scope="request" 
+			name="frmIndex"
+			type="org.springframework.web.struts.DelegatingActionProxy" validate="false">		
+				<forward name="EXITO"     path="/dashXml.jsp" 	redirect="false" />
+				<forward name="FALLA" 	  path="/index.jsp" 	redirect="false" />
+		</action>
+		
+		
+	    <action path="/Index" input="/index.jsp" 
+			name="frmlogin" attribute="frmlogin" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">		
+				<forward name="EXITO"     path="/Frames.jsp?" redirect="false" />
+				<forward name="FALLA" 	  path="/index.jsp" redirect="false" />
+				<forward name="PASSW" 	  path="/CambioContrasenia.do" redirect="false" />
+			    <forward name="PREG" 	  path="/cuestionarioValidadorSesionesLoginAction.do?op=init" redirect="false" />
+				<forward name="VALIDA" 	  path="/cuestionarioSesionesXlogeoAction.do?op=init" redirect="false" />
+		</action>
+		
+		<action 
+			attribute="frmMenuPrincipal"
+			input="/main.jsp" 
+			name="frmMenuPrincipal" 
+			path="/MenuPrincipal" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">		
+				<forward name="EXITO"     		path="/main.jsp" 						redirect="false" />
+				<forward name="FALLA" 	  		path="/main.jsp" 						redirect="false" />
+				<forward name="CATALOGO" 	  	path="/catalogos/IndiceCatalogos.jsp" 	redirect="false" />
+				<forward name="TARIFAS" 	  	path="/tarifas/RegTarifas.jsp" 			redirect="false" />
+				<forward name="PERSONAS" 	  	path="/indicePersonas.jsp" 				redirect="false" />
+				<forward name="COTIZADOR" 	  	path="/operaciones/OperacionesCot.jsp" 	redirect="false" />
+				<forward name="AUTORIZACIONES"  path="/autorizacionesHome.do"           redirect="false" />
+				<forward name="APERTURA" 	  	path="/AperturaConsulta.do" 			redirect="false" />
+				<forward name="ACTIVACION" 	  	path="/MenuActiva.do" 		redirect="false" />
+				<forward name="CONSULTAS" 	  	path="/consultas/consulta.jsp" 	redirect="false" />
+				<forward name="PROCESOS" 	  	path="/procesos/indiceProcesos.jsp" 	redirect="false" />
+				<forward name="COMISION" 	  	path="/comision/consultaComisiones.jsp" redirect="false" />
+		</action>
+		<action 
+			attribute="frmIndex"
+			input="/top.jsp" 
+			name="frmIndex" 
+			path="/Top" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">		
+				<forward name="EXITO"     		path="/top.jsp" 						redirect="false" />
+				<forward name="FALLA" 	  		path="/top.jsp" 						redirect="false" />				
+				<forward name="EXITOPASS" 	  	path="/top.jsp" 						redirect="false" />
+		</action>
+		
+		<action path="/CambioContrasenia" 
+			attribute="frmCambioContrasenia" name="frmCambioContrasenia"
+			input="/cambioContrasenia.jsp" 
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">		
+				<forward name="EXITO"     path="/cambioContrasenia.jsp" 		redirect="false" />
+				<forward name="FALLA" 	  path="/cambioContrasenia.jsp" 		redirect="false" />
+				<forward name="ACTPASS" 	  path="/Frames.jsp?" 					redirect="false" />
+		</action>
+
+		<action path="/Home" 
+			name="frmHome" attribute="siafaForm"
+			scope="request" 
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			parameter="op"
+			validate="false">		
+				<forward name="EXITO" path="home" 	redirect="false" />
+				<forward name="FALLA" path="home" 	redirect="false" />
+		</action>
+		
+		<action 
+			attribute="frmAutorizaTarifa"
+			input="/autorizaTarifa.jsp" 
+			name="frmAutorizaTarifa" 
+			path="/AutorizaTarifa" 
+			scope="request" 
+			type="finanmadrid.actions.catalogos.AutorizaTarifaAction"
+			validate="false">		
+				<forward name="EXITO"     path="/catalogos/autorizaTarifa.jsp" 	redirect="false" />
+				<forward name="FALLA" 	  path="/catalogos/autorizaTarifa.jsp" 	redirect="false" />
+		</action>
+		
+		<action
+			path="/RenovacionesSeguros"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmRenovacionesSeguros" 
+			attribute="frmRenovacionesSeguros"
+			input="/procesos/renovaciones/renovacionesSeguros.jsp"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/procesos/renovaciones/renovacionesSeguros.jsp" 	redirect="false" />
+				<forward name="FALLA"     path="/procesos/renovaciones/renovacionesSeguros.jsp" 	redirect="false" />
+				<forward name="CONSULTA"  path="/ConsultaRenovacionesSeguros.do" />
+		</action>
+		
+		<action
+			path="/RenovacionSegurosNiveladaAction"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmRenovacionSegurosNivelada" 
+			attribute="siafaForm"
+			input="/procesos/renovaciones/renovacionSegurosNivelada.jsp"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/procesos/renovaciones/renovacionSegurosNivelada.jsp" 	redirect="false" />
+				<forward name="FALLA"     path="/procesos/renovaciones/renovacionSegurosNivelada.jsp" 	redirect="false" />
+		</action>
+		
+		<action
+			path="/AvisoRenovacionesSeguros"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmRenovacionesSeguros" 
+			attribute="frmRenovacionesSeguros"
+			input="/procesos/renovaciones/avisoRenovacionesSeguros.jsp"
+			scope="request"
+			validate="false">
+				<forward name="EXITO"     path="/procesos/renovaciones/avisoRenovacionesSeguros.jsp" 	redirect="false" />
+				<forward name="FALLA"     path="/procesos/renovaciones/avisoRenovacionesSeguros.jsp" 	redirect="false" />
+				<forward name="CONSULTA"  path="/ConsultaRenovacionesSeguros.do" />
+		</action>
+		
+	</action-mappings>
+
+	<controller processorClass="org.springframework.web.struts.DelegatingTilesRequestProcessor"/>
+	
+	<message-resources parameter="finanmadrid.ApplicationResources"/>
+		
+	<plug-in className="org.apache.struts.tiles.TilesPlugin">
+		<set-property 
+			property="definitions-config" 
+			value="
+				/WEB-INF/tiles-defs.xml
+				,/WEB-INF/contabilidad/tiles-contabilidad-defs.xml
+				,/WEB-INF/autorizaciones/tiles-autorizaciones-defs.xml
+				,/WEB-INF/cobranza/tiles-cobranza-defs.xml
+				,/WEB-INF/comision/tiles-comisiones-defs.xml
+				,/WEB-INF/reportes/tiles-reportes-defs.xml
+				,/WEB-INF/apertura/tiles-apertura-defs.xml
+				,/WEB-INF/catalogos/tiles-catalogos-defs.xml
+				,/WEB-INF/regulatorios/tiles-regulatorio-defs.xml
+				,/WEB-INF/procesos/tiles-procesos-defs.xml
+				,/WEB-INF/usuarios/tiles-seguridad-defs.xml
+				,/WEB-INF/administracion/tiles-administracion-defs.xml
+				,/WEB-INF/originacion/tiles-originacion-defs.xml
+				"
+				  />
+		<set-property property="moduleAware" value="false"/>
+	    <set-property property="definitions-parser-validate" value="true"/>
+	</plug-in>
+	
+	<plug-in className="org.apache.struts.validator.ValidatorPlugIn">
+    	<set-property
+        	property="pathnames"
+        	value="
+        		/WEB-INF/validator-rules.xml,
+        		/WEB-INF/validation.xml"/>
+  	</plug-in>
+	
+</struts-config>

@@ -1,0 +1,359 @@
+/*******************************************************************
+**  finanmadrid
+**  estilo: Magdalena Elizabeth Ramírez Garcia cano
+**  Fecha: enero/05
+**  Ultima modificacion: marzo 2005
+**
+********************************************************************
+
+
+Definiciones generales de formato:
+	
+- fondo
+-tipo de letra
+-color de letra
+-tamaño de letra
+-links
+*********************************************************************/
+
+body {
+
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	COLOR: black;
+	font-weight: bold;
+	background-repeat: repeat;
+	background-image: url(images/fondomenu.jpg);
+	s-face-color: #C72723;
+	scrollbar-face-color: #dfdfdf;
+	scrollbar-highlight-color: #FFFFFF;
+	scrollbar-shadow-color: /*#9CAAA8*/#C72723;
+	scrollbar-3dlight-color:   #dfdfdf/*#D1D7DC*/;
+	scrollbar-arrow-color: #C72723;
+	scrollbar-track-color: #ffffff;
+	scrollbar-darkshadow-color: #e1e1e1e1;
+}
+
+table.gris { background-color:#545D63;
+padding-bottom:10px;
+padding-left:3px;
+padding-right: 3px;
+border-bottom: 1px solid #000000;
+border-left:1px solid #000000;
+border-right:1px solid #ffffff;
+border-top:1px solid #ffffff;
+}
+
+table.blanco { background-color:#ffffff;
+padding-top: 10px;
+padding-bottom: 10px;
+padding-left:3px;
+margin-top:3px;
+margin-bottom:3px;
+}
+
+input {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #000000;
+	background-color: #ffffff;
+	font-weight: bold;
+}
+
+.input-upper {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #000000;
+	background-color: #ffffff;
+	font-weight: bold;
+	text-transform: uppercase;
+}
+.input-text{
+		font-size: 11px;
+		font-family: Verdana, Arial, Helvetica, sans-serif;
+		color: #000000;
+		background:white;
+		border-color: #000000;
+    	border-width: 1px;
+		border-style:solid;
+	}
+.input-button {
+		font-size: 11px;
+		font-family: Verdana, Arial, Helvetica, sans-serif;
+		font-weight:bold;
+		color: #000000;
+		background:#000000;
+		background-image: url(images/boton.gif);
+	    border-style: none ;
+		border: thin solid #333333;
+	}
+.input-button2 {
+		font-size: 11px;
+		font-family: Verdana, Arial, Helvetica, sans-serif;
+		font-weight:bold;
+		color: #000000;
+		background:#AAAAAA;
+		background-image: url(images/boton2.gif);
+	    border-style: none ;
+		border: thin solid #333333;
+	}
+	/* empieza estilo ger*/
+input.prompt {
+	border:1 solid transparent;
+	background-color:#333333;
+	background-image: url(images/boton.gif);
+	width:50;
+	font-family:arial;
+	font-size:10;
+	color:black;
+	}
+input.promptbox {
+	border:1 solid #333333;
+	background-color:white;width:100%;font-family:arial;font-size:10;
+	color:black;
+}
+td.titlebar {
+	background-color:#C72723;
+	color:#ffffff;
+	font-weight:bold;
+	font-family:arial;
+	font-size:12;
+	}
+
+table.promptbox {border:1 solid
+	#dfdfdf;
+	background-color:#dedede;
+	color:black;
+	padding-left:2;
+	padding-right:2;
+	padding-bottom:2;font-family:arial;
+	font-size:10;
+	}
+/*termina lo de ger*/
+select {
+	font-family: Geneva, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight:bold;
+	background-color: #AAAAAA;/*poner gris  checar*/
+	list-style-type: circle;
+	cursor: hand;
+	color: #FFFFFF;
+
+}
+textarea {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 9px;
+	color: #FFFFFF;
+	background-color: #AAAAAA;/*poner gris  checar*/
+}
+.etiqueta {
+	color: #000000;
+	font-weight: bold;
+	font: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	background-image: url(images/fondotab.gif);
+}
+etiquetaprinc {
+
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	COLOR: black;
+	/*font-weight: bold;*/
+}
+
+.nota {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: bold;
+	color: #C72723;
+}
+.Campo {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 7px;
+	color: #000000;
+
+}
+.dato{
+	width:*;
+	height:*;
+	background-color:#CCCCCC;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 8px;
+	font-weight: bold;
+	color: #000000;
+
+	}
+.titulo {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #000000;
+}
+.titulo2 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #CCCCCC;
+}
+.pestana {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	font-weight: bold;
+	color: #C72723;
+	background: none;
+	border: thin solid #C72723;
+}
+.celda {
+	font-weight: bold;
+	background: #FFFFFF;
+}
+.trHeader {
+	background-color: #CCCCCC;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	font-weight: bold;
+	color: #C72723;
+    text-shadow: White;
+}
+
+.trHeaderprinc {
+	background-color: #C72723;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: bold;
+	color: #000000;
+
+}
+.trSubHeader {
+	background-color: #dfdfdf;/*gris claro*/
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	font-weight: bold;
+	color: #FFFFFF;
+
+}
+.GridItem {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	COLOR: black;
+	font-weight: bold;
+	/*border: thin solid #C72723;*/
+
+}
+.GridItem2 {
+	width: 20px;
+	height: 16px;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	COLOR: black;
+	font-weight: bold;
+	border: thin solid #C72723;
+}
+.GridItem3 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	COLOR: #828282;
+	/*border: thin solid #C72723;*/
+
+}
+.ToolBar {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	COLOR: black;
+	background-image: url(images/fondopeq.gif)
+}
+.GridSelectedItem {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	COLOR: black;
+    BACKGROUND-COLOR: #dfdfdf;/*gris claro*/
+    cursor: pointer;
+}
+.GridRenglonNon {
+	font-weight:lighter;
+	COLOR: black;
+    BACKGROUND-COLOR:#dfdfdf;/*gris claro*/
+    cursor: pointer;
+}
+.GridRenglonPar  {
+	font-weight: lighter;
+	COLOR: black;
+    BACKGROUND-COLOR: #ffffff;
+    cursor: pointer;
+}
+   a:link {
+            COLOR: #C72723;
+            BACKGROUND-COLOR: transparent;
+			TEXT-DECORATION: None;
+    }
+   a:active {
+            COLOR: #C72723;
+            BACKGROUND-COLOR: transparent;
+			TEXT-DECORATION: None;
+    }
+    a:hover {
+            COLOR: #cccccc;
+            BACKGROUND-COLOR: transparent;
+			TEXT-DECORATION: None;
+    }
+    a:visited {
+            COLOR: #C72723;
+            BACKGROUND-COLOR: transparent;
+			TEXT-DECORATION: None;
+    }
+
+    #header {
+      float:left;
+      width:100%;
+      background:#DAE0D2 url(apertura/images/bg.gif) repeat-x bottom;
+      font-size:93%;
+      line-height:normal;
+      }
+    #header ul {
+      margin:0;
+      padding:12px 12px 0;
+      list-style:none;
+      }
+    #header li {
+      display:inline;
+      margin:0;
+      padding:0;
+	  background-image:
+      }
+    #header a {
+      float:left;
+      background:url(apertura/images/left_both.gif) no-repeat left top;
+      margin:0;
+      padding:0 0 0 9px;
+      border-bottom:1px solid #765;
+      text-decoration:none;
+      }
+    #header a span {
+      float:left;
+      display:block;
+      background:url(apertura/images/right_both.gif) no-repeat right top;
+      padding:5px 15px 4px 6px;
+      font-weight:bold;
+      color:#000000;
+      }
+    /* Commented Backslash Hack hides rule from IE5-Mac \*/
+    #header a span {float:none;}
+    /* End IE5-Mac hack */
+    #header a:hover span {
+      color:#000000;
+      }
+    #header #current a {
+      background-position:0 -150px;
+      border-width:0;
+      }
+    #header #current a span {
+      background-position:100% -150px;
+      padding-bottom:5px;
+      color:#990000;
+      }
+    #header a:hover {
+      background-position:0% -150px;
+      }
+    #header a:hover span {
+      background-position:100% -150px;
+      }

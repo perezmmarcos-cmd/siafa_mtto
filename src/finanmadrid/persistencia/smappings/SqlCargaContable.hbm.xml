@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlCargaContable">
+		<composite-id name="id" class="finanmadrid.persistencia.pojo.SqlCargaContableId">
+			<key-many-to-one name="cuenta" class="finanmadrid.persistencia.pojo.CatCuentasContables" lazy="false">
+				<column name="id_cuenta" />
+			</key-many-to-one>
+			<key-property name="archivo" type="java.lang.String">
+				<column name="nombre_archivo" length="100"/>
+			</key-property>
+			<key-property name="saldo" type="java.lang.Double">
+				<column name="saldo" precision="14"/>
+			</key-property>
+		</composite-id>
+	</class>
+</hibernate-mapping>

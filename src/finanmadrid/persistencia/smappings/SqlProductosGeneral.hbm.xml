@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.SqlProductosGeneral" table="fmatf_t_productos_general" schema="DFM_FINANALPHA">
+
+		<id name="idProd" column="id_prod" type="java.lang.Integer"/>	
+		
+		<property name="cveInstitucion" column="cve_institucion" type="java.lang.String"/>
+		<property name="tipoInstrumento" column="tipo_instrumento" type="java.lang.String"/>
+		<property name="idProducto" column="id_producto" type="java.lang.String"/>
+		<property name="nombreComercial" column="nombre_comercial" type="java.lang.String"/>
+		<property name="registraComisiones" column="reg_com" type="java.lang.Integer"/>
+		<property name="moneda"	column="moneda" type="java.lang.Integer"/>
+		<property name="fechaInicioOferta" column="fecha_inicio_oferta" type="java.lang.String"/>		
+		<property name="fechaFinOferta" column="fecha_fin_oferta" type="java.lang.String"/>
+		<property name="fechaVencimiento" column="fecha_vencimiento" type="java.lang.String"/>
+		
+	</class>
+</hibernate-mapping>		

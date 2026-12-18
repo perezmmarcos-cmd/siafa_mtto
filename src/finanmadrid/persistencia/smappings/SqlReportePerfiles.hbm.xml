@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="finanmadrid.persistencia.pojo.reportes.SqlRptPerfiles" mutable="false">
+         <id name="identificador" type="java.lang.Long"> 
+             <column name="identificador" length="6" /> 
+             <generator class="assigned" /> 
+         </id> 
+		<property name="cvePerfil" type="java.lang.Long">
+			<column name="cveperfil" precision="6"  />
+		</property>
+		<property name="sistema" type="java.lang.String">
+			<column name="Sistema" precision="100"  />
+		</property>
+		<property name="perfil" type="java.lang.String">
+			<column name="Perfil" precision="60"/>
+		</property>
+		<property name="cveModulo" type="java.lang.Long">
+			<column name="cvemodulo" precision="3" />
+		</property>
+		<property name="modulo" type="java.lang.String">
+			<column name="modulo" precision="50"  />
+		</property>
+		<property name="cvePantalla" type="java.lang.Long">
+			<column name="cvepantalla" precision="4"  />
+		</property>		
+		<property name="pantalla" type="java.lang.String">
+			<column name="Pantalla" precision="100"  />
+		</property>		
+		<property name="cveObjeto" type="java.lang.Long">
+			<column name="cveobjeto" precision="4"  />
+		</property>		
+		<property name="objeto" type="java.lang.String">
+			<column name="Objeto" precision="60"  />
+		</property>		
+		<property name="idTipoObjeto" type="java.lang.Long">
+			<column name="idtipoobjeto" precision="50"  />
+		</property>						
+		<property name="tipoObjeto" type="java.lang.String">
+			<column name="tipoobjeto" precision="30"  />
+		</property>	
+	</class>
+</hibernate-mapping>

@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE tiles-definitions PUBLIC
+       "-//Apache Software Foundation//DTD Tiles Configuration 1.1//EN"
+       "http://struts.apache.org/dtds/tiles-config_1_1.dtd">
+<tiles-definitions>
+	
+	<definition  name="reportes.template" path="/reportes/reportesTemplate.jsp">
+		<put name="tituloReportes" value="/reportes/tituloReportes.jsp"/>		
+		<put name="menuReportes"  value="/reportes/menuReportes.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.home" extends="submenuTemplate">
+		<put name="body" value="/reportes/reportesSiafa.jsp"/>
+	</definition>
+	
+	<!-- AUDITORIA  -->
+		<definition  name="reportes.accionistas" extends="submenuTemplate">
+			<put name="body" value="/reportes/auditoria/reporteAccionistas.jsp"/>
+		</definition>
+		
+		
+	<!-- COMERCIALES -->
+	
+		<definition  name="rpt.comercial.operacionComercial" extends="submenuTemplate">
+			<put name="body" value="/reportes/comerciales/operacionComerciales.jsp"/>
+		</definition>
+		
+		<definition  name="reportes.carteraSeguros" extends="submenuTemplate">
+			<put name="body" value="/reportes/seguros/reporteCarteraSeguros.jsp"/>
+		</definition>
+		
+		<definition name="reportes.conciliacionSeguros" extends="submenuTemplate">
+			<put name="body" value="/reportes/seguros/reporteConciliacionSeguros.jsp"/>
+		</definition>
+		
+		<definition name="reportes.rptSolicitudesComercial" extends="submenuTemplate">
+			<put name="body" value="/comercial/rptSolicitudesComercial.jsp"/>
+		</definition>
+	
+		<definition name="rpt.historiaSolicitudes" extends="submenuTemplate">
+			<put name="body" value="/reportes/comerciales/rptHistoriaSolicitudes.jsp"/>
+		</definition>
+
+		<definition name="rpt.pagoComisiones" extends="submenuTemplate">
+			<put name="body" value="/reportes/comerciales/rptPagoComisiones.jsp"/>
+		</definition>
+		
+		<definition name="rpt.comercial.seguros" extends="submenuTemplate">
+			<put name="body" value="/reportes/comerciales/reporteSeguros.jsp"/>
+		</definition>
+		
+		<definition name="rpt.comercial.ventas" extends="submenuTemplate">
+			<put name="body" value="/reportes/comerciales/reporteVentas.jsp"/>
+		</definition>
+	
+		<definition name="rpt.comercial.jato" extends="submenuTemplate">
+			<put name="body" value="/reportes/comerciales/reporteJato.jsp"/>
+		</definition>
+		
+		<definition name="rpt.comercial.diario" extends="submenuTemplate">
+			<put name="body" value="/reportes/comerciales/reportesDiario.jsp"/>
+		</definition>
+	
+	
+	<!-- COBRANZA -->
+		<definition name="rpt.cobranza.demograficos" extends="submenuTemplate">
+			<put name="body" value="/cobranza/reportes/reporteDemograficos.jsp"/>
+		</definition>
+	
+	
+	
+	<!-- Configuracion para la vista de los Reportes de Cartera -->
+	
+	<definition  name="reportes.credito.carteras" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/reportesCartera.jsp"/>
+	</definition>
+	
+	<definition  name="rpt.credito.saldosCartera" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/rptSaldosCartera.jsp"/>
+	</definition>
+
+	<definition  name="rpt.credito.carteraXOficina" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/rptCarteraXOficina.jsp"/>
+	</definition>
+
+	
+	<!-- RADT Dic/2013 -->
+	<definition  name="reportes.credito.carteradedatos" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/reporteCarteraDatos.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.credito.liquidados" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/reportesLiquidados.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.credito.serievehiculos" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/reporteSerieVehiculoCredito.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.credito.rptciscore" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/rptCiScore.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.credito.rptsocioeconomico" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/rptEstudioSocioeconomico.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.credito.rptevaluacionciscore" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/reporteEvaluacionCiScore.jsp"/>
+	</definition>
+
+	<definition  name="reportes.credito.rptanalisiscartera" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/reporteAnalisiCartera.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.credito.bajaware" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/bajaware.jsp"/>
+	</definition>
+	
+	<definition  name="rpt.credito.nuevosSemi" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/rptNuevosSemi.jsp"/>
+	</definition>
+	
+	
+	<definition  name="reportes.conta.provision" extends="submenuTemplate">
+		<put name="body" value="/reportes/contabilidad/rptProvisiones.jsp"/>
+	</definition>
+
+	<definition  name="reportes.reg.baseEPRC" extends="submenuTemplate">
+		<put name="body" value="/reportes/regulatorios/reporteBaseEPRC.jsp"/>
+	</definition>
+
+	<definition  name="reportes.dispercionCobranza" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/rptDispersionCobranza.jsp"/>
+	</definition>
+	
+	<!-- Configuracion para la vista de los Reportes de Buró de Crédito -->
+	<definition  name="reportes.buro.buroCreditoDiario" extends="submenuTemplate">
+		<put name="body" value="/reportes/buro/ReportesBuroDiario.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.buro.buroCreditoMensual" extends="submenuTemplate">
+		<put name="body" value="/reportes/buro/ReportesBuroMensual.jsp"/>
+	</definition>
+	
+	<!-- Reporte CNBV -->
+	<definition  name="reportes.reg.cnbv" extends="submenuTemplate">
+		<put name="body" value="/reportes/regulatorios/reporteCnbv.jsp"/>
+	</definition>
+	
+	
+	<!-- Rep CNR -->
+	<definition  name="reportes.reg.creditosNR" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/reportes/ReporteCreditosNR.jsp"/>
+	</definition>
+	
+	<!-- Rep Detalle Contable -->
+	<definition  name="reportes.conta.detalleConta" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/reportes/ReporteDetalleConta.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.conta.saldosAfavor" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/reportes/saldosAfavor.jsp"/>
+	</definition>
+	
+	
+	<!-- Rep Inconsistencias Contable -->
+	<definition  name="reportes.conta.inconsistConta" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/reportes/ReporteInconsistenciasConta.jsp"/>
+	</definition>	
+	
+	<!-- Rep Cifras Contable -->
+	<definition  name="reportes.conta.CifrasConta" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/reportes/ReporteCifrasConta.jsp"/>
+	</definition>
+	
+	<!-- Rep Mapfre Renovaciones -->
+	<definition  name="reportes.mapfre.Renovaciones" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/reportes/ReporteMapfreRenovaciones.jsp"/>
+	</definition>
+
+	<!-- Rep Multiva Pagos -->
+	<definition  name="reportes.multiva.Pagos" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/reportes/rptMultivaPagos.jsp"/>
+	</definition>
+	
+	<!-- Rep Multiva Movimientos Dairios -->
+	<definition  name="rpt.multiva.movimientosDiarios" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/reportes/rptMultivaMovimientosDiarios.jsp"/>
+	</definition>
+	
+	<!-- Rep Multiva Vencidos -->
+	<definition  name="rpt.multiva.vencidos" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/reportes/rptMultivaVencidos.jsp"/>
+	</definition>
+	
+	<!-- Rep Cobranza Semanal -->
+	<definition  name="reportes.conta.CobranzaSem" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/reportes/ReporteCobranzaSem.jsp"/>
+	</definition>
+	
+	<!-- Rep Cobranza -->
+	<definition  name="reportes.conta.Cobranza" extends="submenuTemplate">
+		<put name="tituloPantalla" value="/tituloPantalla.jsp"/>
+		<put name="body" value="/mdoProcesos/reportes/ReporteCobranza.jsp"/>
+	</definition>
+	
+	<!-- Rep Valor Factura -->
+	<definition  name="reportes.reg.valorFact" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/reportes/ReporteValorFactura.jsp"/>
+	</definition> 
+	<definition  name="reportes.cancelaciones" extends="submenuTemplate">
+		<put name="body" value="/solicitud/cancelaSolicitudes.jsp"/>
+	</definition>	
+	
+	<definition  name="rpt.gravadosExentos" extends="submenuTemplate">
+		<put name="body" value="/reportes/finanzas/rptGravadosExcentos.jsp"/>
+	</definition>	
+	
+	<definition  name="rpt.catFinanciado" extends="submenuTemplate">
+		<put name="body" value="/reportes/finanzas/rptCatFinanciero.jsp"/>
+	</definition>	
+	
+	<definition  name="rpt.fee" extends="submenuTemplate">
+		<put name="body" value="/reportes/finanzas/rptFee.jsp"/>
+	</definition>
+
+	<definition  name="rpt.califCartera" extends="submenuTemplate">
+		<put name="body" value="/reportes/regulatorios/calificacionCarteraBase.jsp"/>
+	</definition>
+	
+	<!-- Configuracion para la vista de los Reportes Formato Pago -->
+	<definition  name="reportes.tiempos.revision" extends="reportes.template">
+		<put name="body" value="/reportes/formatopago/reporteTiemposRevision.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.rechazos" extends="reportes.template">
+		<put name="body" value="/reportes/formatopago/reporteRechazos.jsp"/>
+	</definition>
+
+	<definition  name="reportes.cierre.operaciones" extends="submenuTemplate">
+		<put name="body" value="/reportes/formatopago/reporteCierreOperaciones.jsp"/>
+	</definition>
+
+	<definition  name="reportes.diasAtraso" extends="submenuTemplate">
+		<put name="body" value="/reportes/riesgos/reporteDiasDeAtraso.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.listasNegras" extends="submenuTemplate">
+		<put name="body" value="/reportes/riesgos/reporteListasNegras.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.avales" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/reporteAvales.jsp"/>
+	</definition>
+
+	<definition  name="reportes.productividad" extends="submenuTemplate">
+		<put name="body" value="/reportes/cobranza/reporteProductividad.jsp"/>
+	</definition>
+	
+	<definition  name="reportes.productividadIndicadores" extends="submenuTemplate">
+		<put name="body" value="/reportes/cobranza/reporteProductividadIndicadores.jsp"/>
+	</definition>
+
+
+	<definition  name="reportes.operacionComerciales" extends="submenuTemplate">	
+		<put name="body" value="/reportes/comerciales/operacionComerciales.jsp"/>
+	</definition>
+
+
+	<definition  name="prs.edoCuenta" extends="submenuTemplate">
+		<put name="body" value="/mdoProcesos/estadoCuenta/generaEstadoCuenta.jsp"/>
+	</definition>
+	
+	
+	<definition  name="rpt.feeCibanco" extends="submenuTemplate">
+		<put name="body" value="/reportes/finanzas/rptFeeCibanco.jsp"/>
+	</definition>	
+	
+	<definition  name="rpt.cuentasVencido" extends="submenuTemplate">
+		<put name="body" value="/reportes/finanzas/cuentasVencidoImpagado.jsp"/>
+	</definition>
+	<definition  name="rpt.moratorios" extends="submenuTemplate">
+		<put name="body" value="/reportes/finanzas/rptMoratorios.jsp"/>
+	</definition>
+	<definition  name="rpt.capacidadPredictivaScore" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/reporteCapacidadPredictivaScore.jsp"/>
+	</definition>
+
+	<definition  name="rpt.fah" extends="submenuTemplate">
+		<put name="body" value="/reportes/finanzas/fah.jsp"/>
+	</definition>
+
+	<definition  name="rpt.catalogoUnicoProductos" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/reporteCatalogoUnicoProductos.jsp"/>
+	</definition>	
+	
+	<definition name="reportes.baremo.financiado" extends="submenuTemplate">
+		<put name="titulo" value="Baremo Importe Financiado" type="string" />
+		<put name="body" value="/comision/baremoImporteFinanciado.jsp"/>
+	</definition>
+	<definition name="reportes.baremo.operaciones" extends="submenuTemplate">
+		<put name="titulo" value="Baremo Operaciones" type="string" />
+		<put name="body" value="/comision/baremoOperaciones.jsp"/>
+	</definition>
+	<definition name="reportes.baremo.localizadores" extends="submenuTemplate">
+		<put name="titulo" value="Baremo Localizadores" type="string" />
+		<put name="body" value="/comision/baremoLocalizadores.jsp"/>
+	</definition>
+
+
+	<definition name="reportes.baremo.coordina" extends="submenuTemplate">
+		<put name="titulo" value="Baremo Coordinadores" type="string" />
+		<put name="body" value="/comision/baremoCoordina.jsp"/>
+	</definition>
+	<definition name="reportes.baremo.direct" extends="submenuTemplate">
+		<put name="titulo" value="Baremo Director" type="string" />
+		<put name="body" value="/comision/baremoDirect.jsp"/>
+	</definition>
+	<definition name="reportes.baremo.porcentaje" extends="submenuTemplate">
+		<put name="titulo" value="Baremo Porcentaje" type="string" />
+		<put name="body" value="/comision/baremoPorcentaje.jsp"/>
+	</definition>	
+	
+	
+	
+	<definition name="reportes.baremo.estetica" extends="submenuTemplate">
+		<put name="titulo" value="Baremo Garantia Estetica" type="string" />
+		<put name="body" value="/comision/baremoGarantiaEstetica.jsp"/>
+	</definition>
+	<definition name="reportes.baremo.beneficia" extends="submenuTemplate">
+		<put name="body" value="/comision/baremoBeneficia.jsp"/>
+	</definition>
+	<definition name="reportes.baremo.principal" extends="submenuTemplate">
+		<put name="body" value="/comision/baremoPrincipal.jsp"/>
+	</definition>
+		
+	<definition  name="reportes.screening" extends="submenuTemplate">
+		<put name="body" value="/reportes/pld/reporteScreening.jsp"/>
+	</definition>
+	<definition  name="reportes.credito.excepciones" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/ReporteExcepciones.jsp"/>
+	</definition>
+	<definition  name="reportes.credito.riesgos" extends="submenuTemplate">
+		<put name="body" value="/reportes/credito/reporteOpRiesgoAction.jsp"/>
+	</definition>
+			
+			
+			
+</tiles-definitions>

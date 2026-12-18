@@ -1,0 +1,42 @@
+<beans xmlns="http://www.springframework.org/schema/beans" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:aop="http://www.springframework.org/schema/aop" 
+	xmlns:tx="http://www.springframework.org/schema/tx"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+		http://www.springframework.org/schema/beans/spring-beans-2.5.xsd 
+		http://www.springframework.org/schema/aop 
+		http://www.springframework.org/schema/aop/spring-aop-2.5.xsd
+       	http://www.springframework.org/schema/tx 
+       	http://www.springframework.org/schema/tx/spring-tx-2.5.xsd">
+
+	
+	<aop:aspectj-autoproxy proxy-target-class="true" />
+	
+	<bean name="expedientesBitActividadAOP" class="finanmadrid.dominio.expedientes.ExpedientesBitActividadAOP">
+		<property name="expedientesBitActividadManejador" ref="expedientesBitActividadManejador" />
+	</bean>	
+
+	
+	<bean name="loggerAOP" class="org.fmm.logger.impl.LoggerAOP">
+	</bean>	
+	
+	<bean name="saldosImpagadosAOP" class="org.fmm.aop.SaldosImpagadosAOP" >
+		<property name="saldosImpagadosManejador" ref="saldosImpagadosManejador" />
+		<property name="siafaManejador" ref="siafaManejador" />
+	</bean>
+	
+	<bean name="estadoCuentaAOP" class="org.fmm.aop.EstadoCuentaAOP" >
+		<property name="estadoCuentaManejador" ref="estadoCuentaManejador" />
+		<property name="consultaCobrosManejador" ref="consultaCobrosManejador" />
+		<property name="consultaDetalleOperacionManejador" ref="consultaDetalleOperacionManejador" />
+	</bean>
+	
+	<bean name="serializadorProcesosAOP" class="org.fmm.aop.SerializadorProcesosAOP" >
+		<property name="procesosActivosManejador" ref="procesosActivosManejador" />
+	</bean>
+	
+	<bean name="pagoGestionAOP" class="org.fmm.aop.PagosGestionAOP">
+		<property name="segCobraManejador" ref="segCobraManejador" />
+	</bean>
+		
+</beans>

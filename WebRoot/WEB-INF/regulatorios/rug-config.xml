@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" 
+	"http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+
+<struts-config>
+	<form-beans>
+		<form-bean name="frmRug" type="finanmadrid.forms.regulatorios.rug.RugForm" />
+		<form-bean name="frmEPRCCarga" type="finanmadrid.forms.regulatorios.CargaEPRCForm"/>
+		<form-bean name="frmEPRC" type="finanmadrid.forms.regulatorios.EPRCForm" />
+		<form-bean name="frmInfoCarteraComercial" type="finanmadrid.forms.regulatorios.InfoCarteraComercialForm" />
+		<form-bean name="frmInfoCarteraConsumo" type="finanmadrid.forms.regulatorios.InfoCarteraConsumoForm" />
+		<form-bean name="frmSeparacionCobranza" type="finanmadrid.forms.credito.SeparacionCobranzaForm"/>
+		<form-bean name="frmSeparacionCobranzaCarga" type="finanmadrid.forms.credito.SeparacionCobranzaCargaForm"/>
+		<form-bean name="frmCargaCalificacionCartera" type="finanmadrid.forms.regulatorios.cargaCalificacionCartera.CargaCalificacionCarteraForm" />
+		<form-bean name="frmCargaMontoReservaCibancoForm" type="finanmadrid.forms.regulatorios.CargaMontoReservaCibancoForm" />
+		
+	</form-beans>
+	<action-mappings>
+		<action path="/regulatorios/rug"
+			type="org.springframework.web.struts.DelegatingActionProxy" 
+			name="frmRug"
+			parameter="op" scope="request" validate="false">
+			<forward name="inicioRug" path="regulatorio.rug" />
+		</action>
+		
+		<action path="/regulatorios/eprc"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmEPRC" attribute="siafaForm"			
+			scope="request"
+			parameter="op"			
+			validate="false">
+			<forward name="EXITO"  path="regulatorio.eprc" redirect="false"  />
+			<forward name="FALLA"  path="regulatorio.eprc" redirect="false"  />
+		</action>
+		
+		<action path="/regulatorios/eprcCarga"
+			type="org.springframework.web.struts.DelegatingActionProxy" 				
+			name="frmEPRCCarga" attribute="siafaForm" 				
+			parameter="op"
+			scope="request"
+			validate="false">
+			<forward name="EXITO" path="regulatorio.eprc.carga" />
+			<forward name="FALLA" path="regulatorio.eprc.carga" />	
+		</action>
+		
+		<action path="/credito/separacionCobranza"
+			type="org.springframework.web.struts.DelegatingActionProxy" 				
+			name="frmSeparacionCobranza" attribute="siafaForm" 				
+			parameter="op"
+			scope="request"
+			validate="false">
+			<forward name="EXITO" path="credito.separacionCobranza" />
+			<forward name="FALLA" path="credito.separacionCobranza" />	
+		</action>
+		
+		<action path="/credito/separacionCobranzaCarga"
+			type="org.springframework.web.struts.DelegatingActionProxy" 				
+			name="frmSeparacionCobranzaCarga" attribute="siafaForm" 				
+			parameter="op"
+			scope="request"
+			validate="false">
+			<forward name="EXITO" path="credito.separacionCobranza.carga" />
+			<forward name="FALLA" path="credito.separacionCobranza.carga" />	
+		</action>
+		
+		<action path="/regulatorios/infoCarteraComercial"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmInfoCarteraComercial" attribute="siafaForm"			
+			scope="request"
+			parameter="op"			
+			validate="false">
+			<forward name="EXITO"  path="info.cartera.comercial" redirect="false"  />
+			<forward name="FALLA"  path="info.cartera.comercial" redirect="false"  />
+		</action>
+		
+		<action path="/infoCarteraComercialCarga"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmInfoCarteraComercial" attribute="siafaForm"			
+			scope="request"
+			parameter="op"			
+			validate="false">
+			<forward name="EXITO"  path="info.cartera.comercial.carga" redirect="false"  />
+		</action>
+		
+		<action path="/regulatorios/infoCarteraConsumo"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmInfoCarteraConsumo" attribute="siafaForm"			
+			scope="request"
+			parameter="op"			
+			validate="false">
+			<forward name="EXITO"  path="info.cartera.consumo" redirect="false"  />
+			<forward name="FALLA"  path="info.cartera.consumo" redirect="false"  />
+		</action>
+		
+		<action path="/infoCarteraConsumoCarga"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			name="frmInfoCarteraConsumo" attribute="siafaForm"			
+			scope="request"
+			parameter="op"			
+			validate="false">
+			<forward name="EXITO"  path="info.cartera.consumo.carga" redirect="false"  />
+		</action>
+		
+		<action
+			name="frmCargaCalificacionCartera" attribute="siafaForm" 
+			path="/regulatorios/CalificacionCartera"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO"  path="carga.calificacion.cartera" redirect="false"  />
+		</action>
+		
+		<action
+			name="frmCargaCalificacionCartera" attribute="siafaForm" 
+			path="/calificacionCarteraCarga"
+			scope="request"
+			parameter="op"
+			type="org.springframework.web.struts.DelegatingActionProxy"
+			validate="false">
+			<forward name="EXITO"  path="calificacion.cartera.carga" redirect="false"  />
+		</action>
+		
+		<action path="/CargaMontoReservaCibancoAction"
+				name="frmCargaMontoReservaCibancoForm" 
+				attribute="siafaForm"
+				scope="request"
+				type="org.springframework.web.struts.DelegatingActionProxy"
+				validate="false">
+				<forward name="EXITO" path="/regulatorios/cargaMontoReservaCibanco.jsp" redirect="false" />
+				<forward name="FALLA" path="/regulatorios/cargaMontoReservaCibanco.jsp" redirect="false" />
+		</action>	
+		
+		
+	</action-mappings>
+</struts-config>
